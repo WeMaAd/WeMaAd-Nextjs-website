@@ -1,16 +1,31 @@
 import React from "react";
+import Link from "next/link";
 import pathData from "../../data/sections/how-we-work.json";
 import PathSection from "../How-we-work-path";
+
+const buildPath = pathData.find((path) => path.id === "build");
 
 const HowWeWorkDetail = () => (
   <section className="how-we-work-detail section-padding">
     <div className="container">
-      <div id={pathData[0].anchor} className="mb-80">
-        <PathSection path={pathData[0]} />
+      <div id={buildPath.anchor}>
+        <PathSection path={buildPath} />
       </div>
-      <div className="line-sep mb-80" style={{ borderTop: "1px solid rgba(255,255,255,0.08)" }}></div>
-      <div id={pathData[1].anchor}>
-        <PathSection path={pathData[1]} />
+      <div id="hire" className="hire-teaser">
+        <div className="row">
+          <div className="col-lg-7">
+            <h3 className="custom-font">
+              Need senior engineers inside your team instead?
+            </h3>
+            <p className="mt-20">
+              Senior Cairo engineers can join your standups, tools, and
+              timezone. We handle HR, contracts, and management.
+            </p>
+            <Link href="/embed-senior-engineers-cairo">
+              <a className="simple-btn mt-30">Hire an engineer &rarr;</a>
+            </Link>
+          </div>
+        </div>
       </div>
     </div>
   </section>

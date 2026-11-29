@@ -2,6 +2,7 @@
 import React from "react";
 import Link from "next/link";
 import appData from "../../data/app.json";
+import navigation from "../../data/navigation";
 
 const Footer = () => {
   const [subscribed, setSubscribed] = React.useState(false);
@@ -34,10 +35,12 @@ const Footer = () => {
           <div className="col-lg-5">
             <div className="cont">
               <div className="logo">
-                <a href="#0" className="d-flex">
-                  <img src={appData.lightLogo} alt="WeMaAd logo" width={32} height={32} loading="lazy" />
-                  <h2>WeMaAd</h2>
-                </a>
+                <Link href="/">
+                  <a className="d-flex">
+                    <img src={appData.lightLogo} alt="WeMaAd" width={32} height={32} loading="lazy" />
+                    <h2>WeMaAd</h2>
+                  </a>
+                </Link>
               </div>
               <div className="con-info custom-font">
                 <ul>
@@ -72,14 +75,7 @@ const Footer = () => {
             <div className="mb-50">
               <h6 className="custom-font stit simple-btn">Quick Links</h6>
               <ul style={{ listStyle: "none", padding: 0, marginTop: "15px" }}>
-                {[
-                  { href: "/", label: "Home" },
-                  { href: "/about/", label: "About Us" },
-                  { href: "/how-we-work/", label: "How We Work" },
-                  { href: "/embed-senior-engineers-cairo/", label: "Embed Engineers" },
-                  { href: "/showcase2/", label: "Our Work" },
-                  { href: "/contact/", label: "Contact Us" },
-                ].map(({ href, label }) => (
+                {navigation.map(({ href, label }) => (
                   <li key={href} style={{ marginBottom: "8px" }}>
                     <Link href={href}>
                       <a style={{ color: "inherit", opacity: 0.7 }}>{label}</a>

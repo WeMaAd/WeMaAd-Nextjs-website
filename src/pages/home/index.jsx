@@ -13,6 +13,7 @@ import WhoWeWorkWith from "../../components/Who-we-work-with";
 import VideoWithTestimonials from "../../components/Video-with-testimonials";
 import DarkTheme from "../../layouts/Dark";
 import { useNavbarScroll } from "../../hooks/useNavbarScroll";
+import siteUrl from "../../data/site";
 
 const Homepage2 = () => {
   const navbarRef = React.useRef(null);
@@ -20,14 +21,13 @@ const Homepage2 = () => {
 
   useNavbarScroll(navbarRef);
 
-  const siteUrl = "https://wemaad.net";
   const description =
     "WeMaAd embeds senior engineers from Cairo directly into your team — or builds your entire product end-to-end. Two models, one team.";
   const schemaOrg = {
     "@context": "https://schema.org",
     "@type": "Organization",
     name: "WeMaAd",
-    url: siteUrl,
+    url: `${siteUrl}/`,
     logo: `${siteUrl}/img/atom-logo-light.svg`,
     description,
     address: {
@@ -52,6 +52,7 @@ const Homepage2 = () => {
       <Head>
         <title>WeMaAd — Embed Senior Developers or Build End-to-End</title>
         <link rel="canonical" href={`${siteUrl}/`} />
+        <meta name="description" content={description} />
         <meta property="og:type" content="website" />
         <meta property="og:url" content={`${siteUrl}/`} />
         <meta property="og:title" content="WeMaAd — Embed Senior Developers or Build End-to-End" />

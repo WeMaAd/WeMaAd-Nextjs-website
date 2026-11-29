@@ -100,6 +100,9 @@ const ShowcasesOneCenter = () => {
                         </Link>
                       </h1>
                     </div>
+                    {slide.sub ? (
+                      <p className="showcase-kind">{slide.sub}</p>
+                    ) : null}
                   </div>
                   <div className="copy-cap valign">
                     <div className="cap">

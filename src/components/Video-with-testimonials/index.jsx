@@ -68,10 +68,10 @@ const VideoWithTestimonials = () => {
               <div className="testim-box">
                 <div className="head-box">
                   <h6 className="wow fadeIn" data-wow-delay=".5s">
-                    Our Clients
+                    Built end-to-end
                   </h6>
                   <h4 className="wow fadeInLeft" data-wow-delay=".5s">
-                    What Client&apos;s Say?
+                    What clients say about the products we built.
                   </h4>
                 </div>
                 <Slider
@@ -98,6 +98,12 @@ const VideoWithTestimonials = () => {
                                 {item.position}, {item.company}
                                 <br />
                                 {item.location}
+                                {item.engagement ? (
+                                  <>
+                                    <br />
+                                    {item.engagement}
+                                  </>
+                                ) : null}
                               </span>
                             </div>
                           </div>

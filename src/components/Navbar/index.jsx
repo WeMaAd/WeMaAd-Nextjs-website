@@ -1,10 +1,14 @@
 /* eslint-disable @next/next/no-img-element */
 import React from "react";
 import Link from "next/link";
+import { useRouter } from "next/router";
 import appData from "../../data/app.json";
+import navigation, { isCurrent } from "../../data/navigation";
 import { handleMobileDropdown } from "../../common/navbar";
 
 const Navbar = ({ lr, nr, theme }) => {
+  const router = useRouter();
+
   return (
     <nav
       ref={nr}
@@ -17,12 +21,12 @@ const Navbar = ({ lr, nr, theme }) => {
           <a className="logo d-flex">
             {theme ? (
               theme === "themeL" ? (
-                <img ref={lr} src={`${appData.darkLogo}`} alt="logo" />
+                <img ref={lr} src={`${appData.darkLogo}`} alt="WeMaAd" />
               ) : (
-                <img ref={lr} src={`${appData.lightLogo}`} alt="logo" />
+                <img ref={lr} src={`${appData.lightLogo}`} alt="WeMaAd" />
               )
             ) : (
-              <img ref={lr} src={`${appData.lightLogo}`} alt="logo" />
+              <img ref={lr} src={`${appData.lightLogo}`} alt="WeMaAd" />
             )}
             <h3>WeMaAd</h3>
           </a>
@@ -45,36 +49,23 @@ const Navbar = ({ lr, nr, theme }) => {
 
         <div className="collapse navbar-collapse" id="navbarSupportedContent">
           <ul className="navbar-nav ml-auto">
-            <li className="nav-item">
-              <Link href="/">
-                <a className="nav-link">Home</a>
-              </Link>
-            </li>
-            <li className="nav-item">
-              <Link href="/showcase2">
-                <a className="nav-link">Showcases</a>
-              </Link>
-            </li>
-            <li className="nav-item">
-              <Link href="/about">
-                <a className="nav-link">About Us</a>
-              </Link>
-            </li>
-            <li className="nav-item">
-              <Link href="/how-we-work">
-                <a className="nav-link">How We Work</a>
-              </Link>
-            </li>
-            <li className="nav-item">
-              <Link href="/embed-senior-engineers-cairo">
-                <a className="nav-link">Embed Engineers</a>
-              </Link>
-            </li>
-            <li className="nav-item">
-              <Link href="/contact">
-                <a className="nav-link">Contact Us</a>
-              </Link>
-            </li>
+            {navigation.map((item) => {
+              const active = isCurrent(router.asPath, item.href);
+              return (
+                <li className="nav-item" key={item.href}>
+                  <Link href={item.href}>
+                    <a
+                      className={`nav-link${item.cta ? " nav-cta" : ""}${
+                        active ? " active" : ""
+                      }`}
+                      aria-current={active ? "page" : undefined}
+                    >
+                      {item.label}
+                    </a>
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
         </div>
       </div>

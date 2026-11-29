@@ -5,8 +5,8 @@ import ContactWithMap from "../../components/Contact-with-map";
 import Navbar from "../../components/Navbar";
 import DarkTheme from "../../layouts/Dark";
 import { useNavbarScroll } from "../../hooks/useNavbarScroll";
+import siteUrl from "../../data/site";
 
-const siteUrl = "https://wemaad.net";
 const pageUrl = `${siteUrl}/contact/`;
 const title = "Contact WeMaAd | Hire Senior Cairo Engineers or Start a Build";
 const description =

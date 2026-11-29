@@ -13,7 +13,7 @@
   margin: 0 3px;
 }
 .navbar .navbar-nav .nav-link {
-  text-transform: capitalize;
+  text-transform: none;
 }
 .navbar .navbar-nav .nav-link,
 .video .vid .vid-butn .icon,
@@ -136,4 +136,110 @@ section.team.section-padding {
 }
 .faq-item p {
   margin-top: 16px;
+}
+.navbar .navbar-nav .nav-link.active {
+  color: #1bd8eb !important;
+}
+.navbar .navbar-nav .nav-link.nav-cta {
+  text-transform: none;
+  border: 1px solid #1bd8eb;
+  background: #1bd8eb;
+  color: #0c0f16;
+  border-radius: 2px;
+  padding: 8px 16px;
+  margin: 10px 8px 10px 18px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.navbar .navbar-nav .nav-link.nav-cta:hover,
+.navbar .navbar-nav .nav-link.nav-cta.active {
+  background: transparent;
+  color: #1bd8eb !important;
+}
+.hamenu .menu-links .main-menu > li.is-current .link,
+.hamenu .menu-links .main-menu > li .link.active {
+  color: #1bd8eb;
+}
+.hamenu .menu-links .main-menu > li.menu-cta-item .link.menu-cta {
+  color: #0c0f16;
+  background: #1bd8eb;
+  padding: 4px 16px;
+  border-radius: 2px;
+}
+.hamenu .menu-links .main-menu > li.menu-cta-item .link.menu-cta .nm {
+  color: #0c0f16;
+  opacity: 1;
+}
+.hamenu .menu-links .main-menu > li.menu-cta-item .link.menu-cta.active {
+  background: transparent;
+  color: #1bd8eb;
+  box-shadow: inset 0 0 0 1px #1bd8eb;
+}
+.hamenu .menu-links .main-menu > li.menu-cta-item .link.menu-cta.active .nm {
+  color: #1bd8eb;
+}
+.client-group + .client-group {
+  margin-top: 28px;
+}
+.client-group-label {
+  letter-spacing: 1px;
+  font-size: 14px;
+  text-transform: uppercase;
+  margin: 0 15px 18px;
+  opacity: 0.75;
+}
+.clients .client-caption {
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.4;
+  margin: 10px 0 0;
+}
+.embed-client {
+  text-align: center;
+}
+.embed-client img {
+  width: 88px;
+  height: auto;
+  margin: 0 auto 16px;
+}
+.embed-client p {
+  margin-top: 6px;
+}
+.hire-teaser {
+  margin-top: 80px;
+  padding-top: 80px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+.showcase-carus .caption .showcase-kind {
+  margin: 24px 0 0 20px;
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #1bd8eb;
+  position: relative;
+  z-index: 2;
+}
+@media screen and (max-width: 767px) {
+  header.embed-header.pages-header {
+    height: auto;
+    padding: 110px 0 64px;
+  }
+  header.embed-header .cont h1 {
+    font-size: 34px;
+    line-height: 1.15;
+  }
+}
+@media screen and (max-width: 991px) {
+  .navbar .navbar-nav .nav-link.nav-cta {
+    display: inline-block;
+    margin: 14px auto !important;
+  }
+  .navbar .navbar-collapse.show-with-trans {
+    max-height: 80vh;
+  }
+  .showcase-carus .caption .showcase-kind {
+    margin-left: 20px;
+    font-size: 11px;
+    letter-spacing: 1px;
+  }
 }

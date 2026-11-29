@@ -1,11 +1,15 @@
 /* eslint-disable @next/next/no-img-element */
 import React from "react";
+import { useRouter } from "next/router";
 import Split from "../../Split";
 import Link from "next/link";
 import appData from "../../../data/app.json";
+import navigation, { isCurrent } from "../../../data/navigation";
 import handleFullScreenNavbar from "../../../common/handleFullScreenNavbar";
 
-const NavbarFullMenu = ({ theme, lr }) => {
+const NavbarFullMenu = ({ theme }) => {
+  const router = useRouter();
+
   React.useEffect(() => {
     handleFullScreenNavbar();
   }, []);
@@ -21,12 +25,12 @@ const NavbarFullMenu = ({ theme, lr }) => {
               <a className="d-flex">
                 {theme ? (
                   theme === "light" ? (
-                    <img src={`${appData.darkLogo}`} alt="logo" />
+                    <img src={`${appData.darkLogo}`} alt="WeMaAd" />
                   ) : (
-                    <img src={`${appData.lightLogo}`} alt="logo" />
+                    <img src={`${appData.lightLogo}`} alt="WeMaAd" />
                   )
                 ) : (
-                  <img src={`${appData.lightLogo}`} alt="logo" />
+                  <img src={`${appData.lightLogo}`} alt="WeMaAd" />
                 )}
                 <h3>WeMaAd</h3>
               </a>
@@ -52,51 +56,30 @@ const NavbarFullMenu = ({ theme, lr }) => {
             <div className="col-lg-9 col-md-8">
               <div className="menu-links">
                 <ul className="main-menu">
-                  <li>
-                    <div className="o-hidden">
-                      <Link href="/">
-                        <a className="link">
-                          <span className="nm">01.</span>Home
-                        </a>
-                      </Link>
-                    </div>
-                  </li>
-                  <li>
-                    <div className="o-hidden">
-                      <Link href="/about">
-                        <a className="link">
-                          <span className="nm">02.</span>About Us
-                        </a>
-                      </Link>
-                    </div>
-                  </li>
-                  <li>
-                    <div className="o-hidden">
-                      <Link href="/how-we-work">
-                        <a className="link">
-                          <span className="nm">03.</span>How We Work
-                        </a>
-                      </Link>
-                    </div>
-                  </li>
-                  <li>
-                    <div className="o-hidden">
-                      <Link href="/showcase2">
-                        <a className="link">
-                          <span className="nm">04.</span>Showcases
-                        </a>
-                      </Link>
-                    </div>
-                  </li>
-                  <li>
-                    <div className="o-hidden">
-                      <Link href="/contact">
-                        <a className="link">
-                          <span className="nm">05.</span>Contact Us
-                        </a>
-                      </Link>
-                    </div>
-                  </li>
+                  {navigation.map((item, index) => {
+                    const active = isCurrent(router.asPath, item.href);
+                    const number = String(index + 1).padStart(2, "0");
+                    return (
+                      <li
+                        key={item.href}
+                        className={item.cta ? "menu-cta-item" : undefined}
+                      >
+                        <div className="o-hidden">
+                          <Link href={item.href}>
+                            <a
+                              className={`link${item.cta ? " menu-cta" : ""}${
+                                active ? " active" : ""
+                              }`}
+                              aria-current={active ? "page" : undefined}
+                            >
+                              <span className="nm">{number}.</span>
+                              {item.label}
+                            </a>
+                          </Link>
+                        </div>
+                      </li>
+                    );
+                  })}
                 </ul>
               </div>
             </div>

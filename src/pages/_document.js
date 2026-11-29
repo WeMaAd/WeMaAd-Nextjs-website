@@ -17,10 +17,6 @@ class MyDocument extends Document {
             name="keywords"
             content="embed senior developers, hire remote engineers Cairo, staff augmentation, end-to-end product development, offshore development Egypt, SaaS development, embedded engineering team, product studio Cairo"
           />
-          <meta
-            name="description"
-            content="WeMaAd embeds senior engineers from Cairo directly into your team — or builds your entire product end-to-end. Two models, one team."
-          />
           <meta name="author" content="WeMaAd" />
           <meta name="robots" content="index, follow" />
           <meta

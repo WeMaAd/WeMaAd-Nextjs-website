@@ -7,12 +7,12 @@ import HowWeWorkHeader from "../../components/How-we-work-header";
 import Navbar from "../../components/Navbar";
 import DarkTheme from "../../layouts/Dark";
 import { useNavbarScroll } from "../../hooks/useNavbarScroll";
+import siteUrl from "../../data/site";
 
-const siteUrl = "https://wemaad.net";
 const pageUrl = `${siteUrl}/how-we-work/`;
-const title = "How We Work | Embed Senior Engineers or Build End-to-End — WeMaAd";
+const title = "Build a Product | End-to-End Product Development — WeMaAd";
 const description =
-  "See how WeMaAd works: embed senior Cairo engineers into your team with HR and management handled, or hand us the full build from architecture to delivery.";
+  "How a WeMaAd build works: discovery, architecture, build and iterate, then launch and handoff. From MVP to production, with full code and infrastructure ownership.";
 
 const HowWeWork = () => {
   const navbarRef = React.useRef(null);

@@ -13,8 +13,8 @@ import Team1 from "../../components/Team1";
 import VideoWithTestimonials from "../../components/Video-with-testimonials";
 import DarkTheme from "../../layouts/Dark";
 import { useNavbarScroll } from "../../hooks/useNavbarScroll";
+import siteUrl from "../../data/site";
 
-const siteUrl = "https://wemaad.net";
 const pageUrl = `${siteUrl}/about/`;
 const title = "About WeMaAd | Cairo Senior Product Engineering Studio";
 const description =

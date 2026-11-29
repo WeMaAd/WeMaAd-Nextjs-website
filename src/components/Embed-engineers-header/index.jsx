@@ -4,7 +4,7 @@ import Link from "next/link";
 const EmbedEngineersHeader = () => {
   return (
     <header
-      className="pages-header bg-img valign parallaxie"
+      className="pages-header embed-header bg-img valign parallaxie"
       style={{ backgroundImage: "url(/img/slid/aboutUs.png)" }}
       data-overlay-dark="6"
     >
@@ -21,7 +21,7 @@ const EmbedEngineersHeader = () => {
                 }}
               >
                 Senior product engineers who join your standups, Slack, and
-                sprints — or WeMaAd owns the full build end-to-end.
+                sprints. WeMaAd handles HR, contracts, and management.
               </p>
               <div className="path">
                 <Link href="/">
@@ -45,9 +45,6 @@ const EmbedEngineersHeader = () => {
                   <a className="btn-curve btn-lit">
                     <span>Get In Touch</span>
                   </a>
-                </Link>
-                <Link href="/showcase2">
-                  <a className="simple-btn">See end-to-end builds &rarr;</a>
                 </Link>
               </div>
             </div>

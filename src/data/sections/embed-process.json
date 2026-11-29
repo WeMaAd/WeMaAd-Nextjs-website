@@ -1,0 +1,24 @@
+{
+  "steps": [
+    {
+      "num": "01",
+      "title": "Brief Us",
+      "body": "Tell us the role, the stack, and the team context. We'll confirm fit within 48 hours."
+    },
+    {
+      "num": "02",
+      "title": "We Match",
+      "body": "We propose one or two engineers from our senior pool. You interview them just like a direct hire."
+    },
+    {
+      "num": "03",
+      "title": "Engineer Joins Your Team",
+      "body": "They work in your tools, your timezone, with your clients — as if they're on your payroll."
+    },
+    {
+      "num": "04",
+      "title": "We Handle the Rest",
+      "body": "HR, contracts, payroll, and performance management stay with us. You get the output without the overhead."
+    }
+  ]
+}

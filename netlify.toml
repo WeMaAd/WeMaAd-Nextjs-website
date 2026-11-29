@@ -5,3 +5,16 @@
 [build.environment]
   NODE_VERSION = "20"
   NETLIFY_NEXT_PLUGIN_SKIP = "true"
+
+# /showcase/ has never been a page. Keep /showcase2/ as the portfolio URL.
+[[redirects]]
+  from = "/showcase"
+  to = "/showcase2/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/showcase/"
+  to = "/showcase2/"
+  status = 301
+  force = true

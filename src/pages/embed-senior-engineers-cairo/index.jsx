@@ -9,13 +9,13 @@ import Navbar from "../../components/Navbar";
 import DarkTheme from "../../layouts/Dark";
 import { useNavbarScroll } from "../../hooks/useNavbarScroll";
 import faqData from "../../data/sections/embed-engineers-faq.json";
+import siteUrl from "../../data/site";
 
-const siteUrl = "https://wemaad.net";
 const pagePath = "/embed-senior-engineers-cairo/";
 const pageUrl = `${siteUrl}${pagePath}`;
 const title = "Embed Senior Software Engineers from Cairo | WeMaAd";
 const description =
-  "WeMaAd embeds senior software engineers from Cairo into your team, or builds your product end-to-end. Senior talent for US, European, and GCC/MENA teams — zero hiring overhead.";
+  "Embed senior software engineers from Cairo into your team. They join your standups, Slack, and sprints in your timezone. WeMaAd handles HR, contracts, and management.";
 
 const serviceSchema = {
   "@context": "https://schema.org",

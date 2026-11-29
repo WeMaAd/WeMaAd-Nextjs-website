@@ -1,15 +1,17 @@
+/* eslint-disable @next/next/no-img-element */
 import React from "react";
 import Link from "next/link";
 import Split from "../Split";
-import PortfolioCustomColumn from "../Portfolio-custom-column";
-import howWeWorkData from "../../data/sections/how-we-work.json";
+import clientsData from "../../data/sections/clients1.json";
+import embedProcess from "../../data/sections/embed-process.json";
 
-const hirePath = howWeWorkData.find((path) => path.id === "hire");
+const embeddedClients = clientsData.filter(
+  (client) => client.engagement === "embedded"
+);
 
 const EmbedEngineersContent = () => {
   return (
     <>
-      {/* Quotable who / what / for-whom paragraph */}
       <section className="intro-section section-padding pb-0">
         <div className="container">
           <div className="row">
@@ -23,15 +25,12 @@ const EmbedEngineersContent = () => {
                 <Split>
                   <p className="wow txt words chars splitting" data-splitting>
                     WeMaAd embeds senior software engineers from Cairo into
-                    your team, or builds your product end-to-end — with
-                    engineering quality, communication, and timelines treated
-                    as first-class. We work with product teams in the US,
-                    Europe, and the GCC/MENA region that need senior
-                    engineering capacity without opening a local hiring
-                    entity. Engineers work in your tools, your sprints, and
-                    your timezone overlap; WeMaAd handles HR, contracts, and
-                    management. Prefer to hand us the whole build? We scope,
-                    design, and ship it — architecture through delivery.
+                    your team. They join your standups, Slack, and sprints,
+                    work in your timezone overlap, and ship on your codebase.
+                    WeMaAd handles HR, contracts, and management, so you get
+                    senior capacity without opening a local hiring entity. We
+                    work with product teams in the US, Europe, and the
+                    GCC/MENA region.
                   </p>
                 </Split>
               </div>
@@ -40,7 +39,6 @@ const EmbedEngineersContent = () => {
         </div>
       </section>
 
-      {/* Who this is for */}
       <section className="services section-padding">
         <div className="container">
           <div className="sec-head custom-font text-center mb-80">
@@ -84,52 +82,6 @@ const EmbedEngineersContent = () => {
         </div>
       </section>
 
-      {/* Two ways to work */}
-      <section className="services sub-bg section-padding">
-        <div className="container">
-          <div className="sec-head custom-font text-center mb-80">
-            <h6>Two Ways To Work</h6>
-            <Split>
-              <h3 className="wow words chars splitting" data-splitting>
-                Embed, Or Build.
-              </h3>
-            </Split>
-          </div>
-          <div className="row">
-            <div className="col-lg-6 md-mb50">
-              <div className="item">
-                <span className="icon pe-7s-users"></span>
-                <h6>Embedded Engineering</h6>
-                <p>
-                  Vetted senior Cairo engineers join your standups, Slack,
-                  sprints, and codebase — as if they were on your payroll.
-                  WeMaAd handles HR, contracts, and management; you keep the
-                  roadmap.
-                </p>
-                <Link href="/how-we-work#hire">
-                  <a className="simple-btn mt-20">See how embedding works &rarr;</a>
-                </Link>
-              </div>
-            </div>
-            <div className="col-lg-6">
-              <div className="item">
-                <span className="icon pe-7s-display2"></span>
-                <h6>End-to-End Product Builds</h6>
-                <p>
-                  From MVP to production — architecture, development, and
-                  delivery. An end-to-end product build means WeMaAd owns the
-                  work so you can focus on the business.
-                </p>
-                <Link href="/how-we-work#build">
-                  <a className="simple-btn mt-20">See how builds work &rarr;</a>
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Why teams choose embedded engineering with WeMaAd */}
       <section className="min-area">
         <div className="container">
           <div className="row">
@@ -180,14 +132,13 @@ const EmbedEngineersContent = () => {
         </div>
       </section>
 
-      {/* Proof — real portfolio only, single source of truth */}
       <section className="section-padding pb-0">
         <div className="container">
           <div className="sec-head custom-font text-center mb-80">
             <h6>Proof</h6>
             <Split>
               <h3 className="wow words chars splitting" data-splitting>
-                Real Work.
+                The Teams.
               </h3>
             </Split>
             <p
@@ -197,15 +148,34 @@ const EmbedEngineersContent = () => {
                 textAlign: "center",
               }}
             >
-              Not slideware or invented case studies — a sample of products
-              already live.
+              Senior engineers embedded with these teams.
             </p>
           </div>
+          <div className="row justify-content-center">
+            {embeddedClients.map((client) => (
+              <div className="col-md-4 mb-40" key={client.id}>
+                <div className="embed-client">
+                  {client.darkImage ? (
+                    <img
+                      src={client.darkImage}
+                      alt=""
+                      width={88}
+                      height={48}
+                    />
+                  ) : null}
+                  <h6>
+                    <a href={client.url} target="_blank" rel="noreferrer">
+                      {client.name}
+                    </a>
+                  </h6>
+                  <p>{client.place}</p>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
-        <PortfolioCustomColumn column={2} hideSectionTitle />
       </section>
 
-      {/* How it works */}
       <section className="how-we-work-detail section-padding sub-bg">
         <div className="container">
           <div className="sec-head custom-font text-center mb-80">
@@ -218,7 +188,7 @@ const EmbedEngineersContent = () => {
           </div>
           <div className="row">
             <div className="col-lg-7 offset-lg-1">
-              {hirePath.steps.map((step) => (
+              {embedProcess.steps.map((step) => (
                 <div
                   key={step.num}
                   className="step-row mb-40"
@@ -245,17 +215,28 @@ const EmbedEngineersContent = () => {
                   </div>
                 </div>
               ))}
-              <Link href="/how-we-work">
-                <a className="simple-btn mt-20">
-                  See the full process, including end-to-end builds &rarr;
-                </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section-padding">
+        <div className="container">
+          <div className="row">
+            <div className="col-lg-8">
+              <h4 className="custom-font">Prefer a full build?</h4>
+              <p style={{ marginTop: "20px", maxWidth: "560px" }}>
+                Hand us the whole product, from architecture through
+                delivery, instead of embedding an engineer.
+              </p>
+              <Link href="/how-we-work#build">
+                <a className="simple-btn mt-20">Prefer a full build? &rarr;</a>
               </Link>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Final CTA — repeat H1 intent */}
       <section className="section-padding pb-0">
         <div className="container">
           <div className="row">

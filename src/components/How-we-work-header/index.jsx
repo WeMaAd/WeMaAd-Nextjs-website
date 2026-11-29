@@ -12,14 +12,14 @@ const HowWeWorkHeader = () => {
         <div className="row">
           <div className="col-lg-12">
             <div className="cont text-center">
-              <h1>How We Work</h1>
+              <h1>Build a Product</h1>
               <div className="path">
                 <Link href="/">
                   <a>Home</a>
                 </Link>
                 <span>/</span>
                 <Link href="/how-we-work">
-                  <a className="active">How We Work</a>
+                  <a className="active">Build a Product</a>
                 </Link>
               </div>
             </div>
