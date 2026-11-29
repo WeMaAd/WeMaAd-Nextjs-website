@@ -104,3 +104,36 @@ section.next-prog {
 section.team.section-padding {
   overflow: hidden;
 }
+.faq-item {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 22px 0;
+}
+.faq-item:last-of-type {
+  border-bottom: 0;
+}
+.faq-item summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 18px;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+.faq-item summary::after {
+  content: "+";
+  color: #1bd8eb;
+  font-size: 24px;
+  font-weight: 300;
+  margin-left: 20px;
+  flex-shrink: 0;
+}
+.faq-item[open] summary::after {
+  content: "\2212";
+}
+.faq-item p {
+  margin-top: 16px;
+}
