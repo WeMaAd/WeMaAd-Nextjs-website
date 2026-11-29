@@ -18,6 +18,7 @@ Engineers are based in Cairo, Egypt.
 ## Pages
 
 - [Home](https://wemaad.net/): Overview of both engagement models, client testimonials, and portfolio
+- [Embed Senior Engineers from Cairo](https://wemaad.net/embed-senior-engineers-cairo/): Dedicated page on embedding senior Cairo software engineers into your team, who it's for, proof, process, and FAQ
 - [About](https://wemaad.net/about/): Our story, team, and engineering culture
 - [How We Work](https://wemaad.net/how-we-work/): Deep dive into the Embed and Build processes
 - [Showcase](https://wemaad.net/showcase2/): Portfolio of completed client projects

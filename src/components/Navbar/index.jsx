@@ -66,6 +66,11 @@ const Navbar = ({ lr, nr, theme }) => {
               </Link>
             </li>
             <li className="nav-item">
+              <Link href="/embed-senior-engineers-cairo">
+                <a className="nav-link">Embed Engineers</a>
+              </Link>
+            </li>
+            <li className="nav-item">
               <Link href="/contact">
                 <a className="nav-link">Contact Us</a>
               </Link>

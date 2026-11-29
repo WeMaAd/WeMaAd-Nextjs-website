@@ -39,7 +39,7 @@ const WhoWeWorkWith = () => {
                 Senior talent, your timezone, zero hiring overhead. We place
                 vetted engineers and handle all HR, contracts, and management.
               </p>
-              <Link href="/how-we-work#hire">
+              <Link href="/embed-senior-engineers-cairo">
                 <a className="simple-btn mt-20">See how it works &rarr;</a>
               </Link>
             </div>
