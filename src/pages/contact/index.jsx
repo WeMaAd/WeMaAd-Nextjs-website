@@ -1,9 +1,16 @@
 import React from "react";
+import Head from "next/head";
 import ContactHeader from "../../components/Contact-header";
 import ContactWithMap from "../../components/Contact-with-map";
 import Navbar from "../../components/Navbar";
 import DarkTheme from "../../layouts/Dark";
 import { useNavbarScroll } from "../../hooks/useNavbarScroll";
+
+const siteUrl = "https://wemaad.net";
+const pageUrl = `${siteUrl}/contact/`;
+const title = "Contact WeMaAd | Hire Senior Cairo Engineers or Start a Build";
+const description =
+  "Reach WeMaAd directly at hello@wemaad.net, WhatsApp, or LinkedIn to embed senior Cairo engineers into your team or start an end-to-end product build.";
 
 const Contact = () => {
   const fixedHeader = React.useRef(null);
@@ -24,13 +31,31 @@ const Contact = () => {
     return () => clearInterval(interval);
   }, []);
   return (
-    <DarkTheme>
-      <Navbar nr={navbarRef} />
-      <ContactHeader sliderRef={fixedHeader} />
-      <div className="main-content" ref={MainContent}>
-        <ContactWithMap />
-      </div>
-    </DarkTheme>
+    <>
+      <Head>
+        <title>{title}</title>
+        <link rel="canonical" href={pageUrl} />
+        <meta name="description" content={description} />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content={pageUrl} />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:image" content={`${siteUrl}/img/atom-logo-light.svg`} />
+        <meta property="og:site_name" content="WeMaAd" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:site" content="@WemaadL" />
+        <meta name="twitter:title" content={title} />
+        <meta name="twitter:description" content={description} />
+        <meta name="twitter:image" content={`${siteUrl}/img/atom-logo-light.svg`} />
+      </Head>
+      <DarkTheme>
+        <Navbar nr={navbarRef} />
+        <ContactHeader sliderRef={fixedHeader} />
+        <div className="main-content" ref={MainContent}>
+          <ContactWithMap />
+        </div>
+      </DarkTheme>
+    </>
   );
 };
 

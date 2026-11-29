@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1,
+    "question": "Can WeMaAd embed senior engineers into our existing team?",
+    "answer": "Yes. Engineers join your standups, Slack, sprints, and tools, working alongside your existing team. You keep ownership of the roadmap — WeMaAd supplies senior Cairo engineers and handles HR, contracts, and management."
+  },
+  {
+    "id": 2,
+    "question": "Where are the engineers based?",
+    "answer": "Cairo, Egypt, with working-hours overlap for teams in the US, Europe, and the GCC/MENA region."
+  },
+  {
+    "id": 3,
+    "question": "What stacks does WeMaAd work in?",
+    "answer": "Mainly Ruby on Rails and Next.js/React, plus Node.js, NestJS, Go, Python, and PostgreSQL. We also build APIs, SaaS products, and AI/LLM integrations."
+  },
+  {
+    "id": 4,
+    "question": "What's the difference between embedding an engineer and an end-to-end build?",
+    "answer": "Embedding adds senior engineering capacity inside your team — you keep the roadmap and the engineer works in your tools and rituals. An end-to-end product build means WeMaAd owns the work from architecture through delivery, so you hand off a scope rather than manage a hire."
+  },
+  {
+    "id": 5,
+    "question": "Is this staff augmentation, or something more?",
+    "answer": "It's embedded product engineering. WeMaAd pre-vets for seniority, handles HR, contracts, and management, and the engineers work directly inside your codebase, sprints, and client calls — not as a separate outsourced desk."
+  },
+  {
+    "id": 6,
+    "question": "How do we start?",
+    "answer": "Contact hello@wemaad.net or use Get In Touch on wemaad.net. Tell us the role, the stack, and your timezone, and we'll confirm fit within 48 hours."
+  }
+]

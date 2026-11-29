@@ -13,7 +13,7 @@ const Services2 = () => {
                 Embedded <br /> Engineering
               </h6>
               <div className="text-right">
-                <Link href="/about">
+                <Link href="/embed-senior-engineers-cairo">
                   <a className="more">
                     <i className="fas fa-chevron-right"></i>
                   </a>
@@ -32,7 +32,7 @@ const Services2 = () => {
                 End-to-End <br /> Product Builds
               </h6>
               <div className="text-right">
-                <Link href="/about">
+                <Link href="/how-we-work#build">
                   <a className="more">
                     <i className="fas fa-chevron-right"></i>
                   </a>
