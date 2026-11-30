@@ -25,13 +25,9 @@ const EmbedEngineersContent = () => {
               <div className="text">
                 <Split>
                   <p className="wow txt words chars splitting" data-splitting>
-                    WeMaAd embeds senior software engineers from Cairo into
-                    your team. They join your standups, Slack, and sprints,
-                    work in your timezone overlap, and ship on your codebase.
-                    WeMaAd handles HR, contracts, and management, so you get
-                    senior capacity without opening a local hiring entity. We
-                    work with product teams in the US, Europe, and the
-                    GCC/MENA region.
+                    Cairo engineers join your team, your hours, and your
+                    codebase. WeMaAd handles HR, contracts, and management.
+                    We work with product teams in the US, Europe, and the GCC.
                   </p>
                 </Split>
               </div>
@@ -52,7 +48,7 @@ const EmbedEngineersContent = () => {
           </div>
           <div className="row">
             {[
-              "US, European, and GCC/MENA startups and product teams",
+              "Product teams in the US, Europe, and the GCC",
               "Need senior engineering capacity without opening a local hiring entity",
               "Want senior software engineers, Cairo-based, who ship product — not take tickets",
               "Already work in (or need) Ruby on Rails, Next.js/React, Node.js, NestJS, Go, Python, PostgreSQL, or AI/LLM integration",
@@ -90,9 +86,8 @@ const EmbedEngineersContent = () => {
               <div className="content">
                 <h4 className="custom-font">Why Embed With WeMaAd.</h4>
                 <p style={{ marginTop: "20px" }}>
-                  For US startups weighing Egypt developers against other
-                  regions, timezone overlap, English fluency, and a
-                  senior-only bar are what tends to matter most.
+                  Timezone overlap, English, and a senior-only bar are what
+                  teams in the US, Europe, and the GCC usually weigh.
                 </p>
               </div>
             </div>
@@ -241,7 +236,7 @@ const EmbedEngineersContent = () => {
                 delivery, instead of embedding an engineer.
               </p>
               <Link href="/how-we-work#build">
-                <a className="simple-btn mt-20">Prefer a full build? &rarr;</a>
+                <a className="simple-btn mt-20">See the build process &rarr;</a>
               </Link>
             </div>
           </div>
@@ -267,9 +262,9 @@ const EmbedEngineersContent = () => {
               </p>
               <div className="embed-close-actions">
                 <BookCall />
-                <a className="simple-btn" href="mailto:hello@wemaad.net">
-                  hello@wemaad.net
-                </a>
+                <Link href="/contact">
+                  <a className="simple-btn">Get in Touch</a>
+                </Link>
               </div>
             </div>
           </div>

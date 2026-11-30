@@ -16,7 +16,9 @@ const initialsFor = (name) =>
     .map((part) => part[0].toUpperCase())
     .join("");
 
-const VideoWithTestimonials = () => {
+const VideoWithTestimonials = ({
+  background = "/img/slid/testimonials-home.jpg",
+}) => {
   const [isOpen, setOpen] = React.useState(false);
   const settings = {
     dots: true,
@@ -30,8 +32,7 @@ const VideoWithTestimonials = () => {
     <section className="block-sec">
       <div
         className="background bg-img section-padding pb-0"
-        // style={{ backgroundImage: `url(/img/slid/1-1.jpg)` }}
-        style={{ backgroundImage: `url(/img/slid/aboutUs.png)` }}
+        style={{ backgroundImage: `url(${background})` }}
         data-overlay-dark="8"
       >
         <div className="container">
@@ -68,7 +69,7 @@ const VideoWithTestimonials = () => {
 
                 <div className="cont">
                   <h3 className="wow" data-splitting>
-                    So that&apos;s us. There&apos;s no other way to put it.
+                    Clients, in their own words.
                   </h3>
                 </div>
               </div>

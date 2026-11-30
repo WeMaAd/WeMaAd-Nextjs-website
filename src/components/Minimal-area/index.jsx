@@ -20,7 +20,7 @@ const MinimalArea = () => {
               <img
                 className="thumparallax-down"
                 src="/img/min-area-1.jpg"
-                alt=""
+                alt="Engineers reviewing code together at a desk"
               />
             </div>
           </div>
@@ -37,8 +37,7 @@ const MinimalArea = () => {
 
               <Split>
                 <p className="wow txt words chars splitting" data-splitting>
-                  We build software that scales — not just websites that look
-                  good.
+                  A Cairo studio for senior product engineering.
                 </p>
               </Split>
               <ul className="feat">
@@ -57,9 +56,8 @@ const MinimalArea = () => {
                     <span>2</span> Our Goals
                   </h6>
                   <p>
-                    Help startups and scaling companies ship faster by embedding
-                    senior engineers directly into their teams, or building
-                    their products end-to-end.
+                    Help teams ship, either by embedding senior engineers or by
+                    building the product end to end.
                   </p>
                 </li>
                 <li className="wow fadeInUp" data-wow-delay=".6s">
@@ -70,7 +68,8 @@ const MinimalArea = () => {
                     You need senior engineers who communicate in English, work
                     in your timezone, and care about outcomes — not junior
                     throughput or closed tickets. WeMaAd is the reliable Cairo
-                    engineering partner for US and European teams.
+                    engineering partner for teams in the US, Europe, and the
+                    GCC.
                   </p>
                 </li>
               </ul>

@@ -34,9 +34,25 @@ section.testimonials {
 .contact-page .pages-header {
   overflow: hidden;
 }
-.CircularProgressbar {
-  width: 110px;
-  height: 110px;
+.stack-tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 28px auto 0;
+  padding: 0;
+  max-width: 760px;
+  list-style: none;
+}
+.stack-tag-list li {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 14px;
+  border: 1px solid rgba(27, 216, 235, 0.4);
+  color: #1bd8eb;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  line-height: 1.3;
 }
 .slick-prev,
 .slick-next {
@@ -373,8 +389,10 @@ a.linkedin-follow-link i {
 header.slider.slider-prlx .parallax-slider .swiper-slide-active .caption .book-call a.btn-curve,
 section.call-action .book-call a.btn-curve,
 header.embed-header .book-call a.btn-curve,
+header.page-hero .book-call a.btn-curve,
 header.works-header .book-call a.btn-curve,
 .embed-close-actions .book-call a.btn-curve,
+section.contact .book-call a.btn-curve,
 .book-call a.btn-curve {
   opacity: 1;
   transform: none;
@@ -415,12 +433,29 @@ a.linkedin-follow-link span {
 }
 .hero-actions .simple-btn,
 .embed-header-actions .simple-btn,
+.page-hero-actions .simple-btn,
 .embed-close-actions .simple-btn {
   opacity: 1;
   transform: none;
 }
-.embed-header-actions {
+.embed-header-actions,
+.page-hero-actions {
   margin-top: 32px;
+}
+.page-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px 28px;
+}
+.page-hero-actions > .book-call {
+  display: inline-flex;
+}
+header.pages-header.page-hero {
+  height: auto;
+  min-height: 70vh;
+  padding: 150px 0 80px;
 }
 header.embed-header.pages-header {
   height: auto;
@@ -527,8 +562,25 @@ header.embed-header.pages-header {
   font-weight: 600;
   letter-spacing: 1px;
 }
-.skills-circle .skills-row {
-  justify-content: center;
+.min-area .img {
+  padding: 24px 48px 24px 0;
+}
+.min-area .img:after {
+  left: 24px;
+  right: 0;
+  top: 0;
+  bottom: 0;
+}
+.min-area .content {
+  padding-top: 24px;
+  padding-bottom: 24px;
+}
+.min-area .img img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  position: relative;
+  z-index: 2;
 }
 .block-sec .testim-box {
   margin-bottom: 48px;
@@ -577,7 +629,24 @@ header.embed-header.pages-header {
     font-size: 12px;
     max-width: none;
   }
-  header.embed-header.pages-header {
+  header.embed-header.pages-header,
+  header.pages-header.page-hero {
+    min-height: 0;
     padding: 120px 0 64px;
+  }
+  .min-area .img,
+  .min-area .content {
+    padding: 0;
+  }
+  .min-area .img:after {
+    display: none;
+  }
+  .min-area .content {
+    padding-top: 28px;
+  }
+  .page-hero-actions,
+  .embed-header-actions,
+  .embed-close-actions {
+    justify-content: center;
   }
 }

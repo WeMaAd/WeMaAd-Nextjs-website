@@ -1,5 +1,5 @@
 import React from "react";
-import appData from "../../data/app.json";
+import BookCall from "../Book-call";
 
 const contactMethods = [
   {
@@ -41,14 +41,14 @@ const ContactWithMap = () => (
     <section className="contact section-padding">
       <div className="container">
 
-        {/* Headline */}
         <div className="row mb-80">
           <div className="col-lg-7">
-            <h3 className="custom-font wow" data-splitting>
-              Let&apos;s Talk.
+            <BookCall />
+            <h3 className="custom-font" style={{ marginTop: "36px" }}>
+              Or write to us.
             </h3>
-            <p style={{ marginTop: "20px", maxWidth: "480px" }}>
-              Reach us directly on any of the channels below. We get back to every message within one business day.
+            <p style={{ marginTop: "16px", maxWidth: "480px" }}>
+              Email, WhatsApp, or LinkedIn. We reply within one business day.
             </p>
           </div>
         </div>
@@ -78,29 +78,6 @@ const ContactWithMap = () => (
           ))}
         </div>
 
-        {/* Social row */}
-        <div className="row" style={{ marginTop: "60px" }}>
-          <div className="col-12">
-            <p
-              className="custom-font"
-              style={{ fontSize: "11px", letterSpacing: "4px", opacity: 0.4, marginBottom: "24px", textTransform: "uppercase" }}
-            >
-              Also find us on
-            </p>
-            <div className="social" style={{ display: "flex", gap: "20px" }}>
-              <a href={appData.social.instagram} className="icon" target="_blank" rel="noreferrer">
-                <i className="fab fa-instagram" />
-              </a>
-              <a href={appData.social.twitter} className="icon" target="_blank" rel="noreferrer">
-                <i className="fab fa-twitter" />
-              </a>
-              <a href={appData.social.linkedin} className="icon" target="_blank" rel="noreferrer">
-                <i className="fab fa-linkedin" />
-              </a>
-            </div>
-          </div>
-        </div>
-
       </div>
     </section>
 
@@ -113,13 +90,6 @@ const ContactWithMap = () => (
       />
     </div>
 
-    <footer className="footer-half sub-bg">
-      <div className="container">
-        <div className="copyrights text-center mt-0">
-          <p>© WeMaAd. All rights reserved.</p>
-        </div>
-      </div>
-    </footer>
   </>
 );
 

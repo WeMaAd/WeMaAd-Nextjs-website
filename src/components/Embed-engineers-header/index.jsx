@@ -6,7 +6,7 @@ const EmbedEngineersHeader = () => {
   return (
     <header
       className="pages-header embed-header bg-img valign parallaxie"
-      style={{ backgroundImage: "url(/img/slid/aboutUs.png)" }}
+      style={{ backgroundImage: "url(/img/slid/embed-header.jpg)" }}
       data-overlay-dark="6"
     >
       <div className="container">
@@ -34,7 +34,7 @@ const EmbedEngineersHeader = () => {
                 </Link>
               </div>
               <div className="embed-header-actions">
-                <BookCall align="center" />
+                <BookCall align="center" note={false} />
                 <Link href="/contact">
                   <a className="simple-btn">Get in Touch</a>
                 </Link>

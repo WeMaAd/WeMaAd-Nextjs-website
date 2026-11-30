@@ -15,7 +15,7 @@ const pagePath = "/embed-senior-engineers-cairo/";
 const pageUrl = `${siteUrl}${pagePath}`;
 const title = "Embed Senior Software Engineers from Cairo | WeMaAd";
 const description =
-  "Embed senior software engineers from Cairo into your team. They join your standups, Slack, and sprints in your timezone. WeMaAd handles HR, contracts, and management.";
+  "Embed senior software engineers from Cairo into your team. They join your standups, Slack, and sprints. For product teams in the US, Europe, and the GCC.";
 
 const serviceSchema = {
   "@context": "https://schema.org",
@@ -29,7 +29,7 @@ const serviceSchema = {
     name: "WeMaAd",
     url: `${siteUrl}/`,
   },
-  areaServed: ["United States", "Europe", "GCC", "MENA"],
+  areaServed: ["United States", "Europe", "GCC"],
 };
 
 const faqSchema = {

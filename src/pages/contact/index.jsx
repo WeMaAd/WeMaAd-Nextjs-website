@@ -2,6 +2,7 @@ import React from "react";
 import Head from "next/head";
 import ContactHeader from "../../components/Contact-header";
 import ContactWithMap from "../../components/Contact-with-map";
+import Footer from "../../components/Footer";
 import Navbar from "../../components/Navbar";
 import DarkTheme from "../../layouts/Dark";
 import { useNavbarScroll } from "../../hooks/useNavbarScroll";
@@ -10,7 +11,7 @@ import siteUrl from "../../data/site";
 const pageUrl = `${siteUrl}/contact/`;
 const title = "Contact WeMaAd | Hire Senior Cairo Engineers or Start a Build";
 const description =
-  "Reach WeMaAd directly at hello@wemaad.net, WhatsApp, or LinkedIn to embed senior Cairo engineers into your team or start an end-to-end product build.";
+  "Book a 30-minute call with WeMaAd, or write via hello@wemaad.net, WhatsApp, or LinkedIn. For teams in the US, Europe, and the GCC.";
 
 const Contact = () => {
   const fixedHeader = React.useRef(null);
@@ -53,6 +54,7 @@ const Contact = () => {
         <ContactHeader sliderRef={fixedHeader} />
         <div className="main-content" ref={MainContent}>
           <ContactWithMap />
+          <Footer />
         </div>
       </DarkTheme>
     </>

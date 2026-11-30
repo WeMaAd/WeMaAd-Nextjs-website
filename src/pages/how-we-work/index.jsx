@@ -12,7 +12,7 @@ import siteUrl from "../../data/site";
 const pageUrl = `${siteUrl}/how-we-work/`;
 const title = "Build a Product | End-to-End Product Development — WeMaAd";
 const description =
-  "How a WeMaAd build works: discovery, architecture, build and iterate, then launch and handoff. From MVP to production, with full code and infrastructure ownership.";
+  "How a WeMaAd build works: discovery, architecture, build and iterate, then launch and handoff. For teams in the US, Europe, and the GCC.";
 
 const HowWeWork = () => {
   const navbarRef = React.useRef(null);

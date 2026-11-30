@@ -120,11 +120,11 @@ const IntroWithSlider2 = () => {
                           <div className="hero-actions">
                             <div className="book-call-actions">
                               <BookCall note={false} />
-                              <Link href="/showcase2">
-                                <a className="simple-btn">
-                                  <span>Discover Works</span>
-                                </a>
-                              </Link>
+                            <Link href="/contact">
+                              <a className="simple-btn">
+                                <span>Get in Touch</span>
+                              </a>
+                            </Link>
                             </div>
                             <p className="book-call-note">{bookingNote}</p>
                           </div>
