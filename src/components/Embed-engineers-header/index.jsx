@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import BookCall from "../Book-call";
 
 const EmbedEngineersHeader = () => {
   return (
@@ -32,19 +33,10 @@ const EmbedEngineersHeader = () => {
                   <a className="active">Embed Senior Engineers</a>
                 </Link>
               </div>
-              <div
-                style={{
-                  display: "flex",
-                  flexWrap: "wrap",
-                  gap: "20px",
-                  justifyContent: "center",
-                  marginTop: "35px",
-                }}
-              >
+              <div className="embed-header-actions">
+                <BookCall align="center" />
                 <Link href="/contact">
-                  <a className="btn-curve btn-lit">
-                    <span>Get in Touch</span>
-                  </a>
+                  <a className="simple-btn">Get in Touch</a>
                 </Link>
               </div>
             </div>

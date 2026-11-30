@@ -8,6 +8,8 @@ import "swiper/css";
 import "swiper/css/pagination";
 import "swiper/css/navigation";
 import Split from "../Split";
+import BookCall from "../Book-call";
+import { bookingNote } from "../../data/booking";
 import fadeWhenScroll from "../../common/fadeWhenScroll";
 import removeSlashFromPagination from "../../common/removeSlashFromPagination";
 
@@ -115,11 +117,17 @@ const IntroWithSlider2 = () => {
                               )}
                             </h1>
                           </Split>
-                          <Link href="/showcase2">
-                            <a className="simple-btn mt-50">
-                              <span>Discover Works</span>
-                            </a>
-                          </Link>
+                          <div className="hero-actions">
+                            <div className="book-call-actions">
+                              <BookCall note={false} />
+                              <Link href="/showcase2">
+                                <a className="simple-btn">
+                                  <span>Discover Works</span>
+                                </a>
+                              </Link>
+                            </div>
+                            <p className="book-call-note">{bookingNote}</p>
+                          </div>
                         </div>
                       </div>
                     </div>

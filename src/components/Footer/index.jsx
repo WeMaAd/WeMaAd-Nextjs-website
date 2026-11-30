@@ -123,13 +123,16 @@ const Footer = () => {
                 Project notes and company updates are on our LinkedIn page.
               </p>
               <a
-                className="linkedin-follow-link"
+                className="btn-curve btn-color linkedin-follow-link"
                 href={appData.social.linkedin}
                 target="_blank"
                 rel="noreferrer"
+                data-no-cursor=""
               >
-                <i className="fab fa-linkedin"></i>
-                Follow WeMaAd
+                <span>
+                  <i className="fab fa-linkedin" aria-hidden="true"></i>
+                  Follow WeMaAd
+                </span>
               </a>
             </div>
           </div>

@@ -109,7 +109,11 @@ const VideoWithTestimonials = () => {
                                 {item.name}
                               </h6>
                               <span className="author-details">
-                                {item.position}, {item.company}
+                                {item.company &&
+                                item.company.trim().toLowerCase() !==
+                                  item.name.trim().toLowerCase()
+                                  ? `${item.position}, ${item.company}`
+                                  : item.position}
                                 <br />
                                 {item.location}
                                 {item.engagement ? (

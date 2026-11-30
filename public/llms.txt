@@ -9,11 +9,12 @@ WeMaAd operates on two engagement models for companies that need senior product 
 1. **Embed** — Senior engineers join an existing team. They work in that team's hours, tools, and codebase. WeMaAd handles HR, contracts, and management. Clients where senior engineers were embedded: VIU, High-Five, and Remotecoders, each in Switzerland.
 2. **Build** — WeMaAd owns a product end-to-end: discovery, architecture, build, and launch. Showcased products built this way include Amaken, Primo, Birth Guardians Egypt, and Sitr Garments Store.
 
-Engineers are based in Cairo, Egypt.
+Engineers are based in Cairo, Egypt. WeMaAd works in English only: standups, written updates, and client calls are in English.
 
 - **Specializations**: Ruby on Rails, Next.js, React, AI integration, SaaS development, PostgreSQL, API design
 - **Location**: Cairo, Egypt
 - **Contact**: hello@wemaad.net | +20 114 254 9787
+- **Book a call**: 30 minutes on Google Meet, Monday–Thursday, 10:00–17:00 Cairo time. https://calendar.google.com/calendar/appointments/schedules/AcZssZ1B_d8JDI4gDCaKsdElwRXylkOvcgadPASZpzLKPpYr5cUYuFmcNiKNiwRsBTRm78PpEMaFOKQK
 
 ## Pages
 

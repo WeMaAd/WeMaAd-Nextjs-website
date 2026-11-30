@@ -4,6 +4,7 @@
     "title": { "first": "VIU", "second": "" },
     "image": "/img/portfolio/full/viu-banner.png",
     "sub": "Senior engineers embedded · Switzerland",
+    "detail": "Full stack, about two years. React, Next.js, SPFx, AI integration, CMS.",
     "url": "https://www.viu.ch/"
   },
   {
@@ -11,6 +12,7 @@
     "title": { "first": "High-Five", "second": "" },
     "image": "/img/portfolio/full/high-five-banner.png",
     "sub": "Senior engineers embedded · Switzerland",
+    "detail": "Full stack, about one year, education platform. Rails, Next.js, AI (Flowise, Langfuse).",
     "url": "https://www.high-five.ai/"
   },
   {
@@ -18,6 +20,7 @@
     "title": { "first": "Remotecoders", "second": "" },
     "image": "/img/portfolio/full/remotecoders-banner.png",
     "sub": "Senior engineers embedded · Switzerland",
+    "detail": "Full stack, about three years. React, Next.js, Rails, Python, AI.",
     "url": "https://remotecoders.org/"
   },
   {

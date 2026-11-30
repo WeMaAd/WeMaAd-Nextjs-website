@@ -6,7 +6,9 @@
     "url": "https://www.viu.ch/",
     "name": "VIU",
     "engagement": "embedded",
-    "place": "Switzerland"
+    "place": "Switzerland",
+    "role": "Full stack, about two years",
+    "stack": ["React", "Next.js", "SPFx", "AI integration", "CMS"]
   },
   {
     "id": 1,
@@ -15,7 +17,9 @@
     "url": "https://www.high-five.ai/",
     "name": "High-Five",
     "engagement": "embedded",
-    "place": "Switzerland"
+    "place": "Switzerland",
+    "role": "Full stack, about one year, education platform",
+    "stack": ["Rails", "Next.js", "AI (Flowise, Langfuse)"]
   },
   {
     "id": 2,
@@ -24,7 +28,9 @@
     "url": "https://remotecoders.org/",
     "name": "Remotecoders",
     "engagement": "embedded",
-    "place": "Switzerland"
+    "place": "Switzerland",
+    "role": "Full stack, about three years",
+    "stack": ["React", "Next.js", "Rails", "Python", "AI"]
   },
   {
     "id": 4,
@@ -46,14 +52,6 @@
     "darkImage": "/img/clients/brands/dark/BirthGuardiansLogo.png",
     "url": "https://birthguardians-eg.org/",
     "name": "Birth Guardians",
-    "engagement": "built"
-  },
-  {
-    "id": 7,
-    "lightImage": "/img/clients/brands/light/CleaningCompanyLogo.svg",
-    "darkImage": "/img/clients/brands/dark/CleaningCompanyLogo.svg",
-    "url": "https://cleaningweb.vercel.app/",
-    "name": "Cleaning Website",
     "engagement": "built"
   },
   {

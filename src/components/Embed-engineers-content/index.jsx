@@ -4,6 +4,7 @@ import Link from "next/link";
 import Split from "../Split";
 import clientsData from "../../data/sections/clients1.json";
 import embedProcess from "../../data/sections/embed-process.json";
+import BookCall from "../Book-call";
 
 const embeddedClients = clientsData.filter(
   (client) => client.engagement === "embedded"
@@ -151,10 +152,10 @@ const EmbedEngineersContent = () => {
               Senior engineers embedded with these teams.
             </p>
           </div>
-          <div className="row justify-content-center">
+          <div className="embed-proof-row">
             {embeddedClients.map((client) => (
-              <div className="col-md-4 mb-40" key={client.id}>
-                <div className="embed-client">
+              <div className="embed-client" key={client.id}>
+                <div className="embed-logo">
                   {client.darkImage ? (
                     <img
                       src={client.darkImage}
@@ -163,13 +164,23 @@ const EmbedEngineersContent = () => {
                       height={48}
                     />
                   ) : null}
+                </div>
                   <h6>
                     <a href={client.url} target="_blank" rel="noreferrer">
                       {client.name}
                     </a>
                   </h6>
                   <p>{client.place}</p>
-                </div>
+                  {client.role ? (
+                    <p className="embed-client-role">{client.role}</p>
+                  ) : null}
+                  {client.stack ? (
+                    <ul className="embed-stack">
+                      {client.stack.map((tag) => (
+                        <li key={tag}>{tag}</li>
+                      ))}
+                    </ul>
+                  ) : null}
               </div>
             ))}
           </div>
@@ -254,19 +265,8 @@ const EmbedEngineersContent = () => {
                 Tell us the role, the stack, and your timezone. We&apos;ll
                 confirm fit within 48 hours.
               </p>
-              <div
-                style={{
-                  display: "flex",
-                  flexWrap: "wrap",
-                  gap: "20px",
-                  marginTop: "30px",
-                }}
-              >
-                <Link href="/contact">
-                  <a className="btn-curve btn-lit">
-                    <span>Get in Touch</span>
-                  </a>
-                </Link>
+              <div className="embed-close-actions">
+                <BookCall />
                 <a className="simple-btn" href="mailto:hello@wemaad.net">
                   hello@wemaad.net
                 </a>
