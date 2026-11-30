@@ -7,6 +7,15 @@ import ModalVideo from "react-modal-video";
 import "react-modal-video/css/modal-video.css";
 import clientsTestimonialData from "../../data/sections/clients-testimonial.json";
 
+const initialsFor = (name) =>
+  name
+    .replace(/^Dr\.?\s*/i, "")
+    .split(/\s+/)
+    .filter((part) => part && /[A-Za-z]/.test(part[0]))
+    .slice(0, 2)
+    .map((part) => part[0].toUpperCase())
+    .join("");
+
 const VideoWithTestimonials = () => {
   const [isOpen, setOpen] = React.useState(false);
   const settings = {
@@ -80,13 +89,18 @@ const VideoWithTestimonials = () => {
                   data-wow-delay=".5s"
                 >
                   {clientsTestimonialData.map((item) => (
-                    <>
                       <div className="item" key={item.id}>
                         <p>{item.testimonial}</p>
                         <div className="info">
                           <div className="img">
                             <div className="img-box">
-                              <img src={item.img} alt={`${item.name} — ${item.position} at ${item.company}`} width={70} height={70} loading="lazy" />
+                              {/placeholder/i.test(item.img || "") ? (
+                                <span className="author-initials" aria-hidden="true">
+                                  {initialsFor(item.name)}
+                                </span>
+                              ) : (
+                                <img src={item.img} alt="" width={70} height={70} loading="lazy" />
+                              )}
                             </div>
                           </div>
                           <div className="cont">
@@ -109,7 +123,6 @@ const VideoWithTestimonials = () => {
                           </div>
                         </div>
                       </div>
-                    </>
                   ))}
                 </Slider>
               </div>

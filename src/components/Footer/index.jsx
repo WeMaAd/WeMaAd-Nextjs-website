@@ -117,25 +117,26 @@ const Footer = () => {
                 </form>
               )}
             </div>
-            <div className="insta">
-              <h6 className="custom-font stit simple-btn">Instagram Post</h6>
-              <div className="insta-gallary">
-                <a href="https://www.instagram.com/wemaad.llc/">
-                  <img src="/img/insta/1-1.jpg" alt="WeMaAd Instagram post" width={60} height={60} loading="lazy" />
-                </a>
-                <a href="https://www.instagram.com/wemaad.llc/">
-                  <img src="/img/insta/2-1.jpg" alt="WeMaAd Instagram post" width={60} height={60} loading="lazy" />
-                </a>
-                <a href="https://www.instagram.com/wemaad.llc/">
-                  <img src="/img/insta/3-1.jpg" alt="WeMaAd Instagram post" width={60} height={60} loading="lazy" />
-                </a>
-              </div>
+            <div className="linkedin-follow">
+              <h6 className="custom-font stit simple-btn">LinkedIn</h6>
+              <p>
+                Project notes and company updates are on our LinkedIn page.
+              </p>
+              <a
+                className="linkedin-follow-link"
+                href={appData.social.linkedin}
+                target="_blank"
+                rel="noreferrer"
+              >
+                <i className="fab fa-linkedin"></i>
+                Follow WeMaAd
+              </a>
             </div>
           </div>
         </div>
         <div className="copyrights text-center">
           <p>
-            © WeMaAd with ♥ in World. All Rights Reserved.
+            © WeMaAd. All rights reserved.
           </p>
         </div>
       </div>

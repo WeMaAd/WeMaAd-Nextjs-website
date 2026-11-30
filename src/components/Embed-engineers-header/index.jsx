@@ -43,7 +43,7 @@ const EmbedEngineersHeader = () => {
               >
                 <Link href="/contact">
                   <a className="btn-curve btn-lit">
-                    <span>Get In Touch</span>
+                    <span>Get in Touch</span>
                   </a>
                 </Link>
               </div>

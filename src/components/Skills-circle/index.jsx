@@ -18,8 +18,8 @@ const SkillsCircle = ({ subBG, theme }) => {
   return (
     <section className={`skills-circle pt-50 pb-50 ${subBG ? "sub-bg" : ""}`}>
       <div className="container">
-        <div className="row">
-          <div className="col-lg-7">
+        <div className="row skills-row">
+          <div className="col-lg-8">
             <div className="">
               <div className="row">
                 <div className="col-md-6">

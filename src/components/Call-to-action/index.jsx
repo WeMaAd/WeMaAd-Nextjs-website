@@ -34,7 +34,7 @@ const CallToAction = ({ img, theme, subBG }) => {
                 } wow fadeInUp`}
                 data-wow-delay=".5s"
               >
-                <span>Get In Touch</span>
+                <span>Get in Touch</span>
               </a>
             </Link>
           </div>

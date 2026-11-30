@@ -264,7 +264,7 @@ const EmbedEngineersContent = () => {
               >
                 <Link href="/contact">
                   <a className="btn-curve btn-lit">
-                    <span>Get In Touch</span>
+                    <span>Get in Touch</span>
                   </a>
                 </Link>
                 <a className="simple-btn" href="mailto:hello@wemaad.net">

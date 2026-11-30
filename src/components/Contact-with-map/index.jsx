@@ -116,7 +116,7 @@ const ContactWithMap = () => (
     <footer className="footer-half sub-bg">
       <div className="container">
         <div className="copyrights text-center mt-0">
-          <p>© WeMaAd with ♥ in World. All Rights Reserved.</p>
+          <p>© WeMaAd. All rights reserved.</p>
         </div>
       </div>
     </footer>

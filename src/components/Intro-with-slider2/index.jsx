@@ -29,7 +29,7 @@ const IntroWithSlider2 = () => {
 
   return (
     <header className="slider slider-prlx">
-      <h1
+      <p
         style={{
           position: "absolute",
           width: "1px",
@@ -43,7 +43,7 @@ const IntroWithSlider2 = () => {
         }}
       >
         Embed Senior Engineers in Your Team — or Build End-to-End with WeMaAd
-      </h1>
+      </p>
       <div className="swiper-container parallax-slider">
         {!load ? (
           <Swiper
