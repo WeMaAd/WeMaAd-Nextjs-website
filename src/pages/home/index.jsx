@@ -22,7 +22,7 @@ const Homepage2 = () => {
   useNavbarScroll(navbarRef);
 
   const description =
-    "WeMaAd embeds senior engineers from Cairo into your team, or builds the product end to end, for teams in the US, Europe, and the GCC.";
+    "WeMaAd embeds senior engineers from Cairo into your team, or builds the product end to end, for teams in the US, Europe, the GCC and MENA.";
   const schemaOrg = {
     "@context": "https://schema.org",
     "@type": "Organization",
@@ -35,7 +35,7 @@ const Homepage2 = () => {
       addressLocality: "Cairo",
       addressCountry: "EG",
     },
-    areaServed: ["United States", "Europe", "GCC"],
+    areaServed: ["United States", "Europe", "GCC", "MENA"],
     contactPoint: {
       "@type": "ContactPoint",
       email: "hello@wemaad.net",

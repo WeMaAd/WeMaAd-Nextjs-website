@@ -16,7 +16,7 @@ const AboutIntro = () => {
               <Split>
                 <p className="wow txt words chars splitting" data-splitting>
                   WeMaAd is a Cairo software studio for product teams in the
-                  US, Europe, and the GCC. We embed senior engineers into an
+                  US, Europe, the GCC and MENA. We embed senior engineers into an
                   existing team, or we build the product from MVP to
                   production. Standups, written updates, and client calls are
                   in English.

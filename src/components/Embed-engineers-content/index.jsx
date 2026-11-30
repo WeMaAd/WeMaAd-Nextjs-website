@@ -27,7 +27,7 @@ const EmbedEngineersContent = () => {
                   <p className="wow txt words chars splitting" data-splitting>
                     Cairo engineers join your team, your hours, and your
                     codebase. WeMaAd handles HR, contracts, and management.
-                    We work with product teams in the US, Europe, and the GCC.
+                    We work with product teams in the US, Europe, the GCC and MENA.
                   </p>
                 </Split>
               </div>
@@ -48,7 +48,7 @@ const EmbedEngineersContent = () => {
           </div>
           <div className="row">
             {[
-              "Product teams in the US, Europe, and the GCC",
+              "Product teams in the US, Europe, the GCC and MENA",
               "Need senior engineering capacity without opening a local hiring entity",
               "Want senior software engineers, Cairo-based, who ship product — not take tickets",
               "Already work in (or need) Ruby on Rails, Next.js/React, Node.js, NestJS, Go, Python, PostgreSQL, or AI/LLM integration",
@@ -87,7 +87,7 @@ const EmbedEngineersContent = () => {
                 <h4 className="custom-font">Why Embed With WeMaAd.</h4>
                 <p style={{ marginTop: "20px" }}>
                   Timezone overlap, English, and a senior-only bar are what
-                  teams in the US, Europe, and the GCC usually weigh.
+                  teams in the US, Europe, the GCC and MENA usually weigh.
                 </p>
               </div>
             </div>

@@ -18,7 +18,7 @@ import siteUrl from "../../data/site";
 const pageUrl = `${siteUrl}/about/`;
 const title = "About WeMaAd | Cairo Senior Product Engineering Studio";
 const description =
-  "WeMaAd is a Cairo software studio embedding senior engineers into client teams, or building products end to end, for teams in the US, Europe, and the GCC.";
+  "WeMaAd is a Cairo software studio embedding senior engineers into client teams, or building products end to end, for teams in the US, Europe, the GCC and MENA.";
 
 const AboutDark = () => {
   const navbarRef = React.useRef(null);

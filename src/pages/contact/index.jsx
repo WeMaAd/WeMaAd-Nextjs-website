@@ -11,7 +11,7 @@ import siteUrl from "../../data/site";
 const pageUrl = `${siteUrl}/contact/`;
 const title = "Contact WeMaAd | Hire Senior Cairo Engineers or Start a Build";
 const description =
-  "Book a 30-minute call with WeMaAd, or write via hello@wemaad.net, WhatsApp, or LinkedIn. For teams in the US, Europe, and the GCC.";
+  "Book a 30-minute call with WeMaAd, or write via hello@wemaad.net, WhatsApp, or LinkedIn. For teams in the US, Europe, the GCC and MENA.";
 
 const Contact = () => {
   const fixedHeader = React.useRef(null);

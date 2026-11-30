@@ -3,8 +3,6 @@ import React from "react";
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
-import ModalVideo from "react-modal-video";
-import "react-modal-video/css/modal-video.css";
 import clientsTestimonialData from "../../data/sections/clients-testimonial.json";
 
 const initialsFor = (name) =>
@@ -20,6 +18,25 @@ const VideoWithTestimonials = ({
   background = "/img/slid/testimonials-home.jpg",
 }) => {
   const [isOpen, setOpen] = React.useState(false);
+  const playRef = React.useRef(null);
+  const closeRef = React.useRef(null);
+  const videoRef = React.useRef(null);
+
+  const closeStory = React.useCallback(() => {
+    if (videoRef.current) videoRef.current.pause();
+    setOpen(false);
+    if (playRef.current) playRef.current.focus();
+  }, []);
+
+  React.useEffect(() => {
+    if (!isOpen) return undefined;
+    const onKey = (event) => {
+      if (event.key === "Escape") closeStory();
+    };
+    document.addEventListener("keydown", onKey);
+    if (closeRef.current) closeRef.current.focus();
+    return () => document.removeEventListener("keydown", onKey);
+  }, [isOpen, closeStory]);
   const settings = {
     dots: true,
     infinite: true,
@@ -40,36 +57,24 @@ const VideoWithTestimonials = ({
             <div className="col-lg-6">
               <div className="vid-area">
                 <div className="vid-icon">
-                  {typeof window !== "undefined" && (
-                    <ModalVideo
-                      channel="vimeo"
-                      autoplay
-                      isOpen={isOpen}
-                      // videoId="127203262"
-                      videoId="749750726"
-                      onClose={() => setOpen(false)}
-                    />
-                  )}
-                  <a
+                  <button
+                    type="button"
                     className="vid"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      setOpen(true);
-                    }}
-                    // href="https://vimeo.com/127203262"
-                    href="https://vimeo.com/749750726"
+                    ref={playRef}
+                    onClick={() => setOpen(true)}
+                    aria-label="Play the WeMaAd story"
                   >
                     <div className="vid-butn">
                       <span className="icon">
                         <i className="fas fa-play"></i>
                       </span>
                     </div>
-                  </a>
+                  </button>
                 </div>
 
                 <div className="cont">
                   <h3 className="wow" data-splitting>
-                    Clients, in their own words.
+                    How WeMaAd works.
                   </h3>
                 </div>
               </div>
@@ -135,6 +140,40 @@ const VideoWithTestimonials = ({
           </div>
         </div>
       </div>
+      {isOpen ? (
+        <div className="story-modal" onClick={closeStory}>
+          <div
+            className="story-modal-panel"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="story-modal-title"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <div className="story-modal-bar">
+              <h2 id="story-modal-title">How WeMaAd works</h2>
+              <button
+                type="button"
+                className="story-modal-close"
+                ref={closeRef}
+                onClick={closeStory}
+              >
+                Close
+              </button>
+            </div>
+            <video
+              ref={videoRef}
+              className="story-modal-video"
+              controls
+              playsInline
+              preload="metadata"
+              poster="/img/wemaad-story-poster.jpg"
+              src="/video/wemaad-story.mp4"
+            >
+              How WeMaAd works. Senior product engineers from Cairo.
+            </video>
+          </div>
+        </div>
+      ) : null}
     </section>
   );
 };

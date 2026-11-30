@@ -68,8 +68,8 @@ const MinimalArea = () => {
                     You need senior engineers who communicate in English, work
                     in your timezone, and care about outcomes — not junior
                     throughput or closed tickets. WeMaAd is the reliable Cairo
-                    engineering partner for teams in the US, Europe, and the
-                    GCC.
+                    engineering partner for teams in the US, Europe, the GCC
+                    and MENA.
                   </p>
                 </li>
               </ul>
