@@ -10,16 +10,33 @@ const Footer = () => {
 
   const handleSubscribe = async (e) => {
     e.preventDefault();
-    const formData = new FormData(e.target);
+    const form = e.currentTarget;
+    const data = new FormData(form);
+    const email = String(data.get("email") || "").trim();
+    const website = String(data.get("website") || "").trim();
+
+    if (website) {
+      form.reset();
+      setSubError(false);
+      setSubscribed(true);
+      return;
+    }
+
+    const body = new URLSearchParams();
+    body.set("form-name", "newsletter");
+    body.set("email", email);
+    body.set("website", "");
+
     try {
-      const res = await fetch(appData.formEndpoint, {
+      const res = await fetch("/__forms.html", {
         method: "POST",
-        headers: { Accept: "application/json" },
-        body: formData,
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: body.toString(),
       });
       if (res.ok) {
+        setSubError(false);
         setSubscribed(true);
-        e.target.reset();
+        form.reset();
       } else {
         setSubError(true);
       }
@@ -97,7 +114,26 @@ const Footer = () => {
                   Thanks! You&apos;re subscribed.
                 </div>
               ) : (
-                <form onSubmit={handleSubscribe}>
+                <form
+                  className="newsletter-form"
+                  name="newsletter"
+                  action="/__forms.html"
+                  method="POST"
+                  data-netlify="true"
+                  netlify-honeypot="website"
+                  onSubmit={handleSubscribe}
+                >
+                  <input type="hidden" name="form-name" value="newsletter" />
+                  <div className="contact-hp" aria-hidden="true">
+                    <label htmlFor="newsletter-website">Website</label>
+                    <input
+                      id="newsletter-website"
+                      name="website"
+                      type="text"
+                      tabIndex={-1}
+                      autoComplete="off"
+                    />
+                  </div>
                   {subError && (
                     <div className="alert alert-danger" role="alert">
                       Something went wrong. Please try again.

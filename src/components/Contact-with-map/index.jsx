@@ -1,6 +1,5 @@
 import React from "react";
 import BookCall from "../Book-call";
-import appData from "../../data/app.json";
 
 const contactMethods = [
   {
@@ -72,19 +71,20 @@ const ContactWithMap = () => {
       return;
     }
 
-    const body = new FormData();
+    const body = new URLSearchParams();
+    body.set("form-name", "contact");
     body.set("name", name);
     body.set("email", email);
     body.set("company", company);
     body.set("message", message);
-    body.set("form_type", "contact");
+    body.set("website", "");
 
     setStatus("sending");
     try {
-      const res = await fetch(appData.formEndpoint, {
+      const res = await fetch("/__forms.html", {
         method: "POST",
-        headers: { Accept: "application/json" },
-        body,
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: body.toString(),
       });
       if (!res.ok) {
         setStatus("error");
@@ -113,12 +113,15 @@ const ContactWithMap = () => {
               </p>
               <form
                 className="contact-form"
-                action={appData.formEndpoint}
+                name="contact"
+                action="/__forms.html"
                 method="POST"
+                data-netlify="true"
+                netlify-honeypot="website"
                 noValidate
                 onSubmit={onSubmit}
               >
-                <input type="hidden" name="form_type" value="contact" />
+                <input type="hidden" name="form-name" value="contact" />
                 <div className="contact-hp" aria-hidden="true">
                   <label htmlFor="contact-website">Website</label>
                   <input

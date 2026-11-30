@@ -778,6 +778,9 @@ button.vid:focus-visible {
   opacity: 0.6;
   cursor: wait;
 }
+.newsletter-form {
+  position: relative;
+}
 .contact-hp {
   position: absolute;
   left: -10000px;
