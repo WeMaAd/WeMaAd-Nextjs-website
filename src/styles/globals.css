@@ -153,6 +153,118 @@ section.team.section-padding {
 .faq-item p {
   margin-top: 16px;
 }
+.faq-item a,
+.compare-copy a {
+  color: #1bd8eb;
+}
+.compare-copy h2 {
+  font-size: 34px;
+  line-height: 1.25;
+  margin-bottom: 18px;
+}
+.compare-copy p + p {
+  margin-top: 16px;
+}
+.compare-follow {
+  margin-top: 36px;
+}
+.compare-swipe {
+  display: none;
+  margin: 0 0 12px;
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 13px;
+}
+.compare-caption {
+  caption-side: bottom;
+  text-align: left;
+  padding-top: 10px;
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 13px;
+}
+.compare-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.compare-table {
+  width: 100%;
+  min-width: 980px;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.compare-table th,
+.compare-table td {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 12px 14px;
+  vertical-align: top;
+  text-align: left;
+  font-weight: 400;
+}
+.compare-table thead th {
+  color: #1bd8eb;
+  font-weight: 600;
+}
+.compare-table tbody th {
+  color: #fff;
+  font-weight: 600;
+}
+.compare-table th:first-child,
+.compare-table td:first-child {
+  position: sticky;
+  left: 0;
+  background: #0c0f16;
+  min-width: 148px;
+  z-index: 1;
+}
+.compare-list,
+.compare-steps {
+  margin: 8px 0 0;
+  padding: 0;
+}
+.compare-list li,
+.compare-steps li {
+  position: relative;
+  margin: 0 0 14px;
+  color: #c8c8c8;
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 1.7;
+}
+.compare-list li {
+  padding-left: 18px;
+}
+.compare-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.7em;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #1bd8eb;
+}
+.compare-steps li {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+}
+.compare-steps li span {
+  color: #1bd8eb;
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 32px;
+  line-height: 1;
+  min-width: 28px;
+}
+.compare-steps li p {
+  margin: 0;
+}
+header.compare-header .cont h1 {
+  font-size: 40px;
+  line-height: 1.2;
+  max-width: 920px;
+  margin-left: auto;
+  margin-right: auto;
+}
 .navbar .navbar-nav .nav-link.active {
   color: #1bd8eb !important;
 }
@@ -633,6 +745,15 @@ header.embed-header.pages-header {
   header.pages-header.page-hero {
     min-height: 0;
     padding: 120px 0 64px;
+  }
+  header.compare-header .cont h1 {
+    font-size: 28px;
+  }
+  .compare-swipe {
+    display: block;
+  }
+  .compare-copy h2 {
+    font-size: 28px;
   }
   .min-area .img,
   .min-area .content {

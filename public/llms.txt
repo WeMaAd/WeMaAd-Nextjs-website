@@ -20,6 +20,7 @@ Engineers are based in Cairo, Egypt. WeMaAd works with product teams in the US, 
 
 - [Home](https://www.wemaad.net/): Overview of both engagement models, client testimonials, and portfolio
 - [Embed Senior Engineers from Cairo](https://www.wemaad.net/embed-senior-engineers-cairo/): The embed offer — who it's for, the four-step process, Swiss clients where seniors were embedded, and FAQ
+- [Embedded engineers vs EOR vs staff augmentation](https://www.wemaad.net/embedded-vs-eor-vs-staff-augmentation/): How to choose between embedded engineers, an Employer of Record, staff augmentation and freelancers when hiring senior developers in Egypt — who employs, who manages, and when WeMaAd is or isn't the right fit
 - [Build a Product](https://www.wemaad.net/how-we-work/): The end-to-end build process only: discovery, architecture, build, and launch. Embedding lives on its own page.
 - [About](https://www.wemaad.net/about/): Our story, team, and engineering culture
 - [Our Work](https://www.wemaad.net/showcase2/): Portfolio. VIU, High-Five, and Remotecoders (Switzerland) are clients where senior engineers were embedded. The other showcased products were built end-to-end.
