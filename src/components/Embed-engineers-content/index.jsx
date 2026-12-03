@@ -51,7 +51,7 @@ const EmbedEngineersContent = () => {
               "Product teams in the US, Europe, the GCC and MENA",
               "Need senior engineering capacity without opening a local hiring entity",
               "Want senior software engineers, Cairo-based, who ship product — not take tickets",
-              "Already work in (or need) Ruby on Rails, Next.js/React, Node.js, NestJS, Go, Python, PostgreSQL, or AI/LLM integration",
+              "Already work in (or need) Ruby on Rails, Next.js/React, Node.js, NestJS, Go, Python, Java, PostgreSQL, AI/LLM integration, or data and AI engineering",
             ].map((text, i) => (
               <div className="col-lg-6 md-mb30" key={i}>
                 <div
@@ -112,7 +112,7 @@ const EmbedEngineersContent = () => {
                   },
                   {
                     title: "Proven stacks",
-                    body: "Ruby on Rails, Next.js, React, Node.js, NestJS, Go, Python, PostgreSQL, and AI/LLM integration.",
+                    body: "Ruby on Rails, Next.js, React, Node.js, NestJS, Go, Python, Java, PostgreSQL, AI/LLM integration, and data and AI engineering.",
                   },
                 ].map((item, i) => (
                   <li key={i}>

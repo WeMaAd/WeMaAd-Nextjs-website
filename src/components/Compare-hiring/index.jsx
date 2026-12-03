@@ -61,7 +61,7 @@ const youGet = [
 const rightFit = [
   "A product team in the US, Europe, the GCC or MENA that needs senior engineers without a local hiring entity.",
   "A CTO, tech lead or product owner on your side owns the roadmap. Engineers work in your standups, Slack, sprints and codebase.",
-  "Your stack is, or will be, Ruby on Rails, Next.js/React, Node.js, NestJS, Go, Python, PostgreSQL, or AI/LLM integration.",
+  "Your stack is, or will be, Ruby on Rails, Next.js/React, Node.js, NestJS, Go, Python, Java, PostgreSQL, AI/LLM integration, or data and AI engineering.",
   "You want seniors who ship product, not junior ticket-takers.",
   "You work in English. WeMaAd works in English only.",
 ];
