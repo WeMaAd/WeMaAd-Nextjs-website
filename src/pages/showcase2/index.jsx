@@ -3,12 +3,12 @@ import Head from "next/head";
 import NavbarFullMenu from "../../components/Navbar-full-menu/navbar-full-menu";
 import ShowcasesOneCenter from "../../components/Showcases-one-center";
 import DarkTheme from "../../layouts/Dark";
+import siteUrl from "../../data/site";
 
-const siteUrl = "https://wemaad.net";
 const pageUrl = `${siteUrl}/showcase2/`;
-const title = "Our Work | Products Built by WeMaAd";
+const title = "Our Work | Embedded Teams and Products Built — WeMaAd";
 const description =
-  "Portfolio of products WeMaAd has built end-to-end, including Amaken, Primo, Birth Guardians Egypt, and Sitr Garments Store.";
+  "VIU, High-Five, and Remotecoders (Switzerland) are clients where WeMaAd embedded senior engineers. Amaken, Primo, Birth Guardians Egypt, and Sitr Garments Store were built end-to-end.";
 
 const Showcase4Dark = () => {
   return (

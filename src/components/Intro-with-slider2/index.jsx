@@ -8,6 +8,8 @@ import "swiper/css";
 import "swiper/css/pagination";
 import "swiper/css/navigation";
 import Split from "../Split";
+import BookCall from "../Book-call";
+import { bookingNote } from "../../data/booking";
 import fadeWhenScroll from "../../common/fadeWhenScroll";
 import removeSlashFromPagination from "../../common/removeSlashFromPagination";
 
@@ -29,7 +31,7 @@ const IntroWithSlider2 = () => {
 
   return (
     <header className="slider slider-prlx">
-      <h1
+      <p
         style={{
           position: "absolute",
           width: "1px",
@@ -43,7 +45,7 @@ const IntroWithSlider2 = () => {
         }}
       >
         Embed Senior Engineers in Your Team — or Build End-to-End with WeMaAd
-      </h1>
+      </p>
       <div className="swiper-container parallax-slider">
         {!load ? (
           <Swiper
@@ -115,11 +117,17 @@ const IntroWithSlider2 = () => {
                               )}
                             </h1>
                           </Split>
-                          <Link href="/showcase2">
-                            <a className="simple-btn mt-50">
-                              <span>Discover Works</span>
-                            </a>
-                          </Link>
+                          <div className="hero-actions">
+                            <div className="book-call-actions">
+                              <BookCall note={false} />
+                            <Link href="/contact">
+                              <a className="simple-btn">
+                                <span>Get in Touch</span>
+                              </a>
+                            </Link>
+                            </div>
+                            <p className="book-call-note">{bookingNote}</p>
+                          </div>
                         </div>
                       </div>
                     </div>

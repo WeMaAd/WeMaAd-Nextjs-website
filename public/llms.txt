@@ -1,36 +1,38 @@
 # WeMaAd
 
-> WeMaAd embeds senior engineers from Cairo directly into your team — or builds your entire product end-to-end. Two models, one team.
+> WeMaAd embeds senior engineers from Cairo into your team, or builds the product end to end, for teams in the US, Europe, the GCC and MENA.
 
 ## About
 
-WeMaAd operates on two clear engagement models for companies that need high-quality engineering:
+WeMaAd operates on two engagement models for companies that need senior product engineering:
 
-1. **Embed** — We place senior engineers directly inside your existing team. They work your hours, in your tools, on your codebase. Same as a full-time hire, without the overhead.
-2. **Build** — We take full ownership of a product, end-to-end: from architecture and design through to deployment and delivery.
+1. **Embed** — Senior engineers join an existing team. They work in that team's hours, tools, and codebase. WeMaAd handles HR, contracts, and management. Clients where senior engineers were embedded: VIU, High-Five, and Remotecoders, each in Switzerland.
+2. **Build** — WeMaAd owns a product end-to-end: discovery, architecture, build, and launch. Showcased products built this way include Amaken, Primo, Birth Guardians Egypt, and Sitr Garments Store.
 
-Engineers are based in Cairo, Egypt.
+Engineers are based in Cairo, Egypt. WeMaAd works with product teams in the US, Europe, the GCC and MENA. WeMaAd works in English only: standups, written updates, and client calls are in English.
 
 - **Specializations**: Ruby on Rails, Next.js, React, AI integration, SaaS development, PostgreSQL, API design
 - **Location**: Cairo, Egypt
 - **Contact**: hello@wemaad.net | +20 114 254 9787
+- **Book a call**: 30 minutes on Google Meet, Monday–Thursday, 10:00–17:00 Cairo time. https://calendar.google.com/calendar/appointments/schedules/AcZssZ1B_d8JDI4gDCaKsdElwRXylkOvcgadPASZpzLKPpYr5cUYuFmcNiKNiwRsBTRm78PpEMaFOKQK
 
 ## Pages
 
-- [Home](https://wemaad.net/): Overview of both engagement models, client testimonials, and portfolio
-- [Embed Senior Engineers from Cairo](https://wemaad.net/embed-senior-engineers-cairo/): Dedicated page on embedding senior Cairo software engineers into your team, who it's for, proof, process, and FAQ
-- [About](https://wemaad.net/about/): Our story, team, and engineering culture
-- [How We Work](https://wemaad.net/how-we-work/): Deep dive into the Embed and Build processes
-- [Showcase](https://wemaad.net/showcase2/): Portfolio of completed client projects
-- [Contact](https://wemaad.net/contact/): Start a conversation about your next project
+- [Home](https://www.wemaad.net/): Overview of both engagement models, client testimonials, and portfolio
+- [Embed Senior Engineers from Cairo](https://www.wemaad.net/embed-senior-engineers-cairo/): The embed offer — who it's for, the four-step process, Swiss clients where seniors were embedded, and FAQ
+- [Embedded engineers vs EOR vs staff augmentation](https://www.wemaad.net/embedded-vs-eor-vs-staff-augmentation/): How to choose between embedded engineers, an Employer of Record, staff augmentation and freelancers when hiring senior developers in Egypt — who employs, who manages, and when WeMaAd is or isn't the right fit
+- [Build a Product](https://www.wemaad.net/how-we-work/): The end-to-end build process only: discovery, architecture, build, and launch. Embedding lives on its own page.
+- [About](https://www.wemaad.net/about/): Our story, team, and engineering culture
+- [Our Work](https://www.wemaad.net/showcase2/): Portfolio. VIU, High-Five, and Remotecoders (Switzerland) are clients where senior engineers were embedded. The other showcased products were built end-to-end.
+- [Contact](https://www.wemaad.net/contact/): Start a conversation about embedding an engineer or starting a build
 
 ## Engagement Models
 
 ### Embed
-Senior engineers integrated into your team as if they were in-house. Suitable when you need to scale your team quickly with senior-level engineering talent without the cost and delay of a full-time hire.
+Senior engineers integrated into your team as if they were in-house. Suitable when you need to scale your team quickly with senior-level engineering talent without the cost and delay of a full-time hire. The full process is on https://www.wemaad.net/embed-senior-engineers-cairo/.
 
 ### Build End-to-End
-WeMaAd owns the full product lifecycle — discovery, architecture, design, development, testing, and deployment. Suitable when you need a complete product built from scratch or a major feature delivered independently.
+WeMaAd owns the full product lifecycle — discovery, architecture, design, development, testing, and deployment. Suitable when you need a complete product built from scratch or a major feature delivered independently. The build process is on https://www.wemaad.net/how-we-work/.
 
 ## Social
 

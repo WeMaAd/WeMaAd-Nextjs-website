@@ -3,12 +3,40 @@ import React from "react";
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
-import ModalVideo from "react-modal-video";
-import "react-modal-video/css/modal-video.css";
 import clientsTestimonialData from "../../data/sections/clients-testimonial.json";
 
-const VideoWithTestimonials = () => {
+const initialsFor = (name) =>
+  name
+    .replace(/^Dr\.?\s*/i, "")
+    .split(/\s+/)
+    .filter((part) => part && /[A-Za-z]/.test(part[0]))
+    .slice(0, 2)
+    .map((part) => part[0].toUpperCase())
+    .join("");
+
+const VideoWithTestimonials = ({
+  background = "/img/slid/testimonials-home.jpg",
+}) => {
   const [isOpen, setOpen] = React.useState(false);
+  const playRef = React.useRef(null);
+  const closeRef = React.useRef(null);
+  const videoRef = React.useRef(null);
+
+  const closeStory = React.useCallback(() => {
+    if (videoRef.current) videoRef.current.pause();
+    setOpen(false);
+    if (playRef.current) playRef.current.focus();
+  }, []);
+
+  React.useEffect(() => {
+    if (!isOpen) return undefined;
+    const onKey = (event) => {
+      if (event.key === "Escape") closeStory();
+    };
+    document.addEventListener("keydown", onKey);
+    if (closeRef.current) closeRef.current.focus();
+    return () => document.removeEventListener("keydown", onKey);
+  }, [isOpen, closeStory]);
   const settings = {
     dots: true,
     infinite: true,
@@ -21,8 +49,7 @@ const VideoWithTestimonials = () => {
     <section className="block-sec">
       <div
         className="background bg-img section-padding pb-0"
-        // style={{ backgroundImage: `url(/img/slid/1-1.jpg)` }}
-        style={{ backgroundImage: `url(/img/slid/aboutUs.png)` }}
+        style={{ backgroundImage: `url(${background})` }}
         data-overlay-dark="8"
       >
         <div className="container">
@@ -30,36 +57,24 @@ const VideoWithTestimonials = () => {
             <div className="col-lg-6">
               <div className="vid-area">
                 <div className="vid-icon">
-                  {typeof window !== "undefined" && (
-                    <ModalVideo
-                      channel="vimeo"
-                      autoplay
-                      isOpen={isOpen}
-                      // videoId="127203262"
-                      videoId="749750726"
-                      onClose={() => setOpen(false)}
-                    />
-                  )}
-                  <a
+                  <button
+                    type="button"
                     className="vid"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      setOpen(true);
-                    }}
-                    // href="https://vimeo.com/127203262"
-                    href="https://vimeo.com/749750726"
+                    ref={playRef}
+                    onClick={() => setOpen(true)}
+                    aria-label="Play the WeMaAd story"
                   >
                     <div className="vid-butn">
                       <span className="icon">
                         <i className="fas fa-play"></i>
                       </span>
                     </div>
-                  </a>
+                  </button>
                 </div>
 
                 <div className="cont">
                   <h3 className="wow" data-splitting>
-                    So that&apos;s us. There&apos;s no other way to put it.
+                    How WeMaAd works.
                   </h3>
                 </div>
               </div>
@@ -68,10 +83,10 @@ const VideoWithTestimonials = () => {
               <div className="testim-box">
                 <div className="head-box">
                   <h6 className="wow fadeIn" data-wow-delay=".5s">
-                    Our Clients
+                    Built end-to-end
                   </h6>
                   <h4 className="wow fadeInLeft" data-wow-delay=".5s">
-                    What Client&apos;s Say?
+                    What clients say about the products we built.
                   </h4>
                 </div>
                 <Slider
@@ -80,13 +95,18 @@ const VideoWithTestimonials = () => {
                   data-wow-delay=".5s"
                 >
                   {clientsTestimonialData.map((item) => (
-                    <>
                       <div className="item" key={item.id}>
                         <p>{item.testimonial}</p>
                         <div className="info">
                           <div className="img">
                             <div className="img-box">
-                              <img src={item.img} alt={`${item.name} — ${item.position} at ${item.company}`} width={70} height={70} loading="lazy" />
+                              {/placeholder/i.test(item.img || "") ? (
+                                <span className="author-initials" aria-hidden="true">
+                                  {initialsFor(item.name)}
+                                </span>
+                              ) : (
+                                <img src={item.img} alt="" width={70} height={70} loading="lazy" />
+                              )}
                             </div>
                           </div>
                           <div className="cont">
@@ -95,15 +115,24 @@ const VideoWithTestimonials = () => {
                                 {item.name}
                               </h6>
                               <span className="author-details">
-                                {item.position}, {item.company}
+                                {item.company &&
+                                item.company.trim().toLowerCase() !==
+                                  item.name.trim().toLowerCase()
+                                  ? `${item.position}, ${item.company}`
+                                  : item.position}
                                 <br />
                                 {item.location}
+                                {item.engagement ? (
+                                  <>
+                                    <br />
+                                    {item.engagement}
+                                  </>
+                                ) : null}
                               </span>
                             </div>
                           </div>
                         </div>
                       </div>
-                    </>
                   ))}
                 </Slider>
               </div>
@@ -111,6 +140,40 @@ const VideoWithTestimonials = () => {
           </div>
         </div>
       </div>
+      {isOpen ? (
+        <div className="story-modal" onClick={closeStory}>
+          <div
+            className="story-modal-panel"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="story-modal-title"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <div className="story-modal-bar">
+              <h2 id="story-modal-title">How WeMaAd works</h2>
+              <button
+                type="button"
+                className="story-modal-close"
+                ref={closeRef}
+                onClick={closeStory}
+              >
+                Close
+              </button>
+            </div>
+            <video
+              ref={videoRef}
+              className="story-modal-video"
+              controls
+              playsInline
+              preload="metadata"
+              poster="/img/wemaad-story-poster.jpg"
+              src="/video/wemaad-story.mp4"
+            >
+              How WeMaAd works. Senior product engineers from Cairo.
+            </video>
+          </div>
+        </div>
+      ) : null}
     </section>
   );
 };

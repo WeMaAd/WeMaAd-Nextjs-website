@@ -1,5 +1,25 @@
 import React from "react";
+import Link from "next/link";
 import faqData from "../../data/sections/embed-engineers-faq.json";
+
+const compareLabel = "embedded engineers vs EOR vs staff augmentation";
+const compareHref = "/embedded-vs-eor-vs-staff-augmentation/";
+
+const FaqAnswer = ({ text }) => {
+  const index = text.indexOf(compareLabel);
+  if (index === -1) {
+    return <p>{text}</p>;
+  }
+  return (
+    <p>
+      {text.slice(0, index)}
+      <Link href={compareHref}>
+        <a>{compareLabel}</a>
+      </Link>
+      {text.slice(index + compareLabel.length)}
+    </p>
+  );
+};
 
 const EmbedEngineersFaq = () => {
   return (
@@ -18,7 +38,7 @@ const EmbedEngineersFaq = () => {
                 open={index === 0}
               >
                 <summary>{item.question}</summary>
-                <p>{item.answer}</p>
+                <FaqAnswer text={item.answer} />
               </details>
             ))}
           </div>

@@ -1,6 +1,6 @@
 import React from "react";
 import Split from "../Split";
-import Link from "next/link";
+import BookCall from "../Book-call";
 
 const CallToAction = ({ img, theme, subBG }) => {
   return (
@@ -10,7 +10,7 @@ const CallToAction = ({ img, theme, subBG }) => {
     >
       <div className="container">
         <div className="row">
-          <div className="col-md-8 col-lg-9">
+            <div className="col-md-7 col-lg-7">
             <div className="content sm-mb30">
               <Split>
                 <h6 className="wow words chars splitting" data-splitting>
@@ -26,17 +26,8 @@ const CallToAction = ({ img, theme, subBG }) => {
             </div>
           </div>
 
-          <div className="col-md-4 col-lg-3 valign">
-            <Link href="/contact">
-              <a
-                className={`btn-curve ${
-                  theme == "light" ? "btn-blc" : "btn-lit"
-                } wow fadeInUp`}
-                data-wow-delay=".5s"
-              >
-                <span>Get In Touch</span>
-              </a>
-            </Link>
+          <div className="col-md-5 col-lg-5 valign">
+            <BookCall theme={theme === "light" ? "dark" : "lit"} />
           </div>
         </div>
       </div>

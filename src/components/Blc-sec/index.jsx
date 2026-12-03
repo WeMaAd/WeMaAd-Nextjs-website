@@ -29,10 +29,8 @@ const BlcSec = () => {
             <div className="full-width">
               <Split>
                 <p className="wow txt words chars splitting" data-splitting>
-                  We never treat any part of a project as secondary —
-                  engineering quality, communication, and timelines are all
-                  essential. You&apos;ll work with senior engineers who think in
-                  outcomes, not tickets.
+                  Engineering, communication, and timelines stay with the same
+                  senior team.
                 </p>
               </Split>
               <Split>
@@ -41,7 +39,7 @@ const BlcSec = () => {
                     className="simple-btn custom-font mt-20 wow words chars splitting"
                     data-splitting
                   >
-                    <span>Know More</span>
+                    <span>About</span>
                   </a>
                 </Link>
               </Split>

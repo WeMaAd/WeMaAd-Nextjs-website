@@ -1,51 +1,54 @@
 [
   {
+    "id": 7,
+    "title": { "first": "VIU", "second": "" },
+    "image": "/img/portfolio/full/viu-banner.png",
+    "sub": "Senior engineers embedded · Switzerland",
+    "detail": "Full stack, about two years. React, Next.js, SPFx, AI integration, CMS.",
+    "url": "https://www.viu.ch/"
+  },
+  {
+    "id": 5,
+    "title": { "first": "High-Five", "second": "" },
+    "image": "/img/portfolio/full/high-five-banner.png",
+    "sub": "Senior engineers embedded · Switzerland",
+    "detail": "Full stack, about one year, education platform. Rails, Next.js, AI (Flowise, Langfuse).",
+    "url": "https://www.high-five.ai/"
+  },
+  {
+    "id": 6,
+    "title": { "first": "Remotecoders", "second": "" },
+    "image": "/img/portfolio/full/remotecoders-banner.png",
+    "sub": "Senior engineers embedded · Switzerland",
+    "detail": "Full stack, about three years. React, Next.js, Rails, Python, AI.",
+    "url": "https://remotecoders.org/"
+  },
+  {
+    "id": 4,
+    "title": { "first": "Amaken", "second": "" },
+    "image": "/img/portfolio/full/amaken-banner.png",
+    "sub": "Built end-to-end",
+    "url": "https://amaken.life/"
+  },
+  {
+    "id": 3,
+    "title": { "first": "Primo", "second": "App" },
+    "image": "/img/portfolio/full/primo-banner.png",
+    "sub": "Built end-to-end",
+    "url": "https://primo.build/"
+  },
+  {
     "id": 1,
     "title": { "first": "Birth", "second": "Guardians" },
     "image": "/img/portfolio/full/BirthGuardiansEgypt2.png",
-    "sub": "Web Design",
+    "sub": "Built end-to-end",
     "url": "https://birthguardians-eg.org/"
   },
   {
     "id": 2,
     "title": { "first": "Sitr Garments", "second": "Store" },
     "image": "/img/portfolio/full/sitrstore.jpg",
-    "sub": "eCommerce Store",
+    "sub": "Built end-to-end",
     "url": "https://sitrstore.com"
-  },
-  {
-    "id": 3,
-    "title": { "first": "Primo", "second": "App" },
-    "image": "/img/portfolio/full/primo-banner.png",
-    "sub": "Web Design",
-    "url": "https://primo.build/"
-  },
-  {
-    "id": 4,
-    "title": { "first": "Amaken", "second": "" },
-    "image": "/img/portfolio/full/amaken-banner.png",
-    "sub": "Next.js · NestJS · PostgreSQL",
-    "url": "https://amaken.life/"
-  },
-  {
-    "id": 5,
-    "title": { "first": "High", "second": "Five" },
-    "image": "/img/portfolio/full/high-five-banner.png",
-    "sub": "Senior Engineering",
-    "url": "https://www.high-five.ai/"
-  },
-  {
-    "id": 6,
-    "title": { "first": "Remote", "second": "Coders" },
-    "image": "/img/portfolio/full/remotecoders-banner.png",
-    "sub": "Senior Engineering",
-    "url": "https://remotecoders.org/"
-  },
-  {
-    "id": 7,
-    "title": { "first": "Viu", "second": "" },
-    "image": "/img/portfolio/full/viu-banner.png",
-    "sub": "Senior Engineering",
-    "url": "https://www.viu.ch/"
   }
 ]

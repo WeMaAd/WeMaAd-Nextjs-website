@@ -29,8 +29,17 @@ const mousecursor = () => {
       (cursorInner.style.visibility = "visible"),
       (cursorOuter.style.visibility = "visible");
   }
+  const growsCursor = function (item) {
+    return !(
+      item.hasAttribute("data-no-cursor") ||
+      item.classList.contains("btn-curve") ||
+      item.classList.contains("linkedin-follow-link") ||
+      item.classList.contains("nav-cta")
+    );
+  };
   document.querySelectorAll("a").forEach(function (item) {
     item.addEventListener("mouseenter", function () {
+      if (!growsCursor(item)) return;
       cursorInner.classList.add("cursor-hover"),
         cursorOuter.classList.add("cursor-hover");
     });

@@ -2,6 +2,7 @@
 import React from "react";
 import Link from "next/link";
 import appData from "../../data/app.json";
+import navigation from "../../data/navigation";
 
 const Footer = () => {
   const [subscribed, setSubscribed] = React.useState(false);
@@ -9,16 +10,33 @@ const Footer = () => {
 
   const handleSubscribe = async (e) => {
     e.preventDefault();
-    const formData = new FormData(e.target);
+    const form = e.currentTarget;
+    const data = new FormData(form);
+    const email = String(data.get("email") || "").trim();
+    const website = String(data.get("website") || "").trim();
+
+    if (website) {
+      form.reset();
+      setSubError(false);
+      setSubscribed(true);
+      return;
+    }
+
+    const body = new URLSearchParams();
+    body.set("form-name", "newsletter");
+    body.set("email", email);
+    body.set("website", "");
+
     try {
-      const res = await fetch(appData.formEndpoint, {
+      const res = await fetch("/__forms.html", {
         method: "POST",
-        headers: { Accept: "application/json" },
-        body: formData,
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: body.toString(),
       });
       if (res.ok) {
+        setSubError(false);
         setSubscribed(true);
-        e.target.reset();
+        form.reset();
       } else {
         setSubError(true);
       }
@@ -34,10 +52,12 @@ const Footer = () => {
           <div className="col-lg-5">
             <div className="cont">
               <div className="logo">
-                <a href="#0" className="d-flex">
-                  <img src={appData.lightLogo} alt="WeMaAd logo" width={32} height={32} loading="lazy" />
-                  <h2>WeMaAd</h2>
-                </a>
+                <Link href="/">
+                  <a className="d-flex">
+                    <img src={appData.lightLogo} alt="WeMaAd" width={32} height={32} loading="lazy" />
+                    <h2>WeMaAd</h2>
+                  </a>
+                </Link>
               </div>
               <div className="con-info custom-font">
                 <ul>
@@ -72,14 +92,7 @@ const Footer = () => {
             <div className="mb-50">
               <h6 className="custom-font stit simple-btn">Quick Links</h6>
               <ul style={{ listStyle: "none", padding: 0, marginTop: "15px" }}>
-                {[
-                  { href: "/", label: "Home" },
-                  { href: "/about/", label: "About Us" },
-                  { href: "/how-we-work/", label: "How We Work" },
-                  { href: "/embed-senior-engineers-cairo/", label: "Embed Engineers" },
-                  { href: "/showcase2/", label: "Our Work" },
-                  { href: "/contact/", label: "Contact Us" },
-                ].map(({ href, label }) => (
+                {navigation.map(({ href, label }) => (
                   <li key={href} style={{ marginBottom: "8px" }}>
                     <Link href={href}>
                       <a style={{ color: "inherit", opacity: 0.7 }}>{label}</a>
@@ -101,7 +114,26 @@ const Footer = () => {
                   Thanks! You&apos;re subscribed.
                 </div>
               ) : (
-                <form onSubmit={handleSubscribe}>
+                <form
+                  className="newsletter-form"
+                  name="newsletter"
+                  action="/__forms.html"
+                  method="POST"
+                  data-netlify="true"
+                  netlify-honeypot="website"
+                  onSubmit={handleSubscribe}
+                >
+                  <input type="hidden" name="form-name" value="newsletter" />
+                  <div className="contact-hp" aria-hidden="true">
+                    <label htmlFor="newsletter-website">Website</label>
+                    <input
+                      id="newsletter-website"
+                      name="website"
+                      type="text"
+                      tabIndex={-1}
+                      autoComplete="off"
+                    />
+                  </div>
                   {subError && (
                     <div className="alert alert-danger" role="alert">
                       Something went wrong. Please try again.
@@ -121,25 +153,29 @@ const Footer = () => {
                 </form>
               )}
             </div>
-            <div className="insta">
-              <h6 className="custom-font stit simple-btn">Instagram Post</h6>
-              <div className="insta-gallary">
-                <a href="https://www.instagram.com/wemaad.llc/">
-                  <img src="/img/insta/1-1.jpg" alt="WeMaAd Instagram post" width={60} height={60} loading="lazy" />
-                </a>
-                <a href="https://www.instagram.com/wemaad.llc/">
-                  <img src="/img/insta/2-1.jpg" alt="WeMaAd Instagram post" width={60} height={60} loading="lazy" />
-                </a>
-                <a href="https://www.instagram.com/wemaad.llc/">
-                  <img src="/img/insta/3-1.jpg" alt="WeMaAd Instagram post" width={60} height={60} loading="lazy" />
-                </a>
-              </div>
+            <div className="linkedin-follow">
+              <h6 className="custom-font stit simple-btn">LinkedIn</h6>
+              <p>
+                Project notes and company updates are on our LinkedIn page.
+              </p>
+              <a
+                className="btn-curve btn-color linkedin-follow-link"
+                href={appData.social.linkedin}
+                target="_blank"
+                rel="noreferrer"
+                data-no-cursor=""
+              >
+                <span>
+                  <i className="fab fa-linkedin" aria-hidden="true"></i>
+                  Follow WeMaAd
+                </span>
+              </a>
             </div>
           </div>
         </div>
         <div className="copyrights text-center">
           <p>
-            © WeMaAd with ♥ in World. All Rights Reserved.
+            © WeMaAd. All rights reserved.
           </p>
         </div>
       </div>

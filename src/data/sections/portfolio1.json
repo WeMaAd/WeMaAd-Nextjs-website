@@ -3,7 +3,7 @@
     "id": 1,
     "image": "/img/portfolio/mas/BirthGuardiansEgypt2.png",
     "title": "Birth Guardians Egypt",
-    "tags": ["Web Design"],
+    "tags": ["Built end-to-end"],
     "filterCategory": ["web"],
     "url": "https://birthguardians-eg.org/"
   },
@@ -11,7 +11,7 @@
     "id": 2,
     "image": "/img/portfolio/mas/sitrstore.jpg",
     "title": "Sitr Garments Store",
-    "tags": ["Web Design", "Branding"],
+    "tags": ["Built end-to-end"],
     "filterCategory": ["brand"],
     "url": "https://sitrstore.com"
   },
@@ -19,7 +19,7 @@
     "id": 3,
     "image": "/img/portfolio/mas/primo-banner.png",
     "title": "Primo",
-    "tags": ["Web Design"],
+    "tags": ["Built end-to-end"],
     "filterCategory": ["graphic"],
     "url": "https://primo.build/"
   },
@@ -27,7 +27,7 @@
     "id": 4,
     "image": "/img/portfolio/full/amaken-banner.png",
     "title": "Amaken",
-    "tags": ["Next.js", "NestJS", "PostgreSQL"],
+    "tags": ["Built end-to-end", "Next.js", "NestJS", "PostgreSQL"],
     "filterCategory": ["web"],
     "url": "https://amaken.life/"
   }

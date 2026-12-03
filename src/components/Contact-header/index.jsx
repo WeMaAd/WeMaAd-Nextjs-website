@@ -1,5 +1,6 @@
 import React from "react";
 import addParlx from "../../common/addParlx";
+import BookCall from "../Book-call";
 
 const ContactHeader = ({ sliderRef }) => {
   const [pageLoaded, setPageLoaded] = React.useState(false);
@@ -20,8 +21,9 @@ const ContactHeader = ({ sliderRef }) => {
                   <span>Let&apos;s</span>Talk About Your Project.
                 </h2>
                 <p>
-                  No forms. Just a direct conversation — we respond within one business day.
+                  Book a 30-minute call, or write to us below. We reply within one business day.
                 </p>
+                <BookCall align="center" />
               </div>
 
               <div className="bactxt custom-font valign">

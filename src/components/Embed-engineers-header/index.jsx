@@ -1,11 +1,12 @@
 import React from "react";
 import Link from "next/link";
+import BookCall from "../Book-call";
 
 const EmbedEngineersHeader = () => {
   return (
     <header
-      className="pages-header bg-img valign parallaxie"
-      style={{ backgroundImage: "url(/img/slid/aboutUs.png)" }}
+      className="pages-header embed-header bg-img valign parallaxie"
+      style={{ backgroundImage: "url(/img/slid/embed-header.jpg)" }}
       data-overlay-dark="6"
     >
       <div className="container">
@@ -21,7 +22,7 @@ const EmbedEngineersHeader = () => {
                 }}
               >
                 Senior product engineers who join your standups, Slack, and
-                sprints — or WeMaAd owns the full build end-to-end.
+                sprints. WeMaAd handles HR, contracts, and management.
               </p>
               <div className="path">
                 <Link href="/">
@@ -32,22 +33,10 @@ const EmbedEngineersHeader = () => {
                   <a className="active">Embed Senior Engineers</a>
                 </Link>
               </div>
-              <div
-                style={{
-                  display: "flex",
-                  flexWrap: "wrap",
-                  gap: "20px",
-                  justifyContent: "center",
-                  marginTop: "35px",
-                }}
-              >
+              <div className="embed-header-actions">
+                <BookCall align="center" note={false} />
                 <Link href="/contact">
-                  <a className="btn-curve btn-lit">
-                    <span>Get In Touch</span>
-                  </a>
-                </Link>
-                <Link href="/showcase2">
-                  <a className="simple-btn">See end-to-end builds &rarr;</a>
+                  <a className="simple-btn">Get in Touch</a>
                 </Link>
               </div>
             </div>

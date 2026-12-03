@@ -7,7 +7,7 @@
   {
     "id": 2,
     "question": "Where are the engineers based?",
-    "answer": "Cairo, Egypt, with working-hours overlap for teams in the US, Europe, and the GCC/MENA region."
+    "answer": "Cairo, Egypt, with working-hours overlap for teams in the US, Europe, the GCC and MENA."
   },
   {
     "id": 3,
@@ -22,11 +22,16 @@
   {
     "id": 5,
     "question": "Is this staff augmentation, or something more?",
-    "answer": "It's embedded product engineering. WeMaAd pre-vets for seniority, handles HR, contracts, and management, and the engineers work directly inside your codebase, sprints, and client calls — not as a separate outsourced desk."
+    "answer": "It's embedded product engineering. WeMaAd pre-vets for seniority, handles HR, contracts, and management, and the engineers work directly inside your codebase, sprints, and client calls — not as a separate outsourced desk. Comparing options? See embedded engineers vs EOR vs staff augmentation."
   },
   {
     "id": 6,
     "question": "How do we start?",
-    "answer": "Contact hello@wemaad.net or use Get In Touch on wemaad.net. Tell us the role, the stack, and your timezone, and we'll confirm fit within 48 hours."
+    "answer": "Book a 30-minute call, email hello@wemaad.net, or use Get in Touch on www.wemaad.net. Tell us the role, the stack, and your timezone, and we'll confirm fit within 48 hours."
+  },
+  {
+    "id": 7,
+    "question": "What language do you work in?",
+    "answer": "English only. Standups, written updates, and client calls are in English."
   }
 ]

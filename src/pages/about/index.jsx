@@ -13,12 +13,12 @@ import Team1 from "../../components/Team1";
 import VideoWithTestimonials from "../../components/Video-with-testimonials";
 import DarkTheme from "../../layouts/Dark";
 import { useNavbarScroll } from "../../hooks/useNavbarScroll";
+import siteUrl from "../../data/site";
 
-const siteUrl = "https://wemaad.net";
 const pageUrl = `${siteUrl}/about/`;
 const title = "About WeMaAd | Cairo Senior Product Engineering Studio";
 const description =
-  "WeMaAd is a Cairo-based software studio embedding senior engineers into client teams, or building products end-to-end for startups and growing teams in the US and Europe.";
+  "WeMaAd is a Cairo software studio embedding senior engineers into client teams, or building products end to end, for teams in the US, Europe, the GCC and MENA.";
 
 const AboutDark = () => {
   const navbarRef = React.useRef(null);
@@ -46,7 +46,7 @@ const AboutDark = () => {
       <AboutHeader />
       <AboutIntro />
       <Services4 withPadding withOutTitle />
-      <VideoWithTestimonials />
+      <VideoWithTestimonials background="/img/slid/testimonials-about.jpg" />
       <SkillsCircle subBG theme="dark" />
       <Team1 />
       <MinimalArea />

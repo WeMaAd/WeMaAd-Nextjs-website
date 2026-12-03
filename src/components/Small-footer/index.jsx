@@ -6,7 +6,7 @@ const SmallFooter = () => {
       <div className="container">
         <div className="copyrights text-center mt-0">
           <p>
-            © WeMaAd with ♥ in World. All Rights Reserved.
+            © WeMaAd. All rights reserved.
           </p>
         </div>
       </div>

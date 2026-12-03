@@ -1,63 +1,29 @@
 import React from "react";
-import { CircularProgressbar } from "react-circular-progressbar";
-import "react-circular-progressbar/dist/styles.css";
 
-const SkillsCircle = ({ subBG, theme }) => {
-  const cpStyle = {
-    path: {
-      stroke: "#1bd8eb",
-    },
-    trail: {
-      stroke: theme ? (theme == "dark" ? "#0f1218" : "#e5e5e5") : "",
-    },
-    text: {
-      fill: theme ? (theme == "dark" ? "#ffffff" : "#4e4e4e") : "",
-      fontSize: "16px",
-    },
-  };
+const stacks = [
+  "React",
+  "Next.js",
+  "Ruby on Rails",
+  "Node.js",
+  "NestJS",
+  "Go",
+  "Python",
+  "PostgreSQL",
+  "AI integration",
+];
+
+const SkillsCircle = ({ subBG }) => {
   return (
-    <section className={`skills-circle pt-50 pb-50 ${subBG ? "sub-bg" : ""}`}>
+    <section className={`stack-tags section-padding ${subBG ? "sub-bg" : ""}`}>
       <div className="container">
-        <div className="row">
-          <div className="col-lg-7">
-            <div className="">
-              <div className="row">
-                <div className="col-md-6">
-                  <div className="item wow fadeInLeft" data-wow-delay=".6">
-                    <div className="skill">
-                      <CircularProgressbar
-                        value={95}
-                        strokeWidth={2}
-                        text={`${95}%`}
-                        styles={cpStyle}
-                      />
-                    </div>
-                    <div className="cont">
-                      <span>Ruby on</span>
-                      <h6>Rails</h6>
-                    </div>
-                  </div>
-                </div>
-                <div className="col-md-6">
-                  <div className="item wow fadeInLeft" data-wow-delay=".3">
-                    <div className="skill">
-                      <CircularProgressbar
-                        value={90}
-                        strokeWidth={2}
-                        text={`${90}%`}
-                        styles={cpStyle}
-                      />
-                    </div>
-                    <div className="cont">
-                      <span>Next.js /</span>
-                      <h6>React</h6>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+        <div className="sec-head custom-font text-center">
+          <h6>Stack</h6>
         </div>
+        <ul className="stack-tag-list">
+          {stacks.map((tag) => (
+            <li key={tag}>{tag}</li>
+          ))}
+        </ul>
       </div>
     </section>
   );
