@@ -2,7 +2,6 @@ import React from "react";
 import Head from "next/head";
 import CompareHiring from "../../components/Compare-hiring";
 import CompareHiringHeader from "../../components/Compare-hiring-header";
-import CallToAction from "../../components/Call-to-action";
 import Footer from "../../components/Footer";
 import Navbar from "../../components/Navbar";
 import DarkTheme from "../../layouts/Dark";
@@ -77,7 +76,6 @@ const CompareHiringPage = () => {
         <Navbar nr={navbarRef} />
         <CompareHiringHeader />
         <CompareHiring />
-        <CallToAction subBG />
         <Footer />
       </DarkTheme>
     </>

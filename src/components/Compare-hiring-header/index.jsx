@@ -13,10 +13,7 @@ const CompareHiringHeader = () => {
         <div className="row justify-content-center">
           <div className="col-lg-10 col-md-12">
             <div className="cont text-center">
-              <h1>
-                Embedded engineers vs Employer of Record vs staff augmentation:
-                which should you use to hire senior developers in Egypt?
-              </h1>
+              <h1>Embedded engineers vs EOR vs staff augmentation.</h1>
               <div className="path">
                 <Link href="/">
                   <a>Home</a>

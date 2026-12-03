@@ -181,6 +181,13 @@ section.team.section-padding {
   color: rgba(255, 255, 255, 0.55);
   font-size: 13px;
 }
+.compare-note {
+  margin: 14px 0 0;
+  max-width: 720px;
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 13px;
+  line-height: 1.5;
+}
 .compare-scroll {
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;

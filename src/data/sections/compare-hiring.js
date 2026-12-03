@@ -1,99 +1,102 @@
 export const compareColumns = [
-  "Embedded engineers (e.g. WeMaAd)",
-  "Employer of Record (EOR)",
+  "Embedded (WeMaAd)",
+  "EOR",
   "Staff augmentation",
   "Freelancers",
 ];
 
+export const compareEorNote =
+  "Published Egypt EOR fees run about $399–$699 per person per month. Deel and Remote list $599 (GrowAxis comparison and Remote's Egypt page, Nov 2026).";
+
 export const compareRows = [
   {
-    label: "Who finds the engineer",
+    label: "Who finds them",
     cells: [
-      "The partner proposes vetted senior engineers; you interview them",
-      "You do; the EOR only employs the person you choose",
-      "The vendor supplies people to your spec",
-      "You do, on a marketplace or by referral",
+      "WeMaAd proposes vetted seniors. You interview.",
+      "You",
+      "The vendor",
+      "You",
     ],
   },
   {
     label: "Who employs them",
     cells: [
-      "WeMaAd. Our embedded engineers are full-time WeMaAd employees in Egypt, and WeMaAd handles HR, contracts and payroll",
-      "The EOR is the legal employer: contract, payroll, taxes, social insurance",
+      "WeMaAd, full-time, in Egypt",
+      "The EOR",
       "The vendor",
-      "Nobody; they're self-employed contractors",
+      "Nobody. They're self-employed.",
     ],
   },
   {
-    label: "Who manages the day-to-day work",
+    label: "Who manages the work",
     cells: [
-      "Your lead sets the roadmap; the engineer works in your sprints. WeMaAd keeps performance management",
-      "You do, fully",
-      "You do; the vendor manages the contract",
-      "You do",
+      "Your lead. WeMaAd handles performance.",
+      "You",
+      "You",
+      "You",
     ],
   },
   {
     label: "Seniority vetting",
     cells: [
-      "Senior-only; every engineer is vetted for seniority before being proposed",
-      "None; the EOR doesn't assess skills",
-      "Varies by vendor; ask for their process",
-      "You vet them yourself",
+      "Senior-only, before we propose anyone",
+      "None",
+      "Varies",
+      "You",
     ],
   },
   {
     label: "If it isn't working",
     cells: [
-      "Free replacement. We send a new shortlist within 5 business days. The handover is a written and recorded walkthrough from the outgoing engineer; if you want the two engineers to overlap, those days are billed at the normal rate. Two-week fit check: you pay the normal rate for the days worked and can stop with no notice and no penalty",
-      "You recruit again; the EOR handles the exit under Egyptian labour law",
-      "Usually a vendor replacement; check the contract",
+      "Free replacement. New shortlist in 5 business days.",
+      "You recruit again",
+      "Usually a vendor replacement",
       "You find someone new",
     ],
   },
   {
-    label: "Contracts and IP",
+    label: "Contract and IP",
     cells: [
-      "Contract with WeMaAd. IP is assigned to you from the first commit, the code lives in your repositories, and we sign your NDA. The contract is signed by WeMaAd Egypt",
-      "Employment contract through the EOR; IP terms set in your EOR agreement",
-      "Contract with the vendor; check its IP assignment wording",
-      "Per-freelancer contract; IP needs explicit assignment",
+      "WeMaAd Egypt. IP is yours from the first commit.",
+      "Your EOR agreement",
+      "Check the vendor's IP terms",
+      "Needs explicit assignment",
     ],
   },
   {
     label: "Time to start",
     cells: [
-      "Fit confirmed within 48 hours of your brief; profiles within 5 business days; the start date depends on the senior's availability and their notice period",
-      "Depends on the person's notice period and EOR onboarding",
-      "Depends on the vendor's bench",
-      "Can be fast; availability varies",
+      "Fit confirmed in 48 hours. Start depends on the senior's notice.",
+      "Depends on notice and onboarding",
+      "Depends on their bench",
+      "Can be fast",
     ],
   },
   {
-    label: "Typical cost model",
+    label: "Cost",
     cells: [
-      "$4,999 a month per senior engineer: one USD invoice, no setup or recruitment fee. Minimum one engineer, a 3-month first term, then monthly with 30 days' notice",
-      "Salary + employer social insurance + EOR fee. Published Egypt EOR fees run about $399–$699 per person per month (Deel and Remote list $599; source: GrowAxis comparison and Remote's Egypt page, Nov 2026)",
-      "Vendor rate per person",
-      "Freelancer's own rate",
+      "$4,999 a month per senior, one USD invoice",
+      "Salary + social insurance + EOR fee",
+      "Vendor rate",
+      "Their rate",
     ],
   },
   {
     label: "Best for",
     cells: [
-      "Product teams that want senior capacity inside their own team without hiring overhead",
-      "Companies that already found the candidate and want direct control",
-      "Filling defined roles or short-term capacity",
+      "Senior capacity inside your team",
+      "You already found the person",
+      "Defined roles, short-term capacity",
       "One-off or narrow tasks",
     ],
   },
   {
     label: "Not for",
     cells: [
-      "Teams with no one on their side to set direction (get a full build instead)",
-      "Teams that still need to find and vet senior engineers",
-      "Teams that need a vetted senior bar and someone accountable for fit",
-      "Long-running core product work that needs continuity",
+      "No one on your side to set direction",
+      "You still need to find and vet seniors",
+      "You need a vetted senior bar",
+      "Long-running core product work",
     ],
   },
 ];
