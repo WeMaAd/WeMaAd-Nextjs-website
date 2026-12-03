@@ -12,7 +12,7 @@
   {
     "id": 3,
     "question": "What stacks does WeMaAd work in?",
-    "answer": "Mainly Ruby on Rails and Next.js/React, plus Node.js, NestJS, Go, Python, and PostgreSQL. We also build APIs, SaaS products, and AI/LLM integrations."
+    "answer": "Mainly Ruby on Rails and Next.js/React, plus Node.js, NestJS, Go, Python, Java, and PostgreSQL. We also build APIs, SaaS products, AI/LLM integrations, and data and AI engineering."
   },
   {
     "id": 4,

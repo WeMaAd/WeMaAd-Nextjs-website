@@ -8,8 +8,10 @@ const stacks = [
   "NestJS",
   "Go",
   "Python",
+  "Java",
   "PostgreSQL",
   "AI integration",
+  "data and AI engineering",
 ];
 
 const SkillsCircle = ({ subBG }) => {
