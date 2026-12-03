@@ -99,6 +99,13 @@ const Footer = () => {
                     </Link>
                   </li>
                 ))}
+                <li style={{ marginBottom: "8px" }}>
+                  <Link href="/embedded-vs-eor-vs-staff-augmentation/">
+                    <a style={{ color: "inherit", opacity: 0.7 }}>
+                      Embedded vs EOR vs staff augmentation
+                    </a>
+                  </Link>
+                </li>
               </ul>
             </div>
           </div>
