@@ -15,7 +15,7 @@ const pagePath = "/embed-senior-engineers-cairo/";
 const pageUrl = `${siteUrl}${pagePath}`;
 const title = "Embed Senior Software Engineers from Cairo | WeMaAd";
 const description =
-  "Embed senior software engineers from Cairo into your team. They join your standups, Slack, and sprints. For product teams in the US, Europe, the GCC and MENA.";
+  "Embed senior software engineers from Cairo. Senior-only, two-week fit check, free replacement, overlap hours in the contract. $4,999 a month per senior.";
 
 const serviceSchema = {
   "@context": "https://schema.org",
@@ -30,6 +30,18 @@ const serviceSchema = {
     url: `${siteUrl}/`,
   },
   areaServed: ["United States", "Europe", "GCC", "MENA"],
+  offers: {
+    "@type": "Offer",
+    priceCurrency: "USD",
+    priceSpecification: {
+      "@type": "UnitPriceSpecification",
+      price: 4999,
+      priceCurrency: "USD",
+      unitText: "per senior engineer per month",
+    },
+    description:
+      "No setup or recruitment fee. Minimum one engineer. 3-month first term, then monthly with 30 days' notice.",
+  },
 };
 
 const faqSchema = {

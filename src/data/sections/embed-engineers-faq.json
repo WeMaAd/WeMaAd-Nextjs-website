@@ -33,5 +33,10 @@
     "id": 7,
     "question": "What language do you work in?",
     "answer": "English only. Standups, written updates, and client calls are in English."
+  },
+  {
+    "id": 8,
+    "question": "What are the terms for embedding a senior engineer from Cairo?",
+    "answer": "Senior-only engineers at $4,999 a month each, billed as one USD invoice, with no setup or recruitment fee. The engineer you interview is the one who joins, with no subcontracting. The first two weeks are a fit check: you pay for the days worked and can stop with no notice and no penalty. If an engineer isn't the right fit or leaves, we replace them for free and send a new shortlist within 5 business days. Overlap hours are written into the contract: a full working day with Europe and the Gulf, and at least 4 hours with the US East Coast. The minimum is one engineer, with a 3-month first term and then monthly with 30 days' notice."
   }
 ]

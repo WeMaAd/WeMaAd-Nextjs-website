@@ -13,6 +13,7 @@ import WhoWeWorkWith from "../../components/Who-we-work-with";
 import VideoWithTestimonials from "../../components/Video-with-testimonials";
 import DarkTheme from "../../layouts/Dark";
 import { useNavbarScroll } from "../../hooks/useNavbarScroll";
+import organizationSchema from "../../data/organization";
 import siteUrl from "../../data/site";
 
 const Homepage2 = () => {
@@ -21,32 +22,7 @@ const Homepage2 = () => {
 
   useNavbarScroll(navbarRef);
 
-  const description =
-    "WeMaAd embeds senior engineers from Cairo into your team, or builds the product end to end, for teams in the US, Europe, the GCC and MENA.";
-  const schemaOrg = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    name: "WeMaAd",
-    url: `${siteUrl}/`,
-    logo: `${siteUrl}/img/atom-logo-light.svg`,
-    description,
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: "Cairo",
-      addressCountry: "EG",
-    },
-    areaServed: ["United States", "Europe", "GCC", "MENA"],
-    contactPoint: {
-      "@type": "ContactPoint",
-      email: "hello@wemaad.net",
-      contactType: "customer service",
-    },
-    sameAs: [
-      "https://www.instagram.com/wemaad.llc/",
-      "https://twitter.com/WemaadL",
-      "https://www.linkedin.com/company/wemaad/",
-    ],
-  };
+  const description = organizationSchema.description;
 
   return (
     <>
@@ -67,7 +43,7 @@ const Homepage2 = () => {
         <meta name="twitter:image" content={`${siteUrl}/img/atom-logo-light.svg`} />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaOrg) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
         />
       </Head>
     <DarkTheme>

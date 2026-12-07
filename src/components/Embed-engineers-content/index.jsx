@@ -128,6 +128,81 @@ const EmbedEngineersContent = () => {
         </div>
       </section>
 
+      <section className="compare-copy section-padding">
+        <div className="container">
+          <div className="row justify-content-center">
+            <div className="col-lg-9">
+              <h2 className="custom-font">
+                What are the terms for embedding a senior engineer from Cairo?
+              </h2>
+              <p>
+                Senior-only engineers at $4,999 a month each, billed as one USD
+                invoice, with no setup or recruitment fee.
+              </p>
+              <p>
+                The first two weeks are a fit check: you pay for the days worked
+                and can stop with no notice. A replacement is free.
+              </p>
+              <ul className="compare-list">
+                <li>
+                  <strong>Senior-only.</strong> Every engineer is vetted for
+                  seniority before we propose anyone.
+                </li>
+                <li>
+                  <strong>The engineer you interview is the one who joins.</strong>{" "}
+                  No subcontracting.
+                </li>
+                <li>
+                  <strong>Two-week fit check.</strong> You pay for the days
+                  worked and can stop with no notice and no penalty.
+                </li>
+                <li>
+                  <strong>Free replacement.</strong> If an engineer isn&apos;t
+                  the right fit or leaves, we send a new shortlist within 5
+                  business days. Handover is written and recorded. Overlap days
+                  are billed at the normal rate.
+                </li>
+                <li>
+                  <strong>Overlap hours in the contract.</strong> A full working
+                  day with Europe and the Gulf. At least 4 hours with the US
+                  East Coast.
+                </li>
+                <li>
+                  <strong>One engineer minimum.</strong> A 3-month first term,
+                  then monthly with 30 days&apos; notice.
+                </li>
+                <li>
+                  <strong>Your IP from the first commit.</strong> Code lives in
+                  your repositories. We sign your NDA.
+                </li>
+                <li>
+                  <strong>English only.</strong> Standups, written updates and
+                  client calls.
+                </li>
+                <li>
+                  Start date depends on the senior&apos;s availability and
+                  notice period.
+                </li>
+              </ul>
+              <p className="compare-follow">
+                Comparing options? See{" "}
+                <Link href="/embedded-vs-eor-vs-staff-augmentation/">
+                  <a>embedded engineers vs EOR vs staff augmentation</a>
+                </Link>
+                .
+              </p>
+              <p>
+                Hiring for a US startup? See{" "}
+                <Link href="/hire-senior-developers-egypt-us-startup/">
+                  <a>hire senior developers in Egypt for a US startup</a>
+                </Link>
+                .
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section className="section-padding pb-0">
         <div className="container">
           <div className="sec-head custom-font text-center mb-80">

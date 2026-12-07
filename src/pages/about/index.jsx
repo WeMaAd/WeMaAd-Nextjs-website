@@ -13,6 +13,7 @@ import Team1 from "../../components/Team1";
 import VideoWithTestimonials from "../../components/Video-with-testimonials";
 import DarkTheme from "../../layouts/Dark";
 import { useNavbarScroll } from "../../hooks/useNavbarScroll";
+import organizationSchema from "../../data/organization";
 import siteUrl from "../../data/site";
 
 const pageUrl = `${siteUrl}/about/`;
@@ -40,6 +41,10 @@ const AboutDark = () => {
         <meta name="twitter:title" content={title} />
         <meta name="twitter:description" content={description} />
         <meta name="twitter:image" content={`${siteUrl}/img/atom-logo-light.svg`} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
+        />
       </Head>
     <DarkTheme>
       <Navbar nr={navbarRef} />
