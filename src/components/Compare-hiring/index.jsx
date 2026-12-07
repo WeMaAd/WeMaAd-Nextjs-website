@@ -254,6 +254,14 @@ const CompareHiring = () => {
                 <details key={item.question} className="faq-item">
                   <summary>{item.question}</summary>
                   <p>{item.answer}</p>
+                  {item.question ===
+                  "Can a US startup hire senior developers in Egypt without opening a local entity?" ? (
+                    <p>
+                      <Link href="/hire-senior-developers-egypt-us-startup/">
+                        <a>Hire senior developers in Egypt for a US startup</a>
+                      </Link>
+                    </p>
+                  ) : null}
                 </details>
               ))}
             </div>
