@@ -194,7 +194,7 @@ const EmbedEngineersContent = () => {
               <p>
                 Hiring for a US startup? See{" "}
                 <Link href="/hire-senior-developers-egypt-us-startup/">
-                  <a>hire senior developers in Egypt for a US startup</a>
+                  <a>staff augmentation in Egypt for US startups</a>
                 </Link>
                 .
               </p>

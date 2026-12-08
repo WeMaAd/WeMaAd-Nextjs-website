@@ -10,9 +10,9 @@ import siteUrl from "../../data/site";
 
 const pagePath = "/hire-senior-developers-egypt-us-startup/";
 const pageUrl = `${siteUrl}${pagePath}`;
-const title = "Hire Senior Developers in Egypt for a US Startup | WeMaAd";
+const title = "Hire Senior Developers in Egypt for a US Startup: Staff Augmentation | WeMaAd";
 const description =
-  "Hire senior developers in Egypt for a US startup without opening a company there. WeMaAd handles HR, contracts and management. $4,999 a month per senior.";
+  "Senior staff augmentation in Egypt for a US startup, without opening a company there. WeMaAd handles HR, contracts and management. $4,999 a month per senior.";
 
 const gets = [
   {
@@ -76,13 +76,18 @@ const faq = [
     answer:
       "$4,999 a month per senior engineer, one USD invoice, no setup or recruitment fee. The first two weeks are a fit check you can stop with no notice.",
   },
+  {
+    question: "Is this staff augmentation?",
+    answer:
+      "Yes. This is senior staff augmentation in Egypt. WeMaAd employs the engineers in Cairo, vets every engineer for seniority before proposing anyone, and handles HR, contracts and performance management. The engineer you interview is the one who joins your team, and you direct the work.",
+  },
 ];
 
 const serviceSchema = {
   "@context": "https://schema.org",
   "@type": "Service",
-  name: "Hire Senior Developers in Egypt for a US Startup",
-  serviceType: "Embedded software engineering",
+  name: "Senior staff augmentation in Egypt for a US startup",
+  serviceType: "Staff augmentation",
   description,
   url: pageUrl,
   provider: {
@@ -188,12 +193,15 @@ const HireSeniorDevelopers = () => {
           <div className="container">
             <div className="row justify-content-center">
               <div className="col-lg-9">
+                <h2 className="custom-font">
+                  Senior staff augmentation in Egypt
+                </h2>
                 <p>
                   <strong>Short answer.</strong> Embed them through WeMaAd.
-                  WeMaAd employs senior engineers in Egypt and handles HR,
-                  contracts and management. You interview them and direct the
-                  work. You don&apos;t need an Egyptian company, and you
-                  don&apos;t run payroll.
+                  This is staff augmentation in Egypt: WeMaAd employs, vets
+                  and manages senior Cairo engineers who join your team. You
+                  interview them and direct the work. You don&apos;t need an
+                  Egyptian company, and you don&apos;t run payroll.
                 </p>
                 <p>
                   <strong>What it costs.</strong> $4,999 a month per senior
