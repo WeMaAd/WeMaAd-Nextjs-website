@@ -34,10 +34,11 @@ const builtProducts = [
     height: 905,
   },
   {
-    name: "Primo app",
+    name: "Primo",
     place: "US",
+    type: "No-code AI website builder",
     description: "Built end-to-end",
-    url: "https://primo.build/",
+    url: "https://primo.build",
     image: "/img/portfolio/full/primo-banner.png",
     width: 1902,
     height: 903,

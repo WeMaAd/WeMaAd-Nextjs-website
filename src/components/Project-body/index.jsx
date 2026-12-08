@@ -42,6 +42,7 @@ const ProjectBody = ({
                         <h3>{product.name}</h3>
                       </a>
                       <p>{product.place}</p>
+                      {product.type ? <p>{product.type}</p> : null}
                       {product.description ? <p>{product.description}</p> : null}
                     </li>
                   ))}
