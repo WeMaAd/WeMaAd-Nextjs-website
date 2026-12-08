@@ -26,7 +26,7 @@ Engineers are based in Cairo, Egypt. WeMaAd works with product teams in the US, 
 - [Voice and chat for healthcare](https://www.wemaad.net/ai-for-healthcare/): Patient-facing assistants for intake, booking, reminders and follow-up, in Arabic and English. The assistant does not diagnose.
 - [AI tutors for education](https://www.wemaad.net/ai-for-education/): Chat and voice tutors, practice and assessment for education providers, in Arabic and English.
 - [About](https://www.wemaad.net/about/): Our story, team, and engineering culture
-- [Our Work](https://www.wemaad.net/our-work/): The kinds of systems built. WeMaAd has worked with companies in Switzerland. Client names are not listed on this page.
+- [Our Work](https://www.wemaad.net/our-work/): Products built end to end: Sitr Garments Store (UAE), Amaken (Egypt, a real estate project), Primo app (US), and Birth Guardians Egypt (Egypt). WeMaAd has built products for companies in the US, the UAE and Egypt, and worked with companies in Switzerland.
 - [Contact](https://www.wemaad.net/contact/): Start a conversation about embedding an engineer or starting a build
 
 ## Engagement Models

@@ -10,8 +10,48 @@ import { leadExperience } from "../../data/sections/project-copy";
 
 const path = "/our-work/";
 const title = "Our Work | Systems We Have Built | WeMaAd";
-const description =
-  "Case management, healthcare software, an AI education platform, and voice features. WeMaAd has worked with companies in Switzerland.";
+const experienceLine =
+  "WeMaAd has built products for companies in the US, the UAE and Egypt, and worked with companies in Switzerland.";
+const description = `${experienceLine} Case management, healthcare software, an AI education platform, and voice features.`;
+
+const builtProducts = [
+  {
+    name: "Sitr Garments Store",
+    place: "UAE",
+    description: "Built end-to-end",
+    url: "https://sitrstore.com",
+    image: "/img/portfolio/full/sitrstore.jpg",
+    width: 1581,
+    height: 875,
+  },
+  {
+    name: "Amaken",
+    place: "Egypt, a real estate project",
+    description: "Built end-to-end",
+    url: "https://amaken.life/",
+    image: "/img/portfolio/full/amaken-banner.png",
+    width: 1902,
+    height: 905,
+  },
+  {
+    name: "Primo app",
+    place: "US",
+    description: "Built end-to-end",
+    url: "https://primo.build/",
+    image: "/img/portfolio/full/primo-banner.png",
+    width: 1902,
+    height: 903,
+  },
+  {
+    name: "Birth Guardians Egypt",
+    place: "Egypt",
+    description: "Built end-to-end",
+    url: "https://birthguardians-eg.org/",
+    image: "/img/portfolio/full/BirthGuardiansEgypt2.png",
+    width: 1673,
+    height: 748,
+  },
+];
 
 const OurWork = () => {
   const navbarRef = React.useRef(null);
@@ -30,7 +70,8 @@ const OurWork = () => {
         />
         <ProjectBody
           shortLead="Past work."
-          shortAnswer="WeMaAd has worked with companies in Switzerland."
+          shortAnswer={experienceLine}
+          products={builtProducts}
           sections={[
             {
               heading: "Kinds of systems",

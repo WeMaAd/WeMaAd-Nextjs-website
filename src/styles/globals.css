@@ -168,6 +168,40 @@ section.team.section-padding {
 .compare-follow {
   margin-top: 36px;
 }
+.built-products {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+}
+.built-products li {
+  margin: 0;
+  min-width: 0;
+}
+.built-products a {
+  color: inherit;
+}
+.built-products img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.built-products h3 {
+  font-size: 26px;
+  line-height: 1.2;
+  margin: 14px 0 8px;
+  word-wrap: break-word;
+}
+.built-products p {
+  margin: 0 0 6px;
+}
+@media (min-width: 768px) {
+  .built-products {
+    grid-template-columns: 1fr 1fr;
+  }
+}
 .compare-swipe {
   display: none;
   margin: 0 0 12px;

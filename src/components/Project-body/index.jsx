@@ -5,6 +5,7 @@ import BookCall from "../Book-call";
 const ProjectBody = ({
   shortLead,
   shortAnswer,
+  products = [],
   sections = [],
   steps = [],
   experience = [],
@@ -21,6 +22,32 @@ const ProjectBody = ({
             <p>
               <strong>{shortLead}</strong> {shortAnswer}
             </p>
+            {products.length ? (
+              <>
+                <h2 className="custom-font compare-follow">Products we built</h2>
+                <ul className="built-products">
+                  {products.map((product) => (
+                    <li key={product.name}>
+                      <a href={product.url} target="_blank" rel="noopener noreferrer">
+                        {product.image ? (
+                          // next/image's default loader cannot run during `next export`.
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img
+                            src={product.image}
+                            alt={product.name}
+                            width={product.width}
+                            height={product.height}
+                          />
+                        ) : null}
+                        <h3>{product.name}</h3>
+                      </a>
+                      <p>{product.place}</p>
+                      {product.description ? <p>{product.description}</p> : null}
+                    </li>
+                  ))}
+                </ul>
+              </>
+            ) : null}
             {sections.map((section) => (
               <div key={section.heading}>
                 <h2 className="custom-font compare-follow">{section.heading}</h2>
