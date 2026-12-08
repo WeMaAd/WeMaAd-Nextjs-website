@@ -1,18 +1,25 @@
 import React from "react";
-import Head from "next/head";
-import CallToAction from "../../components/Call-to-action";
 import Footer from "../../components/Footer";
-import HowWeWorkDetail from "../../components/How-we-work-detail";
-import HowWeWorkHeader from "../../components/How-we-work-header";
+import InnerHero from "../../components/Inner-hero";
 import Navbar from "../../components/Navbar";
+import PageSeo from "../../components/Page-seo";
+import ProjectBody from "../../components/Project-body";
 import DarkTheme from "../../layouts/Dark";
 import { useNavbarScroll } from "../../hooks/useNavbarScroll";
-import siteUrl from "../../data/site";
+import {
+  buildFaqs,
+  buildSteps,
+  faqSchema,
+  leadExperience,
+  serviceSchema,
+} from "../../data/sections/project-copy";
 
-const pageUrl = `${siteUrl}/how-we-work/`;
-const title = "Build a Product | End-to-End Product Development — WeMaAd";
+const path = "/how-we-work/";
+const title = "Build an AI or Chat-Based Product: MVP to Launch | WeMaAd";
 const description =
-  "How a WeMaAd build works: discovery, architecture, build and iterate, then launch and handoff. For teams in the US, Europe, the GCC and MENA.";
+  "Senior Cairo engineers build your AI or chat-based MVP, feature or full product, in Arabic, English or both. You own the code. Book a 30-minute call.";
+const shortAnswer =
+  "WeMaAd is a senior product engineering studio in Cairo. We build AI-powered and chat-based products end to end, with a focus on healthcare providers and learning products, and you own the code at handover.";
 
 const HowWeWork = () => {
   const navbarRef = React.useRef(null);
@@ -20,27 +27,76 @@ const HowWeWork = () => {
 
   return (
     <>
-      <Head>
-        <title>{title}</title>
-        <link rel="canonical" href={pageUrl} />
-        <meta name="description" content={description} />
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content={pageUrl} />
-        <meta property="og:title" content={title} />
-        <meta property="og:description" content={description} />
-        <meta property="og:image" content={`${siteUrl}/img/atom-logo-light.svg`} />
-        <meta property="og:site_name" content="WeMaAd" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:site" content="@WemaadL" />
-        <meta name="twitter:title" content={title} />
-        <meta name="twitter:description" content={description} />
-        <meta name="twitter:image" content={`${siteUrl}/img/atom-logo-light.svg`} />
-      </Head>
+      <PageSeo
+        title={title}
+        description={description}
+        path={path}
+        schemas={[
+          serviceSchema({
+            name: "Build an AI or chat-based product",
+            serviceType: "End-to-end product development",
+            description: shortAnswer,
+            path,
+          }),
+          faqSchema(buildFaqs),
+        ]}
+      />
       <DarkTheme>
         <Navbar nr={navbarRef} />
-        <HowWeWorkHeader />
-        <HowWeWorkDetail />
-        <CallToAction />
+        <InnerHero
+          h1="Build your AI or chat-based product with a senior team from Cairo"
+          sub="From a 4 to 8 week MVP to a full product, in Arabic, English or both. One senior team owns architecture, development and delivery, and you own the result."
+          crumbHref="/how-we-work/"
+          crumb="Build a Product"
+          secondary={{
+            href: "/embed-senior-engineers-cairo/",
+            label: "Need engineers inside your team instead?",
+          }}
+        />
+        <ProjectBody
+          shortLead="Short answer."
+          shortAnswer={shortAnswer}
+          sections={[
+            {
+              heading: "Who it's for",
+              items: [
+                "Healthcare providers and health-tech founders who want patient-facing voice or chat assistants",
+                "Education providers and edtech founders who want AI tutors, practice or assessment",
+                "Founders and organisations with an idea and no engineering team yet",
+                "Product teams that need an AI feature built into an existing product, or software rescued and modernised",
+              ],
+            },
+            {
+              heading: "How we engage",
+              items: [
+                "4 to 8 week MVP: one workflow, one channel, in front of real users",
+                "AI feature for an existing product: scoped, built inside your stack, handed over",
+                "Larger 3 to 6 month build: multi-channel product with integrations",
+                "Ongoing build and support after launch",
+                "Rescue and modernisation: audit first, then fix, migrate or rebuild",
+              ],
+            },
+            {
+              heading: "What we build",
+              items: [
+                "Voice and chat assistants, with streaming answers, in Arabic, English or both",
+                "Speech-to-text and text-to-speech features, tested on your own users' recordings",
+                "SaaS products: subscription billing, multi-tenancy, admin dashboards",
+                "Observability: every AI conversation traced so failures can be found and fixed",
+                "APIs and backends: new, or extending an existing one",
+              ],
+            },
+          ]}
+          steps={buildSteps}
+          experience={leadExperience}
+          own="Source code, documentation and infrastructure access from handover. IP is yours; we sign your NDA."
+          links={[
+            { href: "/ai-for-healthcare/", label: "Voice and chat for healthcare" },
+            { href: "/ai-for-education/", label: "AI tutors for education" },
+            { href: "/our-work/", label: "The kinds of systems we have built" },
+          ]}
+          faqs={buildFaqs}
+        />
         <Footer />
       </DarkTheme>
     </>

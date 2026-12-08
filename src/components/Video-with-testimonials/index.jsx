@@ -16,6 +16,8 @@ const initialsFor = (name) =>
 
 const VideoWithTestimonials = ({
   background = "/img/slid/testimonials-home.jpg",
+  kicker = "Built end-to-end",
+  heading = "What clients say about the products we built.",
 }) => {
   const [isOpen, setOpen] = React.useState(false);
   const playRef = React.useRef(null);
@@ -83,10 +85,10 @@ const VideoWithTestimonials = ({
               <div className="testim-box">
                 <div className="head-box">
                   <h6 className="wow fadeIn" data-wow-delay=".5s">
-                    Built end-to-end
+                    {kicker}
                   </h6>
                   <h4 className="wow fadeInLeft" data-wow-delay=".5s">
-                    What clients say about the products we built.
+                    {heading}
                   </h4>
                 </div>
                 <Slider

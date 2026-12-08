@@ -32,7 +32,7 @@ const Services2 = () => {
                 End-to-End <br /> Product Builds
               </h6>
               <div className="text-right">
-                <Link href="/how-we-work#build">
+                <Link href="/how-we-work/">
                   <a className="more">
                     <i className="fas fa-chevron-right"></i>
                   </a>

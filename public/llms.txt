@@ -7,7 +7,7 @@
 WeMaAd operates on two engagement models for companies that need senior product engineering:
 
 1. **Embed** — Senior engineers join an existing team. They work in that team's hours, tools, and codebase. WeMaAd handles HR, contracts, and management. Clients where senior engineers were embedded: VIU, High-Five, and Remotecoders, each in Switzerland.
-2. **Build** — WeMaAd owns a product end-to-end: discovery, architecture, build, and launch. Showcased products built this way include Amaken, Primo, Birth Guardians Egypt, and Sitr Garments Store.
+2. **Build** — WeMaAd owns a product end-to-end: discovery, architecture, build, and launch. The focus is voice and chat assistants for healthcare, and AI tutors, practice and assessment for education, in Arabic, English or both.
 
 Engineers are based in Cairo, Egypt. WeMaAd works with product teams in the US, Europe, the GCC and MENA. WeMaAd works in English only: standups, written updates, and client calls are in English.
 
@@ -22,9 +22,11 @@ Engineers are based in Cairo, Egypt. WeMaAd works with product teams in the US, 
 - [Embed Senior Engineers from Cairo](https://www.wemaad.net/embed-senior-engineers-cairo/): The embed offer and its terms in writing — senior-only, $4,999 a month per senior, two-week fit check, free replacement within 5 business days, overlap hours in the contract — plus the four-step process, Swiss clients where seniors were embedded, and FAQ
 - [Embedded engineers vs EOR vs staff augmentation](https://www.wemaad.net/embedded-vs-eor-vs-staff-augmentation/): How to choose between embedded engineers, an Employer of Record, staff augmentation and freelancers when hiring senior developers in Egypt — who employs, who manages, and when WeMaAd is or isn't the right fit
 - [Hire senior developers in Egypt for a US startup](https://www.wemaad.net/hire-senior-developers-egypt-us-startup/): How a US startup hires senior developers in Egypt without a local entity — what it costs, US overlap hours, and the terms
-- [Build a Product](https://www.wemaad.net/how-we-work/): The end-to-end build process only: discovery, architecture, build, and launch. Embedding lives on its own page.
+- [Build a Product](https://www.wemaad.net/how-we-work/): AI-powered and chat-based products, from a 4 to 8 week MVP to a full build, in Arabic, English or both. Healthcare and education are the focus. You own the code at handover.
+- [Voice and chat for healthcare](https://www.wemaad.net/ai-for-healthcare/): Patient-facing assistants for intake, booking, reminders and follow-up, in Arabic and English. The assistant does not diagnose.
+- [AI tutors for education](https://www.wemaad.net/ai-for-education/): Chat and voice tutors, practice and assessment for education providers, in Arabic and English.
 - [About](https://www.wemaad.net/about/): Our story, team, and engineering culture
-- [Our Work](https://www.wemaad.net/showcase2/): Portfolio. VIU, High-Five, and Remotecoders (Switzerland) are clients where senior engineers were embedded. The other showcased products were built end-to-end.
+- [Our Work](https://www.wemaad.net/our-work/): Products built end to end: Sitr Garments Store (UAE), Amaken (Egypt, a real estate project), Primo app (US), and Birth Guardians Egypt (Egypt). WeMaAd has built products for companies in the US, the UAE and Egypt, and worked with companies in Switzerland.
 - [Contact](https://www.wemaad.net/contact/): Start a conversation about embedding an engineer or starting a build
 
 ## Engagement Models
