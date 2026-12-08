@@ -1,7 +1,7 @@
 const navigation = [
   { href: "/embed-senior-engineers-cairo", label: "Embed Engineers" },
   { href: "/how-we-work", label: "Build a Product" },
-  { href: "/showcase2", label: "Our Work" },
+  { href: "/our-work", label: "Our Work" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Get in Touch", cta: true },
 ];

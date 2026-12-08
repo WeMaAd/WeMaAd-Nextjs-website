@@ -301,18 +301,29 @@ const EmbedEngineersContent = () => {
         </div>
       </section>
 
-      <section className="section-padding">
+      <section className="compare-copy section-padding">
         <div className="container">
           <div className="row">
             <div className="col-lg-8">
-              <h4 className="custom-font">Prefer a full build?</h4>
-              <p style={{ marginTop: "20px", maxWidth: "560px" }}>
-                Hand us the whole product, from architecture through
-                delivery, instead of embedding an engineer.
+              <h2 className="custom-font">Prefer a full build?</h2>
+              <p>
+                Hand us the product. We design, build and launch it, from a 4
+                to 8 week MVP to a full build, and you own the code at
+                handover.
               </p>
-              <Link href="/how-we-work#build">
-                <a className="simple-btn mt-20">See the build process &rarr;</a>
-              </Link>
+              <p className="compare-follow">
+                <Link href="/how-we-work/">
+                  <a>Build a product</a>
+                </Link>
+                {" · "}
+                <Link href="/ai-for-healthcare/">
+                  <a>Voice and chat for healthcare</a>
+                </Link>
+                {" · "}
+                <Link href="/ai-for-education/">
+                  <a>AI tutors for education</a>
+                </Link>
+              </p>
             </div>
           </div>
         </div>

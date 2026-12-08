@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import BookCall from "../Book-call";
 import Split from "../Split";
 
 const WhoWeWorkWith = () => {
@@ -20,30 +21,44 @@ const WhoWeWorkWith = () => {
           <div className="col-lg-6 md-mb50 wow fadeInUp" data-wow-delay=".3s">
             <div className="item">
               <span className="icon pe-7s-display2"></span>
-              <h6>You need a product built.</h6>
+              <h6>
+                <Link href="/how-we-work/">
+                  <a>You need a product built.</a>
+                </Link>
+              </h6>
               <p>
-                From MVP to production — we own the full build so you can focus
-                on the business. Architecture, development, and delivery,
-                end to end.
+                AI-powered and chat-based products, from a 4 to 8 week MVP to a
+                full build, in Arabic, English or both. Healthcare and
+                education are our focus.
               </p>
-              <Link href="/how-we-work#build">
-                <a className="simple-btn mt-20">See how it works &rarr;</a>
+              <Link href="/how-we-work/">
+                <a className="simple-btn mt-20">Build a product &rarr;</a>
               </Link>
             </div>
           </div>
           <div className="col-lg-6 wow fadeInUp" data-wow-delay=".5s">
             <div className="item">
               <span className="icon pe-7s-users"></span>
-              <h6>You need senior engineers.</h6>
+              <h6>
+                <Link href="/embed-senior-engineers-cairo/">
+                  <a>You need senior engineers.</a>
+                </Link>
+              </h6>
               <p>
-                Senior talent, your timezone, zero hiring overhead. We place
-                vetted engineers and handle all HR, contracts, and management.
+                Senior Cairo engineers join your standups, tools and timezone.
+                We handle HR, contracts and management.
               </p>
-              <Link href="/embed-senior-engineers-cairo">
-                <a className="simple-btn mt-20">See how it works &rarr;</a>
+              <Link href="/embed-senior-engineers-cairo/">
+                <a className="simple-btn mt-20">Embed engineers &rarr;</a>
               </Link>
             </div>
           </div>
+        </div>
+        <p className="text-center" style={{ marginTop: "48px" }}>
+          Not sure which fits? Book 30 minutes and we&apos;ll tell you.
+        </p>
+        <div className="text-center">
+          <BookCall align="center" note={false} />
         </div>
       </div>
     </section>
