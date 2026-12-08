@@ -10,7 +10,7 @@ import siteUrl from "../../data/site";
 
 const pagePath = "/hire-senior-developers-egypt-us-startup/";
 const pageUrl = `${siteUrl}${pagePath}`;
-const title = "Senior Staff Augmentation in Egypt for a US Startup | WeMaAd";
+const title = "Hire Senior Developers in Egypt for a US Startup: Staff Augmentation | WeMaAd";
 const description =
   "Senior staff augmentation in Egypt for a US startup, without opening a company there. WeMaAd handles HR, contracts and management. $4,999 a month per senior.";
 
