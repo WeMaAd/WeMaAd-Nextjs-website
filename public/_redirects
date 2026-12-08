@@ -1,0 +1,5 @@
+# Old portfolio URLs. Force so these win over the static 404.
+/showcase    /our-work/    301!
+/showcase/   /our-work/    301!
+/showcase2   /our-work/    301!
+/showcase2/  /our-work/    301!

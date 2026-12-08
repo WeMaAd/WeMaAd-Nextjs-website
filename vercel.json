@@ -1,0 +1,8 @@
+{
+  "redirects": [
+    { "source": "/showcase", "destination": "/our-work/", "statusCode": 301 },
+    { "source": "/showcase/", "destination": "/our-work/", "statusCode": 301 },
+    { "source": "/showcase2", "destination": "/our-work/", "statusCode": 301 },
+    { "source": "/showcase2/", "destination": "/our-work/", "statusCode": 301 }
+  ]
+}
