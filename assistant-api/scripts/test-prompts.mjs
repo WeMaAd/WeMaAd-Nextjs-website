@@ -3,6 +3,10 @@ import test from "node:test";
 import {
   MAX_VOICE_BYTES,
   MAX_VOICE_SECONDS,
+  VOICE_PER_DAY,
+  VOICE_PER_MINUTE,
+  checkRateLimit,
+  checkVoiceRateLimit,
   MEDICAL_SAFE,
   SCOPE_SAFE,
   SITE_SAFE,
@@ -221,6 +225,14 @@ test("voice endpoint accepts a short clip and rejects a long one", () => {
   assert.match(missing.error, /audio/i);
   const file = parseVoiceBody({ audio: Buffer.from("x").toString("base64"), mimeType: "text/plain" });
   assert.match(file.error, /audio/i);
+  assert.equal(VOICE_PER_MINUTE, 5);
+  assert.equal(VOICE_PER_DAY, 30);
+  const ip = "voice-limit-fixture";
+  for (let i = 0; i < VOICE_PER_MINUTE; i += 1) {
+    assert.equal(checkVoiceRateLimit(ip), null);
+  }
+  assert.equal(checkVoiceRateLimit(ip), "minute");
+  assert.equal(checkRateLimit(ip), null);
 });
 
 test("system prompts state the limits", () => {

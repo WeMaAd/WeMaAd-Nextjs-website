@@ -123,7 +123,14 @@ export async function streamWithFallback({ system, contents, onDelta }) {
   throw lastError;
 }
 
-export async function completeText({ system, contents }) {
+export async function completeText({ system, contents, fast = false }) {
+  if (fast) {
+    let text = "";
+    const sent = await streamOnce(primaryModel(), system, contents, (delta) => {
+      text += delta;
+    });
+    return { model: primaryModel(), text: text || sent || "" };
+  }
   let text = "";
   const result = await streamWithFallback({
     system,
@@ -155,9 +162,8 @@ export async function transcribeClip({ audio, mimeType }) {
   return text;
 }
 
-export async function speakReply(text) {
-  const language = /[\u0600-\u06FF]/.test(text) ? "ar" : "en";
-  const interaction = await getClient().interactions.create({
+function speechInput(text, language) {
+  return {
     model: ttsModel(),
     input: [
       {
@@ -165,17 +171,43 @@ export async function speakReply(text) {
         content: [
           {
             type: "text",
-            text: String(text).slice(0, 800),
+            text: String(text).replace(/\s+/g, " ").trim().slice(0, 420),
             annotations: [{ type: "speech_metadata", style: "calm and clear" }],
           },
         ],
       },
     ],
-    response_format: { type: "audio" },
     generation_config: {
       speech_config: [{ voice: ttsVoice(language), language }],
     },
-  });
+  };
+}
+
+async function requestSpeech(text, language, format) {
+  const payload = {
+    ...speechInput(text, language),
+    response_format: format,
+  };
+  if (format.mime_type) payload.response_mime_type = format.mime_type;
+  return getClient().interactions.create(payload);
+}
+
+export async function speakReply(text) {
+  const language = /[\u0600-\u06FF]/.test(text) ? "ar" : "en";
+  const compact = {
+    type: "audio",
+    mime_type: "audio/mpeg",
+    sample_rate: 24000,
+    bit_rate: 32000,
+  };
+  let interaction;
+  try {
+    interaction = await requestSpeech(text, language, compact);
+  } catch (error) {
+    const status = error && error.status;
+    if (!status || status >= 500) throw error;
+    interaction = await requestSpeech(text, language, { type: "audio" });
+  }
   const audio = interaction.output_audio && interaction.output_audio.data;
   if (!audio) {
     const error = new Error("Gemini returned no speech audio");
@@ -184,6 +216,6 @@ export async function speakReply(text) {
   }
   return {
     audio,
-    mimeType: interaction.output_audio.mime_type || "audio/wav",
+    mimeType: interaction.output_audio.mime_type || "audio/mpeg",
   };
 }
