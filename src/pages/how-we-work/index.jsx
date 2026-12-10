@@ -95,6 +95,37 @@ const HowWeWork = () => {
             { href: "/ai-for-education/", label: "AI tutors for education" },
             { href: "/our-work/", label: "The kinds of systems we have built" },
           ]}
+          beforeFaq={
+            <>
+              <h2 className="custom-font compare-follow">Try a working AI product we built</h2>
+              <p>
+                AIssist is an AI-powered task manager, a to-do list that thinks ahead. It
+                organizes tasks by project and priority, and uses Gemini to suggest the tasks
+                you missed. Sign in with Google. Free, no credit card.
+              </p>
+              <p>Built with Next.js 14, Convex, NextAuth, Gemini and TypeScript.</p>
+              <div className="embed-close-actions">
+                <div className="book-call">
+                  <a
+                    className="btn-curve btn-lit"
+                    href="https://aissist-sadaqa.vercel.app"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span>Try AIssist</span>
+                  </a>
+                </div>
+                <a
+                  className="simple-btn"
+                  href="https://github.com/Dark-Developer93/aissist"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Source
+                </a>
+              </div>
+            </>
+          }
           faqs={buildFaqs}
         />
         <Footer />

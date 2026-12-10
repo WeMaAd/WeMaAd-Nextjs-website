@@ -73,6 +73,18 @@ const OurWork = () => {
           shortLead="Past work."
           shortAnswer={experienceLine}
           products={builtProducts}
+          afterProducts={
+            <p className="compare-follow">
+              <strong>Our own AI product.</strong>{" "}
+              <a
+                href="https://aissist-sadaqa.vercel.app"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Try AIssist
+              </a>
+            </p>
+          }
           sections={[
             {
               heading: "Kinds of systems",

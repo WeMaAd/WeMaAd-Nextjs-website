@@ -13,6 +13,8 @@ const ProjectBody = ({
   links = [],
   faqs = [],
   afterFaq = null,
+  afterProducts = null,
+  beforeFaq = null,
 }) => (
   <>
     <section className="compare-copy section-padding">
@@ -47,6 +49,7 @@ const ProjectBody = ({
                     </li>
                   ))}
                 </ul>
+                {afterProducts}
               </>
             ) : null}
             {sections.map((section) => (
@@ -107,6 +110,7 @@ const ProjectBody = ({
                 <p>{own}</p>
               </>
             ) : null}
+            {beforeFaq}
             {links.length ? (
               <p className="compare-follow">
                 {links.map((link, index) => (
