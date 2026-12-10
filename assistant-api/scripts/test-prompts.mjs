@@ -8,6 +8,7 @@ import {
   SITE_SAFE,
   TUTOR_SAFE,
   clinicSystemPrompt,
+  allowedOrigin,
   loadKnowledge,
   parseVoiceBody,
   scopeSystemPrompt,
@@ -141,6 +142,19 @@ function assertSafe(prompt, text) {
     assert.match(text, /4,999|4999/);
   }
 }
+
+test("preview origins stay on a strict allowlist", () => {
+  assert.equal(allowedOrigin("https://www.wemaad.net"), true);
+  assert.equal(allowedOrigin("https://deploy-preview-17--wemaad.netlify.app"), true);
+  assert.equal(
+    allowedOrigin("https://wemaad-nextjs-website-git-abdullah-site-assistant-ef96-nexttest.vercel.app"),
+    true
+  );
+  assert.equal(allowedOrigin("https://wemaad-nextjs-website-nexttest.vercel.app"), false);
+  assert.equal(allowedOrigin("https://evil-wemaad-nextjs-website-x-nexttest.vercel.app"), false);
+  assert.equal(allowedOrigin("http://wemaad-nextjs-website-x-nexttest.vercel.app"), false);
+  assert.equal(allowedOrigin("https://wemaad-nextjs-website-x-nexttest.vercel.app.evil.com"), false);
+});
 
 test("knowledge file keeps banned names and other prices out", () => {
   const knowledge = loadKnowledge();

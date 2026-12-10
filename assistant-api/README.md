@@ -50,7 +50,7 @@ data: {"type":"done"}
 
 `POST /api/voice` with `{ "audio": "<base64>", "mimeType": "audio/webm", "messages": [] }` returns `{ "transcript", "reply", "audio", "mimeType", "voiceError" }`. `audio` is base64 WAV when speech generation works. `voiceError` is set when the text reply is ready but playback is not. The browser should keep the typed chat either way.
 
-CORS allows `https://www.wemaad.net`, `https://wemaad.net`, `https://*--wemaad.netlify.app`, and localhost. Limits, per server instance: 500 characters a message, 20 user turns, 500 output tokens, 6 messages a minute and 40 a day per hashed IP, 1,500 messages a day globally. Voice is stricter: a clip under 20 seconds and 400 KB, 2 clips a minute and 8 a day, and it also uses a normal message slot. Logs are counts only. Message text and audio are never logged. Nothing from the scoper or the chats is stored.
+CORS allows `https://www.wemaad.net`, `https://wemaad.net`, `https://*--wemaad.netlify.app`, `https://wemaad-nextjs-website-*-nexttest.vercel.app`, and localhost. The chat client uses the Gemini API version `v1beta`. Limits, per server instance: 500 characters a message, 20 user turns, 500 output tokens, 6 messages a minute and 40 a day per hashed IP, 1,500 messages a day globally. Voice is stricter: a clip under 20 seconds and 400 KB, 2 clips a minute and 8 a day, and it also uses a normal message slot. Logs are counts only. Message text and audio are never logged. Nothing from the scoper or the chats is stored.
 
 ## Checks
 

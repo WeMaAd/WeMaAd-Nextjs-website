@@ -58,7 +58,8 @@ export function allowedOrigin(origin) {
   }
   if (/^http:\/\/localhost(?::\d+)?$/.test(origin)) return true;
   if (/^http:\/\/127\.0\.0\.1(?::\d+)?$/.test(origin)) return true;
-  return /^https:\/\/[a-z0-9-]+--wemaad\.netlify\.app$/.test(origin);
+  if (/^https:\/\/[a-z0-9-]+--wemaad\.netlify\.app$/.test(origin)) return true;
+  return /^https:\/\/wemaad-nextjs-website-[a-z0-9-]+-nexttest\.vercel\.app$/.test(origin);
 }
 
 export function hashIp(ip) {

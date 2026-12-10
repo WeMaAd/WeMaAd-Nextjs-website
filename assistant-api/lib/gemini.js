@@ -40,6 +40,7 @@ function getClient() {
   if (!client) {
     client = new GoogleGenAI({
       apiKey,
+      apiVersion: "v1beta",
       httpOptions: { timeout: REQUEST_TIMEOUT_MS },
     });
   }
