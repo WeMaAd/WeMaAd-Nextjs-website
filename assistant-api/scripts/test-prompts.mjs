@@ -228,6 +228,24 @@ test("system prompts state the limits", () => {
   assert.match(site, /\$4,999/);
   assert.match(site, /VIU/);
   assert.match(site, /working language is English/i);
+  assert.match(site, /embedding senior engineers/i);
+  assert.match(site, /Do not mention the model/i);
+  const modelTalk = screenOutput("site", "We embed senior engineers. This assistant uses Gemini on the free tier.");
+  assert.equal(modelTalk.blocked, true);
+  assert.doesNotMatch(modelTalk.text, /gemini|free tier/i);
+  assert.match(modelTalk.text, /embed senior engineers/i);
+  const meet = screenOutput("site", "Book a 30-minute call on Google Meet.");
+  assert.equal(meet.blocked, false);
+  const calendar = screenOutput(
+    "site",
+    "Use https://calendar.google.com/calendar/appointments/schedules/AcZssZ1 to book."
+  );
+  assert.equal(calendar.blocked, true);
+  assert.doesNotMatch(calendar.text, /calendar\.google\.com/);
+  assert.match(calendar.text, /book a 30-minute call/i);
+  const siteLink = screenOutput("site", "Try https://aissist-sadaqa.vercel.app today.");
+  assert.match(siteLink.text, /\[aissist-sadaqa\.vercel\.app\]\(https:\/\/aissist-sadaqa\.vercel\.app\)/);
+  assert.doesNotMatch(siteLink.text, /Try https:/);
   const clinic = clinicSystemPrompt();
   assert.match(clinic, /not a real clinic/i);
   assert.match(clinic, /refuse diagnosis/i);

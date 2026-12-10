@@ -101,10 +101,15 @@ export default async function handler(req, res) {
 
   const pump = (flush) => {
     if (stopped) return;
-    const end = flush ? full.length : Math.max(sent, full.length - 24);
+    let end = flush ? full.length : Math.max(sent, full.length - 24);
+    if (!flush) {
+      const cut = full.slice(0, end).search(/https?:\/\/\S*$/);
+      if (cut >= 0) end = cut;
+    }
     if (end <= sent && !flush) return;
-    const screened = screenOutput(mode, full.slice(0, end));
-    if (screened.blocked) {
+    const slice = full.slice(0, end);
+    const screened = screenOutput(mode, slice);
+    if (screened.blocked || screened.text !== slice) {
       stopped = true;
       send({ type: "replace", text: screened.text });
       return;

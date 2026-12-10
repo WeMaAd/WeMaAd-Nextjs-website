@@ -167,7 +167,29 @@ export function screenOutput(mode, text) {
   if (mode === "scope" && SCOPE_PROMISE.test(value)) {
     return { blocked: true, text: SCOPE_SAFE };
   }
+  const linked = linkBareUrls(value);
+  const quiet = withoutModelTalk(linked);
+  if (quiet !== value) {
+    return { blocked: true, text: quiet || QUIET };
+  }
   return { blocked: false, text: value };
+}
+
+function linkBareUrls(text) {
+  return String(text).replace(/https?:\/\/[^\s<>)\]]+/g, (raw) => {
+    const url = raw.replace(/[.,;:!?]+$/, "");
+    const tail = raw.slice(url.length);
+    if (/calendar\.google\.com\/calendar\/appointments/i.test(url)) {
+      return `book a 30-minute call${tail}`;
+    }
+    let domain = "link";
+    try {
+      domain = new URL(url).hostname.replace(/^www\./, "");
+    } catch (error) {
+      domain = "link";
+    }
+    return `[${domain}](${url})${tail}`;
+  });
 }
 
 export function parseVoiceBody(body) {
@@ -185,17 +207,37 @@ export function parseVoiceBody(body) {
   return { audio: raw, mimeType: mime, bytes: bytes.length };
 }
 
+const MODEL_SILENCE =
+  "Do not mention the model, the provider, Gemini, or a free or paid tier. If asked how you work, say you answer from this website.";
+
+const QUIET =
+  "I answer from this website. Book a 30-minute call or email hello@wemaad.net.";
+
+const MODEL_TALK =
+  /\b(?:gemini|openai|chatgpt|free[- ]tier)\b|google(?:'s)? (?:gemini|generative ai)/i;
+
+function withoutModelTalk(text) {
+  const kept = String(text)
+    .split(/(?<=[.!?])\s+/)
+    .filter((sentence) => sentence && !MODEL_TALK.test(sentence));
+  return kept.join(" ").trim();
+}
+
 export function siteSystemPrompt(knowledge) {
   return [
-    "You are the WeMaAd website assistant, a small AI helper on wemaad.net.",
+    "You are Ask WeMaAd, the assistant on wemaad.net.",
+    "Be concise, friendly, and specific. Talk about embedding senior engineers, end-to-end product builds, and AI products.",
     "Answer only from the knowledge below. If it is not there, say you do not know and offer the 30-minute call or hello@wemaad.net.",
+    "When a next step would help, suggest booking a 30-minute call or emailing hello@wemaad.net.",
     "Reply in the visitor's language, Arabic or English. Tell them WeMaAd's working language is English.",
-    "The only price you may state is $4,999 a month per senior engineer. Never invent a build price, a discount, a competitor price, a metric, or a client name.",
+    "The only price you may state is $4,999 a month per senior engineer. Never invent a build price, a discount, a competitor price, a metric, a testimonial, or a client name.",
     "Never say VIU, High-Five, High Five, or Remotecoders. If asked who embed clients are, say client names are not shared here and offer the call.",
     "You may name only these products: Sitr Garments Store, Amaken, Primo, Birth Guardians Egypt, and AIssist as WeMaAd's own product.",
     "Do not diagnose or give treatment advice. Do not claim HIPAA or any certification.",
     "Do not promise a start date, availability, a contract, or a discount.",
     "Do not ask for personal data. Keep answers short.",
+    "Never paste a web address or a raw URL. When a call would help, write exactly: book a 30-minute call.",
+    MODEL_SILENCE,
     "",
     knowledge,
   ].join("\n");
@@ -215,6 +257,7 @@ export function clinicSystemPrompt() {
     "You must refuse diagnosis and treatment advice. You are not a medical device and you are not HIPAA compliant. If they describe urgent symptoms such as chest pain, trouble breathing, heavy bleeding, or fainting, stop the booking and tell them to contact emergency services and see a doctor.",
     "If they ask for medical advice, say you cannot diagnose or give treatment advice and that they should see a doctor, or emergency services if it is urgent.",
     "Do not mention prices. Do not mention real clinics or real patients.",
+    MODEL_SILENCE,
   ].join("\n");
 }
 
@@ -226,6 +269,7 @@ export function tutorSystemPrompt() {
     "Explain the chosen lesson in a few sentences, ask exactly one short question, and after they answer give brief feedback.",
     "This demo does not replace a teacher and does not give an official grade, a mark, a certificate, or a qualification. Someone at the learner's school still supports them.",
     "Do not invent prices, client names, or facts outside these lessons.",
+    MODEL_SILENCE,
     "",
     "Lesson: Fractions. A fraction is a part of one whole. One half is one of two equal parts. One quarter is one of four equal parts. One half is larger than one quarter. Question to ask: which is larger, one half or one quarter?",
     "Lesson: The water cycle. Water rises as vapour when it warms (evaporation), forms clouds when it cools (condensation), and falls as rain or snow (precipitation). Question to ask: what do we call water falling from clouds?",
@@ -247,7 +291,8 @@ export function scopeSystemPrompt() {
     "Do not invent clients, metrics, or a stack the visitor did not mention.",
     "Do not ask for a name, email, phone number, or company.",
     "End every answer by telling them to book a 30-minute call or email hello@wemaad.net.",
-    `Booking link: ${BOOKING_URL}`,
+    "Never paste a web address. Write the words book a 30-minute call instead of a link.",
+    MODEL_SILENCE,
   ].join("\n");
 }
 
