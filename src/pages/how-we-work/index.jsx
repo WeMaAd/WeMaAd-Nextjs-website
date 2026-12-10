@@ -13,6 +13,7 @@ import {
   leadExperience,
   serviceSchema,
 } from "../../data/sections/project-copy";
+import ProjectScoper from "../../components/Project-scoper";
 
 const path = "/how-we-work/";
 const title = "Build an AI or Chat-Based Product: MVP to Launch | WeMaAd";
@@ -97,6 +98,7 @@ const HowWeWork = () => {
           ]}
           beforeFaq={
             <>
+              <ProjectScoper />
               <h2 className="custom-font compare-follow">Try a working AI product we built</h2>
               <p>
                 AIssist is an AI-powered task manager, a to-do list that thinks ahead. It

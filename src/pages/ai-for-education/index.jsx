@@ -7,6 +7,7 @@ import ProjectBody from "../../components/Project-body";
 import DarkTheme from "../../layouts/Dark";
 import { useNavbarScroll } from "../../hooks/useNavbarScroll";
 import { educationFaqs, faqSchema, serviceSchema } from "../../data/sections/project-copy";
+import TutorDemo from "../../components/Tutor-demo";
 
 const path = "/ai-for-education/";
 const title = "AI Tutors and Learning Features, Arabic and English | WeMaAd";
@@ -69,6 +70,7 @@ const Education = () => {
               ],
             },
           ]}
+          beforeFaq={<TutorDemo />}
           links={[
             { href: "/how-we-work/", label: "Build a product" },
             { href: "/ai-for-healthcare/", label: "Voice and chat for healthcare" },
