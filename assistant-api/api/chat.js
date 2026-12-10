@@ -7,6 +7,7 @@ import {
   loadKnowledge,
   normalizeMessages,
   scopeSystemPrompt,
+  heldEnd,
   screenOutput,
   siteSystemPrompt,
   toGeminiContents,
@@ -95,24 +96,32 @@ export default async function handler(req, res) {
   };
 
   let full = "";
-  let sent = 0;
+  let visible = "";
   let stopped = false;
   let model = "";
 
-  const pump = (flush) => {
-    if (stopped) return;
-    const end = flush ? full.length : Math.max(sent, full.length - 24);
-    if (end <= sent && !flush) return;
-    const screened = screenOutput(mode, full.slice(0, end));
-    if (screened.blocked) {
+  const emit = (screened) => {
+    if (screened.halt) {
       stopped = true;
+      visible = screened.text;
       send({ type: "replace", text: screened.text });
       return;
     }
-    if (end > sent) {
-      send({ type: "delta", text: full.slice(sent, end) });
-      sent = end;
+    const next = screened.text;
+    if (next === visible) return;
+    if (!screened.rewritten && next.startsWith(visible)) {
+      send({ type: "delta", text: next.slice(visible.length) });
+    } else {
+      send({ type: "replace", text: next });
     }
+    visible = next;
+  };
+
+  const pump = (flush) => {
+    if (stopped) return;
+    const end = heldEnd(full, flush);
+    if (end <= 0 && !flush) return;
+    emit(screenOutput(mode, full.slice(0, end)));
   };
 
   try {
@@ -141,11 +150,6 @@ export default async function handler(req, res) {
   }
 
   if (!stopped) pump(true);
-  const finalScreen = screenOutput(mode, full);
-  if (!stopped && finalScreen.blocked) {
-    stopped = true;
-    send({ type: "replace", text: finalScreen.text });
-  }
   logCount({
     event: stopped ? "blocked" : "ok",
     mode,

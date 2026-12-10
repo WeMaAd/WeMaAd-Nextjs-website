@@ -9,6 +9,100 @@ function isArabic(text) {
   return /[\u0600-\u06FF]/.test(text || "");
 }
 
+function linkLabel(url) {
+  if (/calendar\.google\.com\/calendar\/appointments/i.test(url)) return "Book a 30-min call";
+  try {
+    return new URL(url).hostname.replace(/^www\./, "");
+  } catch (error) {
+    return "link";
+  }
+}
+
+function inlineLink(key, href, label) {
+  const booking = /calendar\.google\.com\/calendar\/appointments/i.test(href) || label === "Book a 30-min call";
+  return (
+    <a
+      key={key}
+      className={booking ? "wma-book" : undefined}
+      href={booking ? bookingUrl : href}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      {booking ? "Book a 30-min call" : label}
+    </a>
+  );
+}
+
+function renderInline(source, keyBase) {
+  const nodes = [];
+  const pattern =
+    /\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)|(https?:\/\/[^\s<]+)|\*\*([^*]+)\*\*|(book a 30-minute call)/gi;
+  let last = 0;
+  let match;
+  let index = 0;
+  while ((match = pattern.exec(source))) {
+    if (match.index > last) nodes.push(source.slice(last, match.index));
+    const key = `${keyBase}-${index}`;
+    if (match[1] && match[2]) {
+      nodes.push(inlineLink(key, match[2], match[1]));
+    } else if (match[3]) {
+      const raw = match[3].replace(/[.,;:!?]+$/, "");
+      const tail = match[3].slice(raw.length);
+      const href = /calendar\.google\.com\/calendar\/appointments/i.test(raw) ? bookingUrl : raw;
+      nodes.push(inlineLink(key, href, linkLabel(raw)));
+      if (tail) nodes.push(tail);
+    } else if (match[4]) {
+      nodes.push(<strong key={key}>{match[4]}</strong>);
+    } else if (match[5]) {
+      nodes.push(inlineLink(key, bookingUrl, "Book a 30-min call"));
+    }
+    last = match.index + match[0].length;
+    index += 1;
+  }
+  if (last < source.length) nodes.push(source.slice(last));
+  return nodes;
+}
+
+function ReplyBody({ text }) {
+  const lines = String(text || "").replace(/\r\n/g, "\n").split("\n");
+  const blocks = [];
+  let list = null;
+  const flush = () => {
+    if (list) {
+      blocks.push(list);
+      list = null;
+    }
+  };
+  lines.forEach((line) => {
+    const bullet = line.match(/^\s*[-*]\s+(.*)/);
+    const numbered = line.match(/^\s*\d+\.\s+(.*)/);
+    if (bullet || numbered) {
+      const kind = bullet ? "ul" : "ol";
+      if (!list || list.kind !== kind) {
+        flush();
+        list = { kind, items: [] };
+      }
+      list.items.push((bullet || numbered)[1]);
+      return;
+    }
+    flush();
+    if (line.trim()) blocks.push({ kind: "p", text: line });
+  });
+  flush();
+  if (!blocks.length) return null;
+  return blocks.map((block, index) => {
+    if (block.kind === "p") return <p key={index}>{renderInline(block.text, index)}</p>;
+    const Tag = block.kind;
+    return (
+      <Tag key={index}>
+        {block.items.map((item, itemIndex) => (
+          <li key={itemIndex}>{renderInline(item, `${index}-${itemIndex}`)}</li>
+        ))}
+      </Tag>
+    );
+  });
+}
+
 function blobToBase64(blob) {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
@@ -21,17 +115,35 @@ function blobToBase64(blob) {
   });
 }
 
+const CLIP_LIMIT = 20;
+
+function clock(seconds) {
+  const safe = Math.max(0, Math.min(CLIP_LIMIT, Math.floor(seconds)));
+  return `0:${String(safe).padStart(2, "0")}`;
+}
+
+function prefersStill() {
+  return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
 const AssistantChat = ({ mode, placeholder, showHandoff, empty, prompts, voice }) => {
   const [messages, setMessages] = React.useState([]);
   const [input, setInput] = React.useState("");
   const [busy, setBusy] = React.useState(false);
-  const [listening, setListening] = React.useState(false);
-  const [voiceNote, setVoiceNote] = React.useState("");
+  const [phase, setPhase] = React.useState("idle");
+  const [elapsed, setElapsed] = React.useState(0);
+  const [bars, setBars] = React.useState([0.35, 0.7, 1, 0.55, 0.85, 0.4, 0.75, 0.5]);
+  const [voiceError, setVoiceError] = React.useState("");
+  const [announce, setAnnounce] = React.useState("");
   const listRef = React.useRef(null);
   const inputRef = React.useRef(null);
   const recorderRef = React.useRef(null);
   const timerRef = React.useRef(null);
+  const meterRef = React.useRef(null);
   const messagesRef = React.useRef([]);
+  const lastClip = React.useRef(null);
+  const playerRef = React.useRef(null);
+  const voiceBtnRef = React.useRef(null);
 
   React.useEffect(() => {
     messagesRef.current = messages;
@@ -39,12 +151,32 @@ const AssistantChat = ({ mode, placeholder, showHandoff, empty, prompts, voice }
 
   React.useEffect(() => {
     if (listRef.current) listRef.current.scrollTop = listRef.current.scrollHeight;
-  }, [messages, busy]);
+  }, [messages, busy, phase]);
+
+  React.useEffect(() => {
+    const notes = {
+      recording: "Recording. Tap to stop.",
+      transcribing: "Transcribing.",
+      thinking: "Thinking.",
+      speaking: "Speaking.",
+      error: voiceError,
+    };
+    setAnnounce(notes[phase] || "");
+  }, [phase, voiceError]);
+
+  React.useEffect(() => {
+    if (!voiceBtnRef.current) return;
+    if (phase === "recording" || phase === "error" || phase === "speaking") {
+      voiceBtnRef.current.focus();
+    }
+  }, [phase]);
 
   React.useEffect(() => () => {
-    if (timerRef.current) clearTimeout(timerRef.current);
+    if (timerRef.current) clearInterval(timerRef.current);
+    if (meterRef.current) cancelAnimationFrame(meterRef.current);
     const rec = recorderRef.current;
     if (rec && rec.state !== "inactive") rec.stop();
+    if (playerRef.current) playerRef.current.pause();
   }, []);
 
   const setLast = (content) => {
@@ -60,7 +192,6 @@ const AssistantChat = ({ mode, placeholder, showHandoff, empty, prompts, voice }
     const decoder = new TextDecoder();
     let buffer = "";
     let acc = "";
-    let locked = false;
     while (true) {
       const step = await reader.read();
       if (step.done) break;
@@ -71,12 +202,8 @@ const AssistantChat = ({ mode, placeholder, showHandoff, empty, prompts, voice }
         const line = part.split("\n").find((item) => item.startsWith("data: "));
         if (!line) return;
         const payload = JSON.parse(line.slice(6));
-        if (payload.type === "replace") {
-          acc = payload.text || "";
-          locked = true;
-        } else if (payload.type === "delta" && !locked) {
-          acc += payload.text || "";
-        }
+        if (payload.type === "replace") acc = payload.text || "";
+        else if (payload.type === "delta") acc += payload.text || "";
       });
       setLast(acc);
     }
@@ -120,17 +247,45 @@ const AssistantChat = ({ mode, placeholder, showHandoff, empty, prompts, voice }
     sendText(input);
   };
 
+  const stopAudio = () => {
+    if (playerRef.current) {
+      playerRef.current.pause();
+      playerRef.current = null;
+    }
+    setPhase("idle");
+  };
+
   const playAudio = (mimeType, audio) => {
-    if (!audio) return;
+    if (!audio) {
+      setPhase("idle");
+      return;
+    }
     const player = new Audio(`data:${mimeType || "audio/wav"};base64,${audio}`);
+    playerRef.current = player;
+    setPhase("speaking");
+    player.onended = () => {
+      playerRef.current = null;
+      setPhase("idle");
+    };
     player.play().catch(() => {
-      setVoiceNote("The reply is on screen. Playback did not start.");
+      setVoiceError("The reply is on screen. Playback did not start. You can still type.");
+      setPhase("error");
     });
   };
 
+  const failVoice = (message, clip) => {
+    setVoiceError(message);
+    setPhase("error");
+    setBusy(false);
+    if (clip) lastClip.current = clip;
+  };
+
   const sendVoice = async (blob, mimeType) => {
+    const clip = { blob, mimeType };
+    lastClip.current = clip;
     setBusy(true);
-    setVoiceNote("");
+    setVoiceError("");
+    setPhase("transcribing");
     try {
       const audio = await blobToBase64(blob);
       const response = await fetch(`${assistantApiUrl.replace(/\/$/, "")}/api/voice`, {
@@ -144,37 +299,82 @@ const AssistantChat = ({ mode, placeholder, showHandoff, empty, prompts, voice }
       });
       const data = await response.json().catch(() => ({}));
       if (!response.ok) {
-        setVoiceNote(data.message || "Voice didn't catch that. You can still type.");
+        const tooLong = /20 seconds/i.test(data.message || "");
+        const fallback = tooLong
+          ? "That clip is too long. Try a shorter note, or type instead."
+          : "Voice is unavailable right now. You can still type.";
+        failVoice(fallback, clip);
         return;
       }
-      const history = [
+      const transcript = data.transcript || "Voice note";
+      setMessages([
         ...messagesRef.current,
-        { role: "user", content: data.transcript || "Voice note" },
-        { role: "assistant", content: data.reply || FALLBACK },
-      ];
-      setMessages(history);
-      if (data.voiceError) setVoiceNote(data.voiceError);
+        { role: "user", content: transcript },
+        { role: "assistant", content: "" },
+      ]);
+      setPhase("thinking");
+      await new Promise((resolve) => {
+        setTimeout(resolve, prefersStill() ? 0 : 400);
+      });
+      setLast(data.reply || FALLBACK);
+      setBusy(false);
+      if (data.voiceError) {
+        setVoiceError(`${data.voiceError} You can still type.`);
+        setPhase("error");
+        return;
+      }
       playAudio(data.mimeType, data.audio);
     } catch (error) {
-      setVoiceNote("Voice didn't catch that. You can still type.");
-    } finally {
-      setBusy(false);
+      failVoice("Voice is unavailable right now. You can still type.", clip);
     }
   };
 
   const stopListening = () => {
-    if (timerRef.current) clearTimeout(timerRef.current);
+    if (timerRef.current) clearInterval(timerRef.current);
+    if (meterRef.current) cancelAnimationFrame(meterRef.current);
     const rec = recorderRef.current;
     if (rec && rec.state !== "inactive") rec.stop();
-    setListening(false);
+    else setPhase("idle");
+  };
+
+  const watchLevel = (stream, context) => {
+    if (!context) return;
+    const source = context.createMediaStreamSource(stream);
+    const analyser = context.createAnalyser();
+    analyser.fftSize = 64;
+    source.connect(analyser);
+    const samples = new Uint8Array(analyser.fftSize);
+    const tick = () => {
+      analyser.getByteTimeDomainData(samples);
+      const next = [];
+      const slice = Math.floor(samples.length / 8);
+      for (let bar = 0; bar < 8; bar += 1) {
+        let sum = 0;
+        for (let i = 0; i < slice; i += 1) {
+          const value = (samples[bar * slice + i] - 128) / 128;
+          sum += value * value;
+        }
+        const level = Math.min(1, Math.sqrt(sum / slice) * 8);
+        const wave = 0.35 + 0.65 * Math.abs(Math.sin(Date.now() / 140 + bar));
+        next.push(Math.min(1, Math.max(level, 0.22) * wave));
+      }
+      setBars(next);
+      meterRef.current = requestAnimationFrame(tick);
+    };
+    tick();
+    recorderRef.current.audioContext = context;
   };
 
   const startListening = async () => {
-    if (busy || listening) return;
+    if (busy || phase === "recording" || phase === "speaking") return;
+    stopAudio();
+    setVoiceError("");
     if (!navigator.mediaDevices || !window.MediaRecorder) {
-      setVoiceNote("Voice needs a newer browser. You can still type.");
+      failVoice("Voice needs a newer browser. You can still type.");
       return;
     }
+    const meterContext = !prefersStill() && window.AudioContext ? new AudioContext() : null;
+    if (meterContext) meterContext.resume().catch(() => {});
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       const preferred = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4"].find(
@@ -187,35 +387,68 @@ const AssistantChat = ({ mode, placeholder, showHandoff, empty, prompts, voice }
       };
       rec.onstop = () => {
         stream.getTracks().forEach((track) => track.stop());
-        setListening(false);
+        if (rec.audioContext) rec.audioContext.close();
         const blob = new Blob(chunks, { type: rec.mimeType || "audio/webm" });
-        if (blob.size) sendVoice(blob, rec.mimeType || "audio/webm");
+        if (!blob.size) {
+          failVoice("I didn't catch that. Try again, or type instead.");
+          return;
+        }
+        sendVoice(blob, rec.mimeType || "audio/webm");
       };
       recorderRef.current = rec;
       rec.start();
-      setListening(true);
-      setVoiceNote("Listening. Stop within 20 seconds, or it stops itself.");
-      timerRef.current = setTimeout(stopListening, 20000);
+      setElapsed(0);
+      setPhase("recording");
+      const started = Date.now();
+      watchLevel(stream, meterContext);
+      timerRef.current = setInterval(() => {
+        const next = (Date.now() - started) / 1000;
+        setElapsed(next);
+        if (next >= CLIP_LIMIT) stopListening();
+      }, 200);
     } catch (error) {
-      setVoiceNote("Microphone is off. You can still type.");
+      if (meterContext) meterContext.close();
+      failVoice("Microphone permission was denied. You can still type.");
     }
   };
+
+  const retryVoice = () => {
+    if (lastClip.current) sendVoice(lastClip.current.blob, lastClip.current.mimeType);
+    else startListening();
+  };
+
+  const remaining = Math.max(0, Math.ceil(CLIP_LIMIT - elapsed));
+  const micLocked = phase === "transcribing" || phase === "thinking" || phase === "speaking";
+  const micLabel = phase === "recording" ? "Tap to stop" : micLocked ? "Please wait" : "Tap to speak";
 
   return (
     <div className="wma-chat" data-no-cursor="">
       <div className="wma-chat-log" ref={listRef} aria-live="polite">
         {messages.length ? null : <p className="wma-chat-empty">{empty}</p>}
-        {messages.map((message, index) => (
-          <p
-            key={`${message.role}-${index}`}
-            className={`wma-chat-bubble wma-chat-${message.role}`}
-            dir={isArabic(message.content) ? "rtl" : "ltr"}
-          >
-            {message.content || (busy && index === messages.length - 1 ? "…" : "")}
-          </p>
-        ))}
+        {messages.map((message, index) => {
+          const waiting = busy && index === messages.length - 1 && !message.content;
+          return (
+            <div
+              key={`${message.role}-${index}`}
+              className={`wma-chat-bubble wma-chat-${message.role}`}
+              dir={isArabic(message.content) ? "rtl" : "ltr"}
+            >
+              {waiting ? (
+                <span className="wma-typing" role="status" aria-label="Writing a reply">
+                  <span />
+                  <span />
+                  <span />
+                </span>
+              ) : message.role === "assistant" ? (
+                <ReplyBody text={message.content} />
+              ) : (
+                message.content
+              )}
+            </div>
+          );
+        })}
       </div>
-      {prompts && prompts.length ? (
+      {prompts && prompts.length && !messages.length ? (
         <div className="wma-chat-prompts">
           {prompts.map((item) => (
             <button
@@ -230,6 +463,29 @@ const AssistantChat = ({ mode, placeholder, showHandoff, empty, prompts, voice }
           ))}
         </div>
       ) : null}
+      <p className="wma-sr" aria-live="polite" aria-atomic="true">
+        {announce}
+      </p>
+      {voice && phase === "recording" ? (
+        <div className="wma-voice-meter" aria-hidden="true">
+          {bars.map((level, index) => (
+            <span key={index} style={{ height: `${8 + Math.round(level * 16)}px` }} />
+          ))}
+        </div>
+      ) : null}
+      {voice && phase !== "idle" ? (
+        <p className={`wma-voice-status wma-voice-${phase}`} role="status">
+          {phase === "transcribing" || phase === "thinking" ? (
+            <span className="wma-spin" aria-hidden="true" />
+          ) : null}
+          {phase === "recording" ? `Recording ${clock(elapsed)}` : null}
+          {phase === "recording" && remaining <= 5 ? ` · Stops in ${remaining}s` : null}
+          {phase === "transcribing" ? "Transcribing…" : null}
+          {phase === "thinking" ? "Thinking…" : null}
+          {phase === "speaking" ? "Speaking…" : null}
+          {phase === "error" ? voiceError : null}
+        </p>
+      ) : null}
       <form className="wma-chat-form" onSubmit={send}>
         <label className="wma-sr" htmlFor={`wma-chat-${mode}`}>
           Message
@@ -243,23 +499,40 @@ const AssistantChat = ({ mode, placeholder, showHandoff, empty, prompts, voice }
           onChange={(event) => setInput(event.target.value)}
           data-no-cursor=""
         />
-        {voice ? (
+        {voice && phase !== "speaking" && phase !== "error" ? (
           <button
             type="button"
-            className="wma-mic"
+            className={`wma-mic${phase === "recording" ? " is-live" : ""}`}
             data-no-cursor=""
-            aria-pressed={listening}
-            disabled={busy && !listening}
-            onClick={listening ? stopListening : startListening}
+            ref={voiceBtnRef}
+            aria-pressed={phase === "recording"}
+            aria-label={micLabel}
+            disabled={micLocked}
+            onClick={phase === "recording" ? stopListening : startListening}
           >
-            {listening ? "Stop" : "Speak"}
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3z" fill="none" stroke="currentColor" strokeWidth="1.8" />
+              <path d="M6 11a6 6 0 0 0 12 0M12 17v3" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+            </svg>
+            {micLabel}
           </button>
         ) : null}
-        <button type="submit" data-no-cursor="" disabled={busy}>
-          Send
+        {voice && phase === "speaking" ? (
+          <button type="button" className="wma-mic is-live" data-no-cursor="" ref={voiceBtnRef} aria-label="Stop audio" onClick={stopAudio}>
+            Stop audio
+          </button>
+        ) : null}
+        {voice && phase === "error" ? (
+          <button type="button" className="wma-mic" data-no-cursor="" ref={voiceBtnRef} aria-label="Try voice again" onClick={retryVoice}>
+            Try again
+          </button>
+        ) : null}
+        <button type="submit" className="wma-send" data-no-cursor="" disabled={busy} aria-label="Send">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 12h12M12 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
         </button>
       </form>
-      {voiceNote ? <p className="wma-voice-note">{voiceNote}</p> : null}
       {showHandoff ? (
         <p className="wma-chat-handoff">
           <a href={bookingUrl} target="_blank" rel="noopener noreferrer" data-no-cursor="">

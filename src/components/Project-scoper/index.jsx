@@ -1,34 +1,31 @@
 import React from "react";
 import AssistantChat from "../Assistant-chat";
+import DemoApp from "../Demo-app";
 import { assistantApiUrl } from "../../data/assistant";
 
+const starters = [
+  { label: "A clinic assistant", text: "I want a booking assistant for a clinic, in Arabic and English." },
+  { label: "An Arabic tutor", text: "I want a tutor for one school subject, by chat." },
+  { label: "A chat MVP", text: "I have an idea for a chat product and need a first version." },
+  { label: "Add AI to our app", text: "We already have a product and want one AI feature added." },
+];
+
 const ProjectScoper = () => (
-  <section className="wma-clinic" aria-label="Describe your idea">
-    <h2 className="custom-font compare-follow">Describe your idea</h2>
-    <p className="wma-clinic-banner">
-      A suggestion only. No price, no start date, and nothing is saved.
-    </p>
-    {assistantApiUrl ? (
-      <>
-        <p>
-          Describe a product in a few sentences. You get a suggested first version and a project
-          shape from the published list, such as a 4 to 8 week MVP. Then book the call yourself.
-        </p>
-        <p className="wma-assistant-note">
-          Don&apos;t share private details. Messages are processed by Google&apos;s Gemini API, and on
-          the free tier Google may use them to improve its products.
-        </p>
-        <AssistantChat
-          mode="scope"
-          showHandoff
-          placeholder="Describe the product you want to build"
-          empty="Describe an idea in English or Arabic. Nothing you type is stored."
-        />
-      </>
-    ) : (
-      <p>Demo coming soon.</p>
-    )}
-  </section>
+  <DemoApp
+    title="Describe your idea"
+    label="Project sketch"
+    badge="Demo, sample data"
+    note="A suggestion only. No price, no start date, and nothing is saved."
+    comingSoon={!assistantApiUrl}
+  >
+    <AssistantChat
+      mode="scope"
+      showHandoff
+      prompts={starters}
+      placeholder="Describe the product you want"
+      empty="Describe an idea in English or Arabic."
+    />
+  </DemoApp>
 );
 
 export default ProjectScoper;
