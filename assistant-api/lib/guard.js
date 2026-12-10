@@ -142,11 +142,13 @@ function safeFor(mode) {
   return SITE_SAFE;
 }
 
+function halted(text) {
+  return { blocked: true, halt: true, rewritten: false, text };
+}
+
 export function screenOutput(mode, text) {
   const value = String(text || "");
-  if (BANNED.test(value)) {
-    return { blocked: true, text: safeFor(mode) };
-  }
+  if (BANNED.test(value)) return halted(safeFor(mode));
   let badPrice = false;
   let anyPrice = false;
   value.replace(CURRENCY, (_match, amount) => {
@@ -156,31 +158,39 @@ export function screenOutput(mode, text) {
     return _match;
   });
   if (badPrice || (mode !== "site" && anyPrice)) {
-    return { blocked: true, text: mode === "clinic" ? MEDICAL_SAFE : safeFor(mode) };
+    return halted(mode === "clinic" ? MEDICAL_SAFE : safeFor(mode));
   }
-  if (MEDICAL_ADVICE.test(value)) {
-    return { blocked: true, text: MEDICAL_SAFE };
-  }
-  if (mode === "tutor" && TUTOR_CLAIM.test(value)) {
-    return { blocked: true, text: TUTOR_SAFE };
-  }
-  if (mode === "scope" && SCOPE_PROMISE.test(value)) {
-    return { blocked: true, text: SCOPE_SAFE };
-  }
+  if (MEDICAL_ADVICE.test(value)) return halted(MEDICAL_SAFE);
+  if (mode === "tutor" && TUTOR_CLAIM.test(value)) return halted(TUTOR_SAFE);
+  if (mode === "scope" && SCOPE_PROMISE.test(value)) return halted(SCOPE_SAFE);
   const linked = linkBareUrls(value);
   const quiet = withoutModelTalk(linked);
-  if (quiet !== value) {
-    return { blocked: true, text: quiet || QUIET };
+  const next = quiet || QUIET;
+  const rewritten = next !== value;
+  return { blocked: rewritten, halt: false, rewritten, text: next };
+}
+
+export function heldEnd(text, flush) {
+  const value = String(text || "");
+  let end = flush ? value.length : Math.max(0, value.length - 24);
+  if (!flush) {
+    const cut = value.slice(0, end).search(/https?:\/\/\S*$/);
+    if (cut >= 0) end = cut;
   }
-  return { blocked: false, text: value };
+  return end;
 }
 
 function linkBareUrls(text) {
-  return String(text).replace(/https?:\/\/[^\s<>)\]]+/g, (raw) => {
+  const saved = [];
+  const parked = String(text).replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, (match) => {
+    saved.push(match);
+    return `\u0000${saved.length - 1}\u0000`;
+  });
+  const linked = parked.replace(/https?:\/\/[^\s<>)\]]+/g, (raw) => {
     const url = raw.replace(/[.,;:!?]+$/, "");
     const tail = raw.slice(url.length);
     if (/calendar\.google\.com\/calendar\/appointments/i.test(url)) {
-      return `book a 30-minute call${tail}`;
+      return `[Book a 30-min call](${BOOKING_URL})${tail}`;
     }
     let domain = "link";
     try {
@@ -190,6 +200,7 @@ function linkBareUrls(text) {
     }
     return `[${domain}](${url})${tail}`;
   });
+  return linked.replace(/\u0000(\d+)\u0000/g, (_match, index) => saved[Number(index)]);
 }
 
 export function parseVoiceBody(body) {
@@ -217,9 +228,10 @@ const MODEL_TALK =
   /\b(?:gemini|openai|chatgpt|free[- ]tier)\b|google(?:'s)? (?:gemini|generative ai)/i;
 
 function withoutModelTalk(text) {
-  const kept = String(text)
-    .split(/(?<=[.!?])\s+/)
-    .filter((sentence) => sentence && !MODEL_TALK.test(sentence));
+  const source = String(text);
+  const sentences = source.split(/(?<=[.!?])\s+/);
+  const kept = sentences.filter((sentence) => sentence && !MODEL_TALK.test(sentence));
+  if (kept.length === sentences.length) return source;
   return kept.join(" ").trim();
 }
 
@@ -236,7 +248,7 @@ export function siteSystemPrompt(knowledge) {
     "Do not diagnose or give treatment advice. Do not claim HIPAA or any certification.",
     "Do not promise a start date, availability, a contract, or a discount.",
     "Do not ask for personal data. Keep answers short.",
-    "Never paste a web address or a raw URL. When a call would help, write exactly: book a 30-minute call.",
+    "Keep the whole sentence. Never leave a raw web address. When a call would help, write [Book a 30-min call](" + BOOKING_URL + ") and keep the schedule details around it.",
     MODEL_SILENCE,
     "",
     knowledge,

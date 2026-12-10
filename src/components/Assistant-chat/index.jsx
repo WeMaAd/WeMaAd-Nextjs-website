@@ -18,6 +18,21 @@ function linkLabel(url) {
   }
 }
 
+function inlineLink(key, href, label) {
+  const booking = /calendar\.google\.com\/calendar\/appointments/i.test(href) || label === "Book a 30-min call";
+  return (
+    <a
+      key={key}
+      className={booking ? "wma-book" : undefined}
+      href={booking ? bookingUrl : href}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      {booking ? "Book a 30-min call" : label}
+    </a>
+  );
+}
+
 function renderInline(source, keyBase) {
   const nodes = [];
   const pattern =
@@ -29,29 +44,17 @@ function renderInline(source, keyBase) {
     if (match.index > last) nodes.push(source.slice(last, match.index));
     const key = `${keyBase}-${index}`;
     if (match[1] && match[2]) {
-      nodes.push(
-        <a key={key} href={match[2]} target="_blank" rel="noopener noreferrer">
-          {match[1]}
-        </a>
-      );
+      nodes.push(inlineLink(key, match[2], match[1]));
     } else if (match[3]) {
       const raw = match[3].replace(/[.,;:!?]+$/, "");
       const tail = match[3].slice(raw.length);
       const href = /calendar\.google\.com\/calendar\/appointments/i.test(raw) ? bookingUrl : raw;
-      nodes.push(
-        <a key={key} href={href} target="_blank" rel="noopener noreferrer">
-          {linkLabel(raw)}
-        </a>
-      );
+      nodes.push(inlineLink(key, href, linkLabel(raw)));
       if (tail) nodes.push(tail);
     } else if (match[4]) {
       nodes.push(<strong key={key}>{match[4]}</strong>);
     } else if (match[5]) {
-      nodes.push(
-        <a key={key} href={bookingUrl} target="_blank" rel="noopener noreferrer">
-          Book a 30-min call
-        </a>
-      );
+      nodes.push(inlineLink(key, bookingUrl, "Book a 30-min call"));
     }
     last = match.index + match[0].length;
     index += 1;
@@ -189,7 +192,6 @@ const AssistantChat = ({ mode, placeholder, showHandoff, empty, prompts, voice }
     const decoder = new TextDecoder();
     let buffer = "";
     let acc = "";
-    let locked = false;
     while (true) {
       const step = await reader.read();
       if (step.done) break;
@@ -200,12 +202,8 @@ const AssistantChat = ({ mode, placeholder, showHandoff, empty, prompts, voice }
         const line = part.split("\n").find((item) => item.startsWith("data: "));
         if (!line) return;
         const payload = JSON.parse(line.slice(6));
-        if (payload.type === "replace") {
-          acc = payload.text || "";
-          locked = true;
-        } else if (payload.type === "delta" && !locked) {
-          acc += payload.text || "";
-        }
+        if (payload.type === "replace") acc = payload.text || "";
+        else if (payload.type === "delta") acc += payload.text || "";
       });
       setLast(acc);
     }

@@ -12,6 +12,7 @@ import {
   loadKnowledge,
   parseVoiceBody,
   scopeSystemPrompt,
+  heldEnd,
   screenOutput,
   siteSystemPrompt,
   tutorSystemPrompt,
@@ -238,11 +239,18 @@ test("system prompts state the limits", () => {
   assert.equal(meet.blocked, false);
   const calendar = screenOutput(
     "site",
-    "Use https://calendar.google.com/calendar/appointments/schedules/AcZssZ1 to book."
+    "You can book a 30-minute call on Google Meet, https://calendar.google.com/calendar/appointments/schedules/AcZssZ1B_d8JDI4gDCaKsdElwRXylkOvcgadPASZpzLKPpYr5cUYuFmcNiKNiwRsBTRm78PpEMaFOKQK Monday–Thursday, 10:00–17:00 Cairo time."
   );
-  assert.equal(calendar.blocked, true);
-  assert.doesNotMatch(calendar.text, /calendar\.google\.com/);
-  assert.match(calendar.text, /book a 30-minute call/i);
+  assert.equal(calendar.halt, false);
+  assert.match(calendar.text, /Google Meet,/);
+  assert.match(calendar.text, /Monday–Thursday, 10:00–17:00 Cairo time\./);
+  assert.match(calendar.text, /\[Book a 30-min call\]\(https:\/\/calendar\.google\.com\/calendar\/appointments\/schedules\/AcZssZ1B_d8JDI4gDCaKsdElwRXylkOvcgadPASZpzLKPpYr5cUYuFmcNiKNiwRsBTRm78PpEMaFOKQK\)/);
+  assert.doesNotMatch(calendar.text, /(?<!\()https:\/\//);
+  const partial = "You can book a 30-minute call on Google Meet, https://calendar.google.com/calendar/appointments/schedules/AcZssZ";
+  const held = screenOutput("site", partial.slice(0, heldEnd(partial, false)));
+  assert.equal(held.halt, false);
+  assert.match(held.text, /Google Meet,/);
+  assert.doesNotMatch(held.text, /https?:/);
   const siteLink = screenOutput("site", "Try https://aissist-sadaqa.vercel.app today.");
   assert.match(siteLink.text, /\[aissist-sadaqa\.vercel\.app\]\(https:\/\/aissist-sadaqa\.vercel\.app\)/);
   assert.doesNotMatch(siteLink.text, /Try https:/);

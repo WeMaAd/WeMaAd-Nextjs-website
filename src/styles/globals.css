@@ -1136,6 +1136,18 @@ button.vid:focus-visible {
 .wma-chat-bubble a {
   color: #1bd8eb;
 }
+.wma-chat-bubble a.wma-book {
+  display: inline-block;
+  margin: 2px 0;
+  border-radius: 999px;
+  background: #1bd8eb;
+  color: #0c0f16;
+  text-decoration: none;
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 16px;
+  letter-spacing: 0.03em;
+  padding: 4px 10px;
+}
 .wma-chat-user {
   align-self: flex-end;
   background: rgba(27, 216, 235, 0.16);
