@@ -1,0 +1,14 @@
+{
+  "name": "wemaad-assistant-api",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test scripts/test-prompts.mjs"
+  },
+  "dependencies": {
+    "@google/genai": "^3.9.0"
+  }
+}

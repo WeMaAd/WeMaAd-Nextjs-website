@@ -4,6 +4,7 @@ import Script from "next/script";
 import Cursor from "../components/Cursor";
 import ScrollToTop from "../components/Scroll-to-top";
 import LoadingScreen from "../components/Loading-Screen";
+import SiteAssistant from "../components/Site-assistant";
 import "../styles/globals.css";
 
 function MyApp({ Component, pageProps }) {
@@ -17,6 +18,7 @@ function MyApp({ Component, pageProps }) {
       <LoadingScreen />
       <ScrollToTop />
       <Component {...pageProps} />
+      <SiteAssistant />
 
       <Script id="wow" strategy="afterInteractive" src="/js/wow.min.js"></Script>
       <Script id="simpleParallax" strategy="lazyOnload" src="/js/simpleParallax.min.js"></Script>

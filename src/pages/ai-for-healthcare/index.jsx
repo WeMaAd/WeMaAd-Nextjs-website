@@ -7,6 +7,7 @@ import ProjectBody from "../../components/Project-body";
 import DarkTheme from "../../layouts/Dark";
 import { useNavbarScroll } from "../../hooks/useNavbarScroll";
 import { faqSchema, healthcareFaqs, serviceSchema } from "../../data/sections/project-copy";
+import ClinicDemo from "../../components/Clinic-demo";
 
 const path = "/ai-for-healthcare/";
 const title = "Arabic and English Voice and Chat AI for Clinics | WeMaAd";
@@ -92,6 +93,7 @@ const Healthcare = () => {
             { href: "/ai-for-education/", label: "AI tutors for education" },
             { href: "/embed-senior-engineers-cairo/", label: "Embed senior engineers" },
           ]}
+          beforeFaq={<ClinicDemo />}
           faqs={healthcareFaqs}
         />
         <Footer />
