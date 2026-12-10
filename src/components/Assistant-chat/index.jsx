@@ -280,52 +280,140 @@ const AssistantChat = ({ mode, placeholder, showHandoff, empty, prompts, voice }
     if (clip) lastClip.current = clip;
   };
 
+  const voiceProblem = (status, data) => {
+    const message = data && typeof data.message === "string" ? data.message.trim() : "";
+    if (status === 429) return message || "You've hit the voice demo limit. Try again in a minute.";
+    if (status === 408 || status === 504) return "Voice is taking too long. Try again, or type instead.";
+    if ((status === 400 || status === 413) && /20 seconds|too long/i.test(message)) {
+      return "That clip is too long. Try a shorter note, or type instead.";
+    }
+    if (message) return message;
+    if (status === 400 || status === 413) return "That clip is too long. Try a shorter note, or type instead.";
+    return "Voice is unavailable right now. You can still type.";
+  };
+
+  const showVoiceReply = (transcript, reply) => {
+    setMessages([
+      ...messagesRef.current,
+      { role: "user", content: transcript || "Voice note" },
+      { role: "assistant", content: reply || "" },
+    ]);
+  };
+
+  const readVoiceStream = async (response, progress) => {
+    const reader = response.body.getReader();
+    const decoder = new TextDecoder();
+    let buffer = "";
+    let sawReply = false;
+    let played = false;
+    let failed = false;
+    const take = (payload) => {
+      if (payload.type === "transcript") {
+        showVoiceReply(payload.text, "");
+        return;
+      }
+      if (payload.type === "reply") {
+        sawReply = true;
+        progress.sawReply = true;
+        setPhase("thinking");
+        setLast(payload.text || FALLBACK);
+        setBusy(false);
+        return;
+      }
+      if (payload.type === "audio") {
+        played = true;
+        playAudio(payload.mimeType, payload.audio);
+        return;
+      }
+      if (payload.type === "voiceError" || payload.type === "error") {
+        failed = true;
+        const message = payload.message || "Voice is unavailable right now. You can still type.";
+        if (sawReply || payload.type === "voiceError") {
+          setVoiceError(message);
+          setPhase("error");
+          setBusy(false);
+          return;
+        }
+        failVoice(message, lastClip.current);
+      }
+    };
+    while (true) {
+      const step = await reader.read();
+      if (step.done) break;
+      buffer += decoder.decode(step.value, { stream: true });
+      const parts = buffer.split("\n\n");
+      buffer = parts.pop() || "";
+      parts.forEach((part) => {
+        const line = part.split("\n").find((item) => item.startsWith("data: "));
+        if (!line) return;
+        take(JSON.parse(line.slice(6)));
+      });
+    }
+    if (!played && !failed && sawReply) setPhase("idle");
+    return sawReply;
+  };
+
   const sendVoice = async (blob, mimeType) => {
     const clip = { blob, mimeType };
     lastClip.current = clip;
     setBusy(true);
     setVoiceError("");
     setPhase("transcribing");
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 55000);
+    const progress = { sawReply: false };
     try {
       const audio = await blobToBase64(blob);
       const response = await fetch(`${assistantApiUrl.replace(/\/$/, "")}/api/voice`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "text/event-stream",
+        },
+        signal: controller.signal,
         body: JSON.stringify({
           audio,
           mimeType,
           messages: messagesRef.current,
         }),
       });
-      const data = await response.json().catch(() => ({}));
-      if (!response.ok) {
-        const tooLong = /20 seconds/i.test(data.message || "");
-        const fallback = tooLong
-          ? "That clip is too long. Try a shorter note, or type instead."
-          : "Voice is unavailable right now. You can still type.";
-        failVoice(fallback, clip);
+      const type = response.headers.get("content-type") || "";
+      if (type.includes("text/event-stream") && response.ok && response.body) {
+        await readVoiceStream(response, progress);
         return;
       }
-      const transcript = data.transcript || "Voice note";
-      setMessages([
-        ...messagesRef.current,
-        { role: "user", content: transcript },
-        { role: "assistant", content: "" },
-      ]);
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        failVoice(voiceProblem(response.status, data), clip);
+        return;
+      }
+      progress.sawReply = true;
+      showVoiceReply(data.transcript, "");
       setPhase("thinking");
-      await new Promise((resolve) => {
-        setTimeout(resolve, prefersStill() ? 0 : 400);
-      });
       setLast(data.reply || FALLBACK);
       setBusy(false);
       if (data.voiceError) {
-        setVoiceError(`${data.voiceError} You can still type.`);
+        setVoiceError(data.voiceError);
         setPhase("error");
         return;
       }
       playAudio(data.mimeType, data.audio);
     } catch (error) {
-      failVoice("Voice is unavailable right now. You can still type.", clip);
+      if (progress.sawReply) {
+        setVoiceError("Voice is taking too long to play. The reply is on screen, and you can still type.");
+        setPhase("error");
+        setBusy(false);
+        return;
+      }
+      const aborted = error && error.name === "AbortError";
+      failVoice(
+        aborted
+          ? "Voice is taking too long. Try again, or type instead."
+          : "Voice is unavailable right now. You can still type.",
+        clip
+      );
+    } finally {
+      clearTimeout(timer);
     }
   };
 
@@ -535,7 +623,7 @@ const AssistantChat = ({ mode, placeholder, showHandoff, empty, prompts, voice }
       </form>
       {showHandoff ? (
         <p className="wma-chat-handoff">
-          <a href={bookingUrl} target="_blank" rel="noopener noreferrer" data-no-cursor="">
+          <a className="wma-book" href={bookingUrl} target="_blank" rel="noopener noreferrer" data-no-cursor="">
             Book a 30-min call
           </a>
           <a href="mailto:hello@wemaad.net" data-no-cursor="">

@@ -1136,17 +1136,30 @@ button.vid:focus-visible {
 .wma-chat-bubble a {
   color: #1bd8eb;
 }
-.wma-chat-bubble a.wma-book {
+.wma-chat-bubble a.wma-book,
+.wma-chat-handoff a.wma-book {
   display: inline-block;
-  margin: 2px 0;
+  width: auto;
+  max-width: 100%;
+  box-sizing: border-box;
+  margin: 4px 4px 4px 0;
+  padding: 6px 12px;
   border-radius: 999px;
   background: #1bd8eb;
   color: #0c0f16;
   text-decoration: none;
-  font-family: "Barlow Condensed", sans-serif;
-  font-size: 16px;
-  letter-spacing: 0.03em;
-  padding: 4px 10px;
+  font-family: Poppins, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0;
+  vertical-align: middle;
+  white-space: normal;
+}
+.wma-chat-bubble p > a.wma-book:only-child {
+  display: block;
+  width: fit-content;
+  margin: 8px 0;
 }
 .wma-chat-user {
   align-self: flex-end;
@@ -1206,23 +1219,21 @@ button.vid:focus-visible {
 .wma-chat-handoff {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin: 10px 0 0;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px 12px;
+  margin: 8px 0;
+  line-height: 1.2;
   flex: 0 0 auto;
 }
 .wma-chat-handoff a {
   color: #1bd8eb;
-  font-size: 14px;
+  font-family: Poppins, sans-serif;
+  font-size: 13px;
+  line-height: 1.2;
 }
-.wma-chat-handoff a:first-child {
-  border-radius: 999px;
-  background: #1bd8eb;
-  color: #0c0f16;
-  text-decoration: none;
-  font-family: "Barlow Condensed", sans-serif;
-  font-size: 16px;
-  letter-spacing: 0.03em;
-  padding: 8px 14px;
+.wma-chat-handoff a.wma-book {
+  margin: 0;
 }
 .wma-chat-prompts {
   display: flex;

@@ -14,8 +14,8 @@ export const PER_DAY = 40;
 export const GLOBAL_DAY = 1500;
 export const MAX_VOICE_SECONDS = 20;
 export const MAX_VOICE_BYTES = 400 * 1024;
-export const VOICE_PER_MINUTE = 2;
-export const VOICE_PER_DAY = 8;
+export const VOICE_PER_MINUTE = 5;
+export const VOICE_PER_DAY = 30;
 
 export const BOOKING_URL =
   "https://calendar.google.com/calendar/appointments/schedules/AcZssZ1B_d8JDI4gDCaKsdElwRXylkOvcgadPASZpzLKPpYr5cUYuFmcNiKNiwRsBTRm78PpEMaFOKQK";
@@ -101,9 +101,7 @@ export function checkRateLimit(ipHash) {
 }
 
 export function checkVoiceRateLimit(ipHash) {
-  const voice = take(voiceBuckets, ipHash, VOICE_PER_MINUTE, VOICE_PER_DAY, false);
-  if (voice) return voice;
-  return checkRateLimit(ipHash);
+  return take(voiceBuckets, ipHash, VOICE_PER_MINUTE, VOICE_PER_DAY, false);
 }
 
 export function normalizeMessages(input) {
@@ -213,7 +211,7 @@ export function parseVoiceBody(body) {
   if (!mime.startsWith("audio/")) return { error: "Send an audio clip." };
   const bytes = Buffer.from(raw, "base64");
   if (!bytes.length || bytes.length > MAX_VOICE_BYTES) {
-    return { error: `Keep a voice note under ${MAX_VOICE_SECONDS} seconds.` };
+    return { error: `That clip is too long. Keep a voice note under ${MAX_VOICE_SECONDS} seconds, or type instead.` };
   }
   return { audio: raw, mimeType: mime, bytes: bytes.length };
 }
@@ -248,7 +246,7 @@ export function siteSystemPrompt(knowledge) {
     "Do not diagnose or give treatment advice. Do not claim HIPAA or any certification.",
     "Do not promise a start date, availability, a contract, or a discount.",
     "Do not ask for personal data. Keep answers short.",
-    "Keep the whole sentence. Never leave a raw web address. When a call would help, write [Book a 30-min call](" + BOOKING_URL + ") and keep the schedule details around it.",
+    "Keep the whole sentence. Never leave a raw web address. When a call would help, write the schedule sentence, then put [Book a 30-min call](" + BOOKING_URL + ") on its own line.",
     MODEL_SILENCE,
     "",
     knowledge,
