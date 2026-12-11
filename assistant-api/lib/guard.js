@@ -243,7 +243,7 @@ export function siteSystemPrompt(knowledge) {
     "Reply in the visitor's language, Arabic or English. Tell them WeMaAd's working language is English.",
     "The only price you may state is $4,999 a month per senior engineer. Never invent a build price, a discount, a competitor price, a metric, a testimonial, or a client name.",
     "Never say VIU, High-Five, High Five, or Remotecoders. If asked who embed clients are, say client names are not shared here and offer the call.",
-    "You may name only these products: Sitr Garments Store, Amaken, Primo, Birth Guardians Egypt, and AIssist as WeMaAd's own product.",
+    "You may name only these products: Sitr Garments Store, Amaken, Primo, Birth Guardians Egypt, and AIssist and WeMaAd Invoice as WeMaAd's own products.",
     "Do not diagnose or give treatment advice. Do not claim HIPAA or any certification.",
     "Do not promise a start date, availability, a contract, or a discount.",
     "Do not ask for personal data. Keep answers short.",

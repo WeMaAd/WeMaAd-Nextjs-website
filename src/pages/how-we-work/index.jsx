@@ -110,7 +110,7 @@ const HowWeWork = () => {
                 <div className="book-call">
                   <a
                     className="btn-curve btn-lit"
-                    href="https://aissist-sadaqa.vercel.app"
+                    href="https://aissist.wemaad.net"
                     target="_blank"
                     rel="noopener noreferrer"
                   >
@@ -125,6 +125,39 @@ const HowWeWork = () => {
                 >
                   Source
                 </a>
+              </div>
+              <h2 className="custom-font compare-follow">WeMaAd Invoice, our own invoicing app</h2>
+              <p>
+                WeMaAd Invoice is our own app for freelancers and small businesses. It creates
+                invoices in English or Arabic, emails them to clients automatically, and includes
+                recurring invoices, payment tracking, and analytics. You can start free.
+              </p>
+              <a
+                className="own-product-shot"
+                href="https://invoice.wemaad.net"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {/* next/image's default loader cannot run during `next export`. */}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/img/portfolio/full/wemaad-invoice.jpg"
+                  alt="WeMaAd Invoice, bilingual invoices in English and Arabic"
+                  width={1902}
+                  height={805}
+                />
+              </a>
+              <div className="embed-close-actions">
+                <div className="book-call">
+                  <a
+                    className="btn-curve btn-lit"
+                    href="https://invoice.wemaad.net"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span>Open WeMaAd Invoice</span>
+                  </a>
+                </div>
               </div>
             </>
           }

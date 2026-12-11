@@ -183,10 +183,17 @@ section.team.section-padding {
 .built-products a {
   color: inherit;
 }
-.built-products img {
+.built-products img,
+.own-product-shot img {
   width: 100%;
   height: auto;
   display: block;
+}
+.own-product-shot {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  margin: 20px 0 8px;
 }
 .built-products h3 {
   font-size: 26px;

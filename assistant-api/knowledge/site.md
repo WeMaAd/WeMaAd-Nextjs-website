@@ -146,8 +146,12 @@ Kinds of systems, with no client names and no metrics:
 
 ## Our own product: AIssist
 AIssist is WeMaAd's own product, not a client project. It is an AI-powered task manager, a to-do list that thinks ahead. It organizes tasks by project and priority, and suggests the tasks you missed. It is free, and no credit card is required. Built with Next.js 14, Convex, NextAuth and TypeScript.
-Try it: https://aissist-sadaqa.vercel.app
+Try it: https://aissist.wemaad.net
 Source: https://github.com/Dark-Developer93/aissist
+
+## Our own product: WeMaAd Invoice
+WeMaAd Invoice is WeMaAd's own product, not a client project. It is an invoicing app for freelancers and small businesses. It creates invoices in English or Arabic, emails them to clients automatically, and includes recurring invoices, payment tracking, and analytics. You can start free. Do not state a price for it.
+Try it: https://invoice.wemaad.net
 
 ## About
 WeMaAd is a Cairo software studio embedding senior engineers into client teams, or building products end to end, for teams in the US, Europe, the GCC and MENA.
