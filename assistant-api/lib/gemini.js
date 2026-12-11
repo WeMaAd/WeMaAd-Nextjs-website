@@ -1,10 +1,11 @@
 import { ApiError, GoogleGenAI } from "@google/genai";
-import { MAX_OUTPUT_TOKENS } from "./guard.js";
+import { MAX_OUTPUT_TOKENS, spokenExcerpt } from "./guard.js";
 
 const MAX_ATTEMPTS = 2;
 const BASE_DELAY_MS = 300;
 const MAX_DELAY_MS = 1500;
 const REQUEST_TIMEOUT_MS = 20_000;
+const SPEECH_TIMEOUT_MS = 8_000;
 const RETRYABLE = new Set([408, 429, 500, 502, 503, 504]);
 
 export function primaryModel() {
@@ -171,7 +172,7 @@ function speechInput(text, language) {
         content: [
           {
             type: "text",
-            text: String(text).replace(/\s+/g, " ").trim().slice(0, 420),
+            text: spokenExcerpt(text),
             annotations: [{ type: "speech_metadata", style: "calm and clear" }],
           },
         ],
@@ -192,21 +193,50 @@ async function requestSpeech(text, language, format) {
   return getClient().interactions.create(payload);
 }
 
+function withTimeout(promise, ms) {
+  return new Promise((resolve, reject) => {
+    const timer = setTimeout(() => {
+      const error = new Error("Speech took too long");
+      error.status = 408;
+      reject(error);
+    }, ms);
+    promise.then(
+      (value) => {
+        clearTimeout(timer);
+        resolve(value);
+      },
+      (error) => {
+        clearTimeout(timer);
+        reject(error);
+      }
+    );
+  });
+}
+
 export async function speakReply(text) {
-  const language = /[\u0600-\u06FF]/.test(text) ? "ar" : "en";
+  const line = spokenExcerpt(text);
+  if (!line) {
+    const error = new Error("Nothing to speak");
+    error.status = 204;
+    throw error;
+  }
+  const language = /[\u0600-\u06FF]/.test(line) ? "ar" : "en";
   const compact = {
     type: "audio",
     mime_type: "audio/mpeg",
-    sample_rate: 24000,
-    bit_rate: 32000,
+    sample_rate: 16000,
+    bit_rate: 24000,
   };
   let interaction;
   try {
-    interaction = await requestSpeech(text, language, compact);
+    interaction = await withTimeout(requestSpeech(line, language, compact), SPEECH_TIMEOUT_MS);
   } catch (error) {
     const status = error && error.status;
-    if (!status || status >= 500) throw error;
-    interaction = await requestSpeech(text, language, { type: "audio" });
+    if (!status || status === 408 || status >= 500) throw error;
+    interaction = await withTimeout(
+      requestSpeech(line, language, { type: "audio" }),
+      SPEECH_TIMEOUT_MS
+    );
   }
   const audio = interaction.output_audio && interaction.output_audio.data;
   if (!audio) {

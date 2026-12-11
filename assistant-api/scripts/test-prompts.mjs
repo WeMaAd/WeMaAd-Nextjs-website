@@ -7,6 +7,7 @@ import {
   VOICE_PER_MINUTE,
   checkRateLimit,
   checkVoiceRateLimit,
+  spokenExcerpt,
   MEDICAL_SAFE,
   SCOPE_SAFE,
   SITE_SAFE,
@@ -233,6 +234,9 @@ test("voice endpoint accepts a short clip and rejects a long one", () => {
   }
   assert.equal(checkVoiceRateLimit(ip), "minute");
   assert.equal(checkRateLimit(ip), null);
+  const spoken = spokenExcerpt("First sentence here. Second sentence here. Third sentence should stay on screen only.");
+  assert.equal(spoken, "First sentence here. Second sentence here.");
+  assert.ok(spokenExcerpt(`word ${"word ".repeat(80)}`).length <= 160);
 });
 
 test("system prompts state the limits", () => {
@@ -271,6 +275,8 @@ test("system prompts state the limits", () => {
   assert.match(clinic, /refuse diagnosis/i);
   assert.match(clinic, /emergency services/i);
   assert.match(clinic, /DEMO-/);
+  assert.match(clinic, /one language/i);
+  assert.match(clinic, /three short sentences/i);
 });
 
 test("15 prompts stay inside the guardrails", async () => {

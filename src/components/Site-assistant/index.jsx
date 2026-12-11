@@ -90,6 +90,7 @@ const SiteAssistant = () => {
           <p className="wma-assistant-note">Don&apos;t share personal or medical info.</p>
           <AssistantChat
             mode="site"
+            active={open}
             showHandoff
             prompts={starters}
             placeholder="Ask about a service or a project"
