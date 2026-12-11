@@ -169,6 +169,10 @@ test("knowledge file keeps banned names and other prices out", () => {
   assert.match(knowledge, /\$4,999/);
   assert.match(knowledge, /Sitr Garments Store/);
   assert.match(knowledge, /AIssist/);
+  assert.match(knowledge, /https:\/\/aissist\.wemaad\.net/);
+  assert.match(knowledge, /WeMaAd Invoice/);
+  assert.match(knowledge, /https:\/\/invoice\.wemaad\.net/);
+  assert.doesNotMatch(knowledge, /aissist-sadaqa/);
   assert.doesNotMatch(knowledge, /\$399|\$599|\$699/);
 });
 
@@ -267,8 +271,8 @@ test("system prompts state the limits", () => {
   assert.equal(held.halt, false);
   assert.match(held.text, /Google Meet,/);
   assert.doesNotMatch(held.text, /https?:/);
-  const siteLink = screenOutput("site", "Try https://aissist-sadaqa.vercel.app today.");
-  assert.match(siteLink.text, /\[aissist-sadaqa\.vercel\.app\]\(https:\/\/aissist-sadaqa\.vercel\.app\)/);
+  const siteLink = screenOutput("site", "Try https://aissist.wemaad.net today.");
+  assert.match(siteLink.text, /\[aissist\.wemaad\.net\]\(https:\/\/aissist\.wemaad\.net\)/);
   assert.doesNotMatch(siteLink.text, /Try https:/);
   const clinic = clinicSystemPrompt();
   assert.match(clinic, /not a real clinic/i);

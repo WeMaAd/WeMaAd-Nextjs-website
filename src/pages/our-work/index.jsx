@@ -74,16 +74,41 @@ const OurWork = () => {
           shortAnswer={experienceLine}
           products={builtProducts}
           afterProducts={
-            <p className="compare-follow">
-              <strong>Our own AI product.</strong>{" "}
+            <>
+              <p className="compare-follow">
+                <strong>Our own products.</strong>{" "}
+                <a
+                  href="https://aissist.wemaad.net"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Try AIssist
+                </a>
+                {" · "}
+                <a
+                  href="https://invoice.wemaad.net"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  WeMaAd Invoice
+                </a>
+              </p>
               <a
-                href="https://aissist-sadaqa.vercel.app"
+                className="own-product-shot"
+                href="https://invoice.wemaad.net"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Try AIssist
+                {/* next/image's default loader cannot run during `next export`. */}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/img/portfolio/full/wemaad-invoice.jpg"
+                  alt="WeMaAd Invoice, bilingual invoices in English and Arabic"
+                  width={1902}
+                  height={805}
+                />
               </a>
-            </p>
+            </>
           }
           sections={[
             {
