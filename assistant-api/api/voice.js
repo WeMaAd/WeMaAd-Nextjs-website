@@ -126,7 +126,10 @@ export default async function handler(req, res) {
     fail(502, "Voice is taking too long. Try again, or type instead.", "reply");
     return;
   }
-  if (emit) emit({ type: "reply", text: reply });
+  if (emit) {
+    emit({ type: "reply", text: reply });
+    if (typeof res.flush === "function") res.flush();
+  }
 
   let audio = null;
   let mimeType = null;
@@ -137,9 +140,14 @@ export default async function handler(req, res) {
     mimeType = spoken.mimeType;
     if (emit) emit({ type: "audio", audio, mimeType });
   } catch (error) {
-    voiceError = "Voice playback is unavailable. You can still read the reply and type.";
-    logCount({ event: "error", route: "voice", step: "tts", status: error.status || 0, outChars: reply.length });
-    if (emit) emit({ type: "voiceError", message: voiceError });
+    const slow = error && error.status === 408;
+    if (!(error && error.status === 204)) {
+      voiceError = slow
+        ? "Voice is taking too long, so it will not play. You can still read the reply and type."
+        : "Voice playback is unavailable. You can still read the reply and type.";
+      logCount({ event: "error", route: "voice", step: "tts", status: error.status || 0, outChars: reply.length });
+      if (emit) emit({ type: "voiceError", message: voiceError });
+    }
   }
 
   logCount({

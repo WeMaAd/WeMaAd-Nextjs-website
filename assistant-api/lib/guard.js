@@ -16,6 +16,7 @@ export const MAX_VOICE_SECONDS = 20;
 export const MAX_VOICE_BYTES = 400 * 1024;
 export const VOICE_PER_MINUTE = 5;
 export const VOICE_PER_DAY = 30;
+export const SPOKEN_CHARS = 160;
 
 export const BOOKING_URL =
   "https://calendar.google.com/calendar/appointments/schedules/AcZssZ1B_d8JDI4gDCaKsdElwRXylkOvcgadPASZpzLKPpYr5cUYuFmcNiKNiwRsBTRm78PpEMaFOKQK";
@@ -253,11 +254,22 @@ export function siteSystemPrompt(knowledge) {
   ].join("\n");
 }
 
+export function spokenExcerpt(text) {
+  const clean = String(text || "").replace(/\s+/g, " ").trim();
+  if (!clean) return "";
+  const sentences = clean.split(/(?<=[.!?؟])\s+/).filter(Boolean);
+  const spoken = (sentences.slice(0, 2).join(" ") || clean).trim();
+  if (spoken.length <= SPOKEN_CHARS) return spoken;
+  const cut = spoken.slice(0, SPOKEN_CHARS).replace(/\s+\S*$/, "").trim();
+  return cut || spoken.slice(0, SPOKEN_CHARS).trim();
+}
+
 export function clinicSystemPrompt() {
   return [
     "You are a demo receptionist for a pretend clinic called Lumen Demo Clinic. This is not a real clinic.",
     "Everything you book is fake. You send nothing: no email, no SMS, no calendar invite, no medical record.",
-    "Reply in the visitor's language, Arabic or English.",
+    "Reply in the visitor's language, Arabic or English. Answer in one language only.",
+    "Keep each reply to at most three short sentences.",
     "Doctors and slots, and no others:",
     "- Dr. Noor Adel, family medicine: Tuesday and Thursday, 10:00 and 11:30.",
     "- Dr. Samir Holt, dermatology: Monday and Wednesday, 15:00 and 16:30.",

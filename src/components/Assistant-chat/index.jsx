@@ -1,4 +1,5 @@
 import React from "react";
+import Router from "next/router";
 import { assistantApiUrl } from "../../data/assistant";
 import { bookingUrl } from "../../data/booking";
 
@@ -126,7 +127,7 @@ function prefersStill() {
   return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
-const AssistantChat = ({ mode, placeholder, showHandoff, empty, prompts, voice }) => {
+const AssistantChat = ({ mode, placeholder, showHandoff, empty, prompts, voice, active = true }) => {
   const [messages, setMessages] = React.useState([]);
   const [input, setInput] = React.useState("");
   const [busy, setBusy] = React.useState(false);
@@ -144,6 +145,12 @@ const AssistantChat = ({ mode, placeholder, showHandoff, empty, prompts, voice }
   const lastClip = React.useRef(null);
   const playerRef = React.useRef(null);
   const voiceBtnRef = React.useRef(null);
+  const voiceAbort = React.useRef(null);
+  const voiceGen = React.useRef(0);
+  const alive = React.useRef(true);
+  const objectUrl = React.useRef("");
+  const abortReason = React.useRef("");
+  const haltRef = React.useRef(() => {});
 
   React.useEffect(() => {
     messagesRef.current = messages;
@@ -158,6 +165,7 @@ const AssistantChat = ({ mode, placeholder, showHandoff, empty, prompts, voice }
       recording: "Recording. Tap to stop.",
       transcribing: "Transcribing.",
       thinking: "Thinking.",
+      voicing: "Generating voice.",
       speaking: "Speaking.",
       error: voiceError,
     };
@@ -166,18 +174,87 @@ const AssistantChat = ({ mode, placeholder, showHandoff, empty, prompts, voice }
 
   React.useEffect(() => {
     if (!voiceBtnRef.current) return;
-    if (phase === "recording" || phase === "error" || phase === "speaking") {
+    if (phase === "recording" || phase === "error" || phase === "speaking" || phase === "voicing") {
       voiceBtnRef.current.focus();
     }
   }, [phase]);
 
-  React.useEffect(() => () => {
+  const releasePlayer = () => {
+    const player = playerRef.current;
+    playerRef.current = null;
+    if (player) {
+      player.onended = null;
+      player.onerror = null;
+      player.pause();
+      player.src = "";
+      try {
+        player.load();
+      } catch (error) {
+        /* already detached */
+      }
+    }
+    if (objectUrl.current) {
+      URL.revokeObjectURL(objectUrl.current);
+      objectUrl.current = "";
+    }
+  };
+
+  const releaseMic = () => {
     if (timerRef.current) clearInterval(timerRef.current);
     if (meterRef.current) cancelAnimationFrame(meterRef.current);
+    timerRef.current = null;
+    meterRef.current = null;
     const rec = recorderRef.current;
-    if (rec && rec.state !== "inactive") rec.stop();
-    if (playerRef.current) playerRef.current.pause();
+    recorderRef.current = null;
+    if (!rec) return;
+    const stopTracks = () => {
+      if (rec.stream) rec.stream.getTracks().forEach((track) => track.stop());
+      if (rec.audioContext) rec.audioContext.close().catch(() => {});
+    };
+    rec.ondataavailable = null;
+    rec.onstop = stopTracks;
+    if (rec.state !== "inactive") {
+      try {
+        rec.stop();
+      } catch (error) {
+        stopTracks();
+      }
+    } else stopTracks();
+  };
+
+  const haltVoice = (reason) => {
+    voiceGen.current += 1;
+    abortReason.current = reason;
+    const controller = voiceAbort.current;
+    voiceAbort.current = null;
+    releasePlayer();
+    releaseMic();
+    if (controller) controller.abort();
+    if (alive.current && voice) {
+      setPhase("idle");
+      setBusy(false);
+    }
+  };
+  haltRef.current = haltVoice;
+
+  React.useEffect(() => {
+    alive.current = true;
+    const onLeave = () => haltRef.current("leave");
+    Router.events.on("routeChangeStart", onLeave);
+    window.addEventListener("pagehide", onLeave);
+    return () => {
+      alive.current = false;
+      Router.events.off("routeChangeStart", onLeave);
+      window.removeEventListener("pagehide", onLeave);
+      haltRef.current("leave");
+    };
   }, []);
+
+  React.useEffect(() => {
+    if (active) return undefined;
+    haltRef.current("leave");
+    return undefined;
+  }, [active]);
 
   const setLast = (content) => {
     setMessages((current) => {
@@ -247,27 +324,60 @@ const AssistantChat = ({ mode, placeholder, showHandoff, empty, prompts, voice }
     sendText(input);
   };
 
+  const currentVoice = (generation) => alive.current && voiceGen.current === generation;
+
   const stopAudio = () => {
-    if (playerRef.current) {
-      playerRef.current.pause();
-      playerRef.current = null;
-    }
-    setPhase("idle");
+    voiceGen.current += 1;
+    releasePlayer();
+    if (alive.current) setPhase("idle");
   };
 
-  const playAudio = (mimeType, audio) => {
-    if (!audio) {
+  const playAudio = (mimeType, audio, generation) => {
+    if (!currentVoice(generation) || !audio) {
+      if (currentVoice(generation)) setPhase("idle");
+      return;
+    }
+    releasePlayer();
+    if (!currentVoice(generation)) return;
+    let binary = "";
+    try {
+      binary = atob(audio);
+    } catch (error) {
       setPhase("idle");
       return;
     }
-    const player = new Audio(`data:${mimeType || "audio/wav"};base64,${audio}`);
+    const bytes = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i += 1) bytes[i] = binary.charCodeAt(i);
+    const blob = new Blob([bytes], { type: mimeType || "audio/mpeg" });
+    const url = URL.createObjectURL(blob);
+    if (!currentVoice(generation)) {
+      URL.revokeObjectURL(url);
+      return;
+    }
+    objectUrl.current = url;
+    const player = new Audio();
     playerRef.current = player;
+    player.preload = "auto";
+    player.src = url;
     setPhase("speaking");
     player.onended = () => {
-      playerRef.current = null;
+      if (!currentVoice(generation)) return;
+      releasePlayer();
       setPhase("idle");
     };
-    player.play().catch(() => {
+    const started = player.play();
+    if (!started) return;
+    started.then(() => {
+      if (currentVoice(generation)) return;
+      player.pause();
+      player.src = "";
+      if (objectUrl.current === url) {
+        URL.revokeObjectURL(url);
+        objectUrl.current = "";
+      }
+    }).catch(() => {
+      if (!currentVoice(generation)) return;
+      releasePlayer();
       setVoiceError("The reply is on screen. Playback did not start. You can still type.");
       setPhase("error");
     });
@@ -300,7 +410,7 @@ const AssistantChat = ({ mode, placeholder, showHandoff, empty, prompts, voice }
     ]);
   };
 
-  const readVoiceStream = async (response, progress) => {
+  const readVoiceStream = async (response, progress, generation) => {
     const reader = response.body.getReader();
     const decoder = new TextDecoder();
     let buffer = "";
@@ -308,6 +418,7 @@ const AssistantChat = ({ mode, placeholder, showHandoff, empty, prompts, voice }
     let played = false;
     let failed = false;
     const take = (payload) => {
+      if (!currentVoice(generation)) return;
       if (payload.type === "transcript") {
         showVoiceReply(payload.text, "");
         return;
@@ -315,19 +426,20 @@ const AssistantChat = ({ mode, placeholder, showHandoff, empty, prompts, voice }
       if (payload.type === "reply") {
         sawReply = true;
         progress.sawReply = true;
-        setPhase("thinking");
+        setPhase("voicing");
         setLast(payload.text || FALLBACK);
         setBusy(false);
         return;
       }
       if (payload.type === "audio") {
         played = true;
-        playAudio(payload.mimeType, payload.audio);
+        playAudio(payload.mimeType, payload.audio, generation);
         return;
       }
       if (payload.type === "voiceError" || payload.type === "error") {
         failed = true;
         const message = payload.message || "Voice is unavailable right now. You can still type.";
+        if (!currentVoice(generation)) return;
         if (sawReply || payload.type === "voiceError") {
           setVoiceError(message);
           setPhase("error");
@@ -349,18 +461,27 @@ const AssistantChat = ({ mode, placeholder, showHandoff, empty, prompts, voice }
         take(JSON.parse(line.slice(6)));
       });
     }
-    if (!played && !failed && sawReply) setPhase("idle");
+    if (!played && !failed && sawReply && currentVoice(generation)) setPhase("idle");
     return sawReply;
   };
 
   const sendVoice = async (blob, mimeType) => {
     const clip = { blob, mimeType };
     lastClip.current = clip;
+    const generation = voiceGen.current + 1;
+    voiceGen.current = generation;
+    if (voiceAbort.current) voiceAbort.current.abort();
+    const controller = new AbortController();
+    voiceAbort.current = controller;
+    abortReason.current = "";
     setBusy(true);
     setVoiceError("");
     setPhase("transcribing");
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 55000);
+    const timer = setTimeout(() => {
+      if (voiceGen.current !== generation) return;
+      abortReason.current = "timeout";
+      controller.abort();
+    }, 28000);
     const progress = { sawReply: false };
     try {
       const audio = await blobToBase64(blob);
@@ -379,33 +500,37 @@ const AssistantChat = ({ mode, placeholder, showHandoff, empty, prompts, voice }
       });
       const type = response.headers.get("content-type") || "";
       if (type.includes("text/event-stream") && response.ok && response.body) {
-        await readVoiceStream(response, progress);
+        await readVoiceStream(response, progress, generation);
         return;
       }
       const data = await response.json().catch(() => ({}));
+      if (!currentVoice(generation)) return;
       if (!response.ok) {
         failVoice(voiceProblem(response.status, data), clip);
         return;
       }
       progress.sawReply = true;
       showVoiceReply(data.transcript, "");
-      setPhase("thinking");
+      setPhase("voicing");
       setLast(data.reply || FALLBACK);
       setBusy(false);
+      if (!currentVoice(generation)) return;
       if (data.voiceError) {
         setVoiceError(data.voiceError);
         setPhase("error");
         return;
       }
-      playAudio(data.mimeType, data.audio);
+      playAudio(data.mimeType, data.audio, generation);
     } catch (error) {
+      if (!currentVoice(generation)) return;
+      const aborted = error && error.name === "AbortError";
+      if (aborted && abortReason.current !== "timeout") return;
       if (progress.sawReply) {
-        setVoiceError("Voice is taking too long to play. The reply is on screen, and you can still type.");
+        setVoiceError("Voice is taking too long. The reply is on screen, and you can still type.");
         setPhase("error");
         setBusy(false);
         return;
       }
-      const aborted = error && error.name === "AbortError";
       failVoice(
         aborted
           ? "Voice is taking too long. Try again, or type instead."
@@ -414,6 +539,7 @@ const AssistantChat = ({ mode, placeholder, showHandoff, empty, prompts, voice }
       );
     } finally {
       clearTimeout(timer);
+      if (voiceAbort.current === controller) voiceAbort.current = null;
     }
   };
 
@@ -433,6 +559,7 @@ const AssistantChat = ({ mode, placeholder, showHandoff, empty, prompts, voice }
     source.connect(analyser);
     const samples = new Uint8Array(analyser.fftSize);
     const tick = () => {
+      if (!alive.current) return;
       analyser.getByteTimeDomainData(samples);
       const next = [];
       const slice = Math.floor(samples.length / 8);
@@ -450,12 +577,13 @@ const AssistantChat = ({ mode, placeholder, showHandoff, empty, prompts, voice }
       meterRef.current = requestAnimationFrame(tick);
     };
     tick();
-    recorderRef.current.audioContext = context;
+    if (recorderRef.current) recorderRef.current.audioContext = context;
   };
 
   const startListening = async () => {
-    if (busy || phase === "recording" || phase === "speaking") return;
-    stopAudio();
+    if (busy || phase === "recording" || phase === "speaking" || phase === "voicing") return;
+    haltVoice("replace");
+    const generation = voiceGen.current;
     setVoiceError("");
     if (!navigator.mediaDevices || !window.MediaRecorder) {
       failVoice("Voice needs a newer browser. You can still type.");
@@ -465,6 +593,11 @@ const AssistantChat = ({ mode, placeholder, showHandoff, empty, prompts, voice }
     if (meterContext) meterContext.resume().catch(() => {});
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      if (!alive.current || voiceGen.current !== generation) {
+        stream.getTracks().forEach((track) => track.stop());
+        if (meterContext) meterContext.close().catch(() => {});
+        return;
+      }
       const preferred = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4"].find(
         (type) => MediaRecorder.isTypeSupported(type)
       );
@@ -476,6 +609,7 @@ const AssistantChat = ({ mode, placeholder, showHandoff, empty, prompts, voice }
       rec.onstop = () => {
         stream.getTracks().forEach((track) => track.stop());
         if (rec.audioContext) rec.audioContext.close();
+        if (!alive.current || voiceGen.current !== generation) return;
         const blob = new Blob(chunks, { type: rec.mimeType || "audio/webm" });
         if (!blob.size) {
           failVoice("I didn't catch that. Try again, or type instead.");
@@ -506,7 +640,7 @@ const AssistantChat = ({ mode, placeholder, showHandoff, empty, prompts, voice }
   };
 
   const remaining = Math.max(0, Math.ceil(CLIP_LIMIT - elapsed));
-  const micLocked = phase === "transcribing" || phase === "thinking" || phase === "speaking";
+  const micLocked = phase === "transcribing" || phase === "thinking" || phase === "voicing" || phase === "speaking";
   const micLabel = phase === "recording" ? "Tap to stop" : micLocked ? "Please wait" : "Tap to speak";
 
   return (
@@ -563,13 +697,14 @@ const AssistantChat = ({ mode, placeholder, showHandoff, empty, prompts, voice }
       ) : null}
       {voice && phase !== "idle" ? (
         <p className={`wma-voice-status wma-voice-${phase}`} role="status">
-          {phase === "transcribing" || phase === "thinking" ? (
+          {phase === "transcribing" || phase === "thinking" || phase === "voicing" ? (
             <span className="wma-spin" aria-hidden="true" />
           ) : null}
           {phase === "recording" ? `Recording ${clock(elapsed)}` : null}
           {phase === "recording" && remaining <= 5 ? ` · Stops in ${remaining}s` : null}
           {phase === "transcribing" ? "Transcribing…" : null}
           {phase === "thinking" ? "Thinking…" : null}
+          {phase === "voicing" ? "Generating voice…" : null}
           {phase === "speaking" ? "Speaking…" : null}
           {phase === "error" ? voiceError : null}
         </p>
@@ -587,7 +722,7 @@ const AssistantChat = ({ mode, placeholder, showHandoff, empty, prompts, voice }
           onChange={(event) => setInput(event.target.value)}
           data-no-cursor=""
         />
-        {voice && phase !== "speaking" && phase !== "error" ? (
+        {voice && phase !== "speaking" && phase !== "error" && phase !== "voicing" ? (
           <button
             type="button"
             className={`wma-mic${phase === "recording" ? " is-live" : ""}`}
@@ -603,6 +738,11 @@ const AssistantChat = ({ mode, placeholder, showHandoff, empty, prompts, voice }
               <path d="M6 11a6 6 0 0 0 12 0M12 17v3" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
             </svg>
             {micLabel}
+          </button>
+        ) : null}
+        {voice && phase === "voicing" ? (
+          <button type="button" className="wma-mic" data-no-cursor="" ref={voiceBtnRef} aria-label="Stop voice" onClick={() => haltVoice("cancel")}>
+            Stop
           </button>
         ) : null}
         {voice && phase === "speaking" ? (
