@@ -1,18 +1,48 @@
-/* eslint-disable @next/next/no-img-element */
 import React from "react";
 import Link from "next/link";
 import Split from "../Split";
-import clientsData from "../../data/sections/clients1.json";
 import embedProcess from "../../data/sections/embed-process.json";
 import BookCall from "../Book-call";
-
-const embeddedClients = clientsData.filter(
-  (client) => client.engagement === "embedded"
-);
 
 const EmbedEngineersContent = () => {
   return (
     <>
+      <section className="compare-copy section-padding pb-0">
+        <div className="container">
+          <div className="row justify-content-center">
+            <div className="col-lg-9">
+              <h2 className="custom-font">How to choose a Cairo embedding partner</h2>
+              <ul className="compare-list">
+                <li>
+                  <strong>Who employs them.</strong> WeMaAd employs them
+                  full-time in Egypt and handles HR, contracts and management.
+                  The engineer you interview is the one who joins. No
+                  subcontracting.
+                </li>
+                <li>
+                  <strong>You interview them.</strong> We propose one or two
+                  seniors. You interview them like a direct hire. The engineer
+                  you interview is the one who joins.
+                </li>
+                <li>
+                  <strong>Overlap hours in the contract.</strong> A full working
+                  day with Europe and the Gulf. At least 4 hours with the US
+                  East Coast.
+                </li>
+                <li>
+                  <strong>$4,999 a month.</strong> Per senior engineer, one USD
+                  invoice, with no setup or recruitment fee.
+                </li>
+                <li>
+                  <strong>IP and NDA.</strong> IP is yours from the first
+                  commit. Code lives in your repositories. We sign your NDA.
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section className="intro-section section-padding pb-0">
         <div className="container">
           <div className="row">
@@ -199,60 +229,6 @@ const EmbedEngineersContent = () => {
                 .
               </p>
             </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="section-padding pb-0">
-        <div className="container">
-          <div className="sec-head custom-font text-center mb-80">
-            <h6>Proof</h6>
-            <Split>
-              <h3 className="wow words chars splitting" data-splitting>
-                The Teams.
-              </h3>
-            </Split>
-            <p
-              style={{
-                maxWidth: "560px",
-                margin: "20px auto 0",
-                textAlign: "center",
-              }}
-            >
-              Senior engineers embedded with these teams.
-            </p>
-          </div>
-          <div className="embed-proof-row">
-            {embeddedClients.map((client) => (
-              <div className="embed-client" key={client.id}>
-                <div className="embed-logo">
-                  {client.darkImage ? (
-                    <img
-                      src={client.darkImage}
-                      alt=""
-                      width={88}
-                      height={48}
-                    />
-                  ) : null}
-                </div>
-                  <h6>
-                    <a href={client.url} target="_blank" rel="noreferrer">
-                      {client.name}
-                    </a>
-                  </h6>
-                  <p>{client.place}</p>
-                  {client.role ? (
-                    <p className="embed-client-role">{client.role}</p>
-                  ) : null}
-                  {client.stack ? (
-                    <ul className="embed-stack">
-                      {client.stack.map((tag) => (
-                        <li key={tag}>{tag}</li>
-                      ))}
-                    </ul>
-                  ) : null}
-              </div>
-            ))}
           </div>
         </div>
       </section>
