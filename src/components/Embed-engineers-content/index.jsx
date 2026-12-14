@@ -173,6 +173,11 @@ const EmbedEngineersContent = () => {
                 The first two weeks are a fit check: you pay for the days worked
                 and can stop with no notice. A replacement is free.
               </p>
+              <p>
+                WeMaAd is a registered company in Egypt, with a US entity, Wemaad
+                LLC, registered in Oregon, USA. US clients contract with Wemaad
+                LLC. Our studio and engineers are in Cairo.
+              </p>
               <ul className="compare-list">
                 <li>
                   <strong>Senior-only.</strong> Every engineer is vetted for

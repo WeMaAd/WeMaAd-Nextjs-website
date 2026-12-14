@@ -256,14 +256,9 @@ const ContactWithMap = () => {
         </div>
       </section>
 
-      <div className="map" id="ieatmaps">
-        <iframe
-          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1726.633706773957!2d31.191688358100585!3d30.057868395469413!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x145841477414d38f%3A0x9968602e746c396!2sMit%20Akaba%2C%20Agouza%2C%20Giza%20Governorate%203752402!5e0!3m2!1sen!2seg!4v1656036647392!5m2!1sen!2seg"
-          style={{ border: 0 }}
-          allowFullScreen=""
-          loading="lazy"
-          title="WeMaAd office map"
-        />
+      <div className="contact-places">
+        <p>Egypt: WeMaAd, Cairo (studio)</p>
+        <p>USA: Wemaad LLC, Oregon</p>
       </div>
     </>
   );
