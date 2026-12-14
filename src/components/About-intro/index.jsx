@@ -22,6 +22,10 @@ const AboutIntro = () => {
                   in English.
                 </p>
               </Split>
+              <p style={{ marginTop: "20px" }}>
+                WeMaAd is operated by Wemaad LLC, registered in Oregon, USA. Our
+                studio and engineers are in Cairo, Egypt.
+              </p>
             </div>
           </div>
         </div>

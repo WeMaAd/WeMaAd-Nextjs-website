@@ -182,7 +182,7 @@ const Footer = () => {
         </div>
         <div className="copyrights text-center">
           <p>
-            © WeMaAd. All rights reserved.
+            © Wemaad LLC (Oregon, USA) · Studio in Cairo, Egypt
           </p>
         </div>
       </div>

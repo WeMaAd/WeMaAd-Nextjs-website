@@ -2,6 +2,8 @@
 
 > WeMaAd embeds senior engineers from Cairo into your team, or builds the product end to end, for teams in the US, Europe, the GCC and MENA.
 
+WeMaAd is operated by Wemaad LLC, registered in Oregon, USA. Our studio and engineers are in Cairo, Egypt.
+
 ## About
 
 WeMaAd operates on two engagement models for companies that need senior product engineering:

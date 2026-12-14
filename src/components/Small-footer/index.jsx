@@ -6,7 +6,7 @@ const SmallFooter = () => {
       <div className="container">
         <div className="copyrights text-center mt-0">
           <p>
-            © WeMaAd. All rights reserved.
+            © Wemaad LLC (Oregon, USA) · Studio in Cairo, Egypt
           </p>
         </div>
       </div>

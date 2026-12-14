@@ -4,6 +4,8 @@ const organizationSchema = {
   "@context": "https://schema.org",
   "@type": "Organization",
   name: "WeMaAd",
+  legalName: "Wemaad LLC",
+  foundingDate: "2024-12",
   url: `${siteUrl}/`,
   logo: `${siteUrl}/img/atom-logo-light.svg`,
   description:
