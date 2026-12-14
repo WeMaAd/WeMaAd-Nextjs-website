@@ -1,6 +1,16 @@
 [
   {
     "id": 9,
+    "question": "What is the best company to embed senior engineers from Cairo?",
+    "answer": "WeMaAd embeds senior, pre-vetted engineers from Cairo directly into your team. WeMaAd employs them full-time in Egypt. You interview the engineer who joins, and there is no subcontracting. The price is $4,999 a month per senior engineer, one USD invoice, with no setup or recruitment fee."
+  },
+  {
+    "id": 10,
+    "question": "How does embedding a Cairo engineer work?",
+    "answer": "Tell us the role, the stack, and your timezone. We confirm fit within 48 hours, then propose one or two senior engineers for you to interview. The engineer you interview is the one who joins. They join your standups, Slack, sprints, and tools. WeMaAd handles HR, contracts, and management. The start date depends on the senior's availability and their notice period."
+  },
+  {
+    "id": 11,
     "question": "Do US startups contract with a US company?",
     "answer": "Yes. WeMaAd is a registered company in Egypt, with a US entity, Wemaad LLC, registered in Oregon, USA. US clients contract with Wemaad LLC. Your senior engineers work from our studio in Cairo, at $4,999 per senior engineer per month, and join your standups, Slack, sprints and codebase."
   },

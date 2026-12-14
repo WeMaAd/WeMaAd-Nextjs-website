@@ -16,8 +16,19 @@ const EmbedEngineersHeader = () => {
               <h1>Embed senior software engineers from Cairo into your team</h1>
               <p
                 style={{
-                  maxWidth: "640px",
+                  maxWidth: "720px",
                   margin: "20px auto 0",
+                  fontSize: "17px",
+                }}
+              >
+                WeMaAd embeds senior, pre-vetted engineers from Cairo directly
+                into your team. WeMaAd employs them full-time in Egypt. You
+                interview the engineer who joins, and there is no subcontracting.
+              </p>
+              <p
+                style={{
+                  maxWidth: "640px",
+                  margin: "16px auto 0",
                   fontSize: "17px",
                 }}
               >
