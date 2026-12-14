@@ -1,5 +1,10 @@
 [
   {
+    "id": 9,
+    "question": "Do US startups contract with a US company?",
+    "answer": "Yes. WeMaAd is operated by Wemaad LLC, registered in Oregon, USA, so you sign with a US entity. Your senior engineers work from our studio in Cairo, Egypt, at $4,999 per senior engineer per month, and join your standups, Slack, sprints and codebase."
+  },
+  {
     "id": 1,
     "question": "Can WeMaAd embed senior engineers into our existing team?",
     "answer": "Yes. Engineers join your standups, Slack, sprints, and tools, working alongside your existing team. You keep ownership of the roadmap — WeMaAd supplies senior Cairo engineers and handles HR, contracts, and management."

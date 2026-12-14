@@ -143,6 +143,10 @@ const EmbedEngineersContent = () => {
                 The first two weeks are a fit check: you pay for the days worked
                 and can stop with no notice. A replacement is free.
               </p>
+              <p>
+                You contract with Wemaad LLC, a US company registered in Oregon.
+                Your engineers are senior developers based in Cairo, Egypt.
+              </p>
               <ul className="compare-list">
                 <li>
                   <strong>Senior-only.</strong> Every engineer is vetted for
