@@ -257,8 +257,8 @@ const ContactWithMap = () => {
       </section>
 
       <div className="contact-places">
-        <p>Studio: Cairo, Egypt</p>
-        <p>Registered entity: Wemaad LLC, Oregon, USA</p>
+        <p>Egypt: WeMaAd, Cairo (studio)</p>
+        <p>USA: Wemaad LLC, Oregon</p>
       </div>
     </>
   );

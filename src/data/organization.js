@@ -4,8 +4,17 @@ const organizationSchema = {
   "@context": "https://schema.org",
   "@type": "Organization",
   name: "WeMaAd",
-  legalName: "Wemaad LLC",
+  legalName: "WeMaAd",
   foundingDate: "2024-12",
+  subOrganization: {
+    "@type": "Organization",
+    name: "Wemaad LLC",
+    address: {
+      "@type": "PostalAddress",
+      addressRegion: "OR",
+      addressCountry: "US",
+    },
+  },
   url: `${siteUrl}/`,
   logo: `${siteUrl}/img/atom-logo-light.svg`,
   description:

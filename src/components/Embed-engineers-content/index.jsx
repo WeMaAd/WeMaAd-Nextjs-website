@@ -144,8 +144,9 @@ const EmbedEngineersContent = () => {
                 and can stop with no notice. A replacement is free.
               </p>
               <p>
-                You contract with Wemaad LLC, a US company registered in Oregon.
-                Your engineers are senior developers based in Cairo, Egypt.
+                WeMaAd is a registered company in Egypt, with a US entity, Wemaad
+                LLC, registered in Oregon, USA. US clients contract with Wemaad
+                LLC. Our studio and engineers are in Cairo.
               </p>
               <ul className="compare-list">
                 <li>
