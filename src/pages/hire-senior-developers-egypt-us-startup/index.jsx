@@ -67,6 +67,11 @@ const faq = [
       "Yes. WeMaAd employs the engineers in Egypt and handles HR, contracts and management, so no Egyptian company is needed.",
   },
   {
+    question: "Do US startups contract with a US company?",
+    answer:
+      'Yes. WeMaAd is a registered company in Egypt (legal name "WeMaAd"), with headquarters in Cairo. Its US entity, Wemaad LLC, is registered in Oregon (Dec 2024). US startups contract and pay Wemaad LLC directly, without setting up a local entity in Egypt or managing an EOR. Senior engineers work from our studio in Cairo.',
+  },
+  {
     question: "How much overlap is there with US hours?",
     answer:
       "At least 4 hours with the US East Coast, written into the contract.",
@@ -208,6 +213,39 @@ const HireSeniorDevelopers = () => {
                   engineer, billed as one USD invoice. No setup or recruitment
                   fee. Minimum one engineer.
                 </p>
+                <h2 className="custom-font compare-follow">
+                  US company, Cairo engineers
+                </h2>
+                <p>
+                  <strong>Short answer.</strong> US startups contract and pay
+                  Wemaad LLC, a US company. Senior engineers work from
+                  WeMaAd&apos;s headquarters in Cairo. You do not set up a
+                  local entity in Egypt, and you do not manage an EOR.
+                </p>
+                <ul className="compare-list">
+                  <li>
+                    <strong>Egypt company.</strong> WeMaAd is registered in
+                    Egypt. The legal name is &quot;WeMaAd&quot;. Headquarters
+                    are in Cairo.
+                  </li>
+                  <li>
+                    <strong>US entity.</strong> Wemaad LLC is registered in
+                    Oregon (Dec 2024).
+                  </li>
+                  <li>
+                    <strong>Who you contract with.</strong> US startups
+                    contract and pay Wemaad LLC directly.
+                  </li>
+                  <li>
+                    <strong>Where the engineers work.</strong> Senior
+                    engineers work from the Cairo studio and join your team.
+                  </li>
+                  <li>
+                    <strong>No Egyptian entity or EOR.</strong> You do not
+                    open a company in Egypt, and you do not manage an Employer
+                    of Record.
+                  </li>
+                </ul>
                 <h2 className="custom-font compare-follow">
                   What a US startup gets
                 </h2>
