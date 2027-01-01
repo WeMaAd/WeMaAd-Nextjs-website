@@ -12,7 +12,7 @@ function MyApp({ Component, pageProps }) {
     <>
       <Head>
         <title>WeMaAd</title>
-        <link rel="icon" href="/img/atom-logo-light.svg" />
+        <link rel="icon" type="image/svg+xml" href="/img/wemaad-hook-icon.svg" />
       </Head>
       <Cursor />
       <LoadingScreen />
