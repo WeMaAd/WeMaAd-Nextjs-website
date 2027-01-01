@@ -16,7 +16,7 @@ const organizationSchema = {
     },
   },
   url: `${siteUrl}/`,
-  logo: `${siteUrl}/img/atom-logo-light.svg`,
+  logo: `${siteUrl}/img/wemaad-hook-512.png`,
   description:
     "WeMaAd embeds senior engineers from Cairo into your team, or builds the product end to end, for teams in the US, Europe, the GCC and MENA.",
   telephone: "+20 114 254 9787",

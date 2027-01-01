@@ -23,11 +23,11 @@ class MyDocument extends Document {
             name="copyright"
             content="WeMaAd is a registered trademark of WeMaAd"
           />
-          <link rel="shortcut icon" href="/img/atom-logo-light.svg" />
+          <link rel="shortcut icon" href="/favicon.ico" />
           <link
             rel="apple-touch-icon"
             sizes="180x180"
-            href="/img/atom-logo-light.svg"
+            href="/apple-touch-icon.png"
           />
           {/* Google Fonts */}
           <link
